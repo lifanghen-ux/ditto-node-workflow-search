@@ -1,12 +1,10 @@
-import {defineWorker,type WorkerNodes} from '@codesoul-co/ditto/worker';
 import {createHash} from 'node:crypto';
 import {BindingContractError,ModelOutputFormatError} from '../graph-agent/bindings.js';
 import {progressHistory,layeredHistory,type ToolProgressTracker} from './progress.js';
 import {automationDecisionAttempt} from './decision-protocol.js';
 import {automationReview,automationReviewFeedback} from './automation-review.js';
 
-export const DATA_TRANSFORM_NODE='HOST.DATA.TRANSFORM';
-/** Trusted data primitives absent from the official expression language. No Graph/Loop scheduling or executable candidate text. */
+/** Retained for historical controller diagnostics. Never registered as a graph node. */
 export function transformOfficialData(input:any,progress?:ToolProgressTracker):any{
  const value=input?.value;
  switch(input?.operation){
@@ -72,4 +70,3 @@ export function transformOfficialData(input:any,progress?:ToolProgressTracker):a
   default:throw new BindingContractError('Unknown HOST.DATA.TRANSFORM operation');
  }
 }
-export function createOfficialDataWorker(progress?:ToolProgressTracker){return defineWorker({type:'host-data',nodes:{[DATA_TRANSFORM_NODE]:async(input:unknown)=>transformOfficialData(input,progress)} as WorkerNodes});}

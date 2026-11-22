@@ -10,7 +10,7 @@ Once a lookup returns the requested information, answer the current request usin
 If a business operation returns an error, use the actual error to correct the request or submit a truthful limitation. Do not retry unchanged arguments under unchanged conditions merely because the desired result was absent. Do not recreate or rewrite resources after observing the requested operation already happened.
 When the current request has been handled, submit its reply through bfcl_respond as well. Final text or a done marker does not submit a turn. Do not claim unexecuted actions succeeded.
 bfcl_call arguments are {"turn":currentTurn,"calls":[{"name":"actual_available_function","arguments":{...}}]}. bfcl_respond arguments are {"turn":currentTurn,"message":"truthful current-turn reply"}.
-Return strict JSON {"done":false,"tool":"bfcl_state|bfcl_call|bfcl_respond","arguments":{...}}. Only return {"done":true,"tool":"","arguments":{}} after an official observation reports complete:true. Do not end the whole conversation merely because the current turn is blocked.`;
+Issue the selected action through the native tool interface. Do not end the whole conversation merely because the current turn is blocked. The loop ends when the official observation reports complete:true.`;
 
 /** Separate host runaway guard; official per-turn business-call limits stay in the environment. */
 export const BFCL_HOST_GRAPH_RUN_LIMIT = 1024;

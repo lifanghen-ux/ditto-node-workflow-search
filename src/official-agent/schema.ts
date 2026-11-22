@@ -2,25 +2,34 @@ import {compileAgent,type AgentDefinition,type AgentNode,type AgentSubgraph} fro
 import {BASELINE_DEFINITION,validateDefinition as validateLegacy,DefinitionError,digest,NODE_TYPES,type ToolDefinition} from '../graph-agent/schema.js';
 import {dependencyEditBudget} from '../coding/policy.js';
 import {validateOfficialNativeContracts} from './native-validation.js';
-import {DATA_TRANSFORM_NODE} from './helpers.js';
 import type {ExplorationDirection} from '../unified/exploration.js';
 import {validateMutationExplanation} from './proposal-contract.js';
+import {BFCL_TOOLS} from '../benchmark/bfcl.js';
 
 export type OfficialAgentDefinition=AgentDefinition;
 export interface MutationExplanation{primaryNodeId:string;auxiliary:{nodeId:string;reason:string}[]}
 export const OFFICIAL_AGENT_POLICY='ditto-official-agent-search-v1';
-export const OFFICIAL_CAPABILITIES=[...NODE_TYPES,DATA_TRANSFORM_NODE] as readonly string[];
+export const OFFICIAL_CAPABILITIES:readonly string[]=Object.freeze([...NODE_TYPES]);
 const groups:Record<ExplorationDirection,readonly string[]>={interaction:['INTERACTION.ACT.TOOL','INTERACTION.OBSERVE'],'context-retrieval':['CONTEXT.SELECT','CONTEXT.UPDATE','CONTEXT.COMPRESS','RETRIEVAL.SEARCH'],'native-reasoning':['INFER.REASONING.TRAJECTORY','INFER.REASONING.REFLECT','INFER.REASONING.DELIBERATE'],'memory-cache':['MEMORY.WRITE','MEMORY.GET','MEMORY.SEARCH','MEMORY.QUERY','MEMORY.UPDATE','MEMORY.DELETE','INFER.CACHE.LOOKUP','INFER.CACHE.WRITE','INFER.CACHE.INVALIDATE']};
 const check=(ok:unknown,message:string,path:string,hint?:string):void=>{if(!ok)throw new DefinitionError(message,path,hint);};
 export const officialNodes=(d:AgentDefinition)=>Object.entries(d.graphs).flatMap(([graph,g])=>g.nodes.filter((n):n is AgentNode=>n.kind!=='subgraph').map(node=>({graph,id:`${graph}/${node.id}`,node})));
+export function assertOfficialNodeOrigins(definition:AgentDefinition):void {
+ for(const {graph,node} of officialNodes(definition))check(OFFICIAL_CAPABILITIES.includes(node.type),
+  'Only Ditto package node types are allowed. Declare generated tool code under toolArtifacts and call it through INTERACTION.ACT.TOOL.',`/graphs/${graph}/nodes/${node.id}/type`);
+ const workers=new Set(['context','infer','memory','interaction','retrieval']);
+ check(!definition.deployment?.workers?.some(worker=>!workers.has(worker.use)),'Unknown Worker source','/deployment/workers');
+}
 export function validateToolArtifacts(tools:readonly ToolDefinition[]=[]):ToolDefinition[]{
  check(Array.isArray(tools),'toolArtifacts must be an array','/toolArtifacts');
- try{return validateLegacy({...structuredClone(BASELINE_DEFINITION),tools:[...tools]}).tools??[];}catch(error){if(error instanceof DefinitionError)throw new DefinitionError(error.detail,error.path.replace(/^tools/,'toolArtifacts'),error.repairHint);throw error;}
+ let validated:ToolDefinition[];
+ try{validated=validateLegacy({...structuredClone(BASELINE_DEFINITION),tools:[...tools]}).tools??[];}catch(error){if(error instanceof DefinitionError)throw new DefinitionError(error.detail,error.path.replace(/^tools/,'toolArtifacts'),error.repairHint);throw error;}
+ for(const [index,tool] of validated.entries())check(!(BFCL_TOOLS as readonly string[]).includes(tool.name),'Generated tools cannot replace an official benchmark interface',`/toolArtifacts/${index}/name`);
+ return validated;
 }
 export function validateOfficialDefinition(source:unknown,tools:readonly ToolDefinition[]=[]):AgentDefinition{
  let compiled:ReturnType<typeof compileAgent>;
  try{compiled=compileAgent(source);}catch(error){const d=(error as any).diagnostic;if(d)throw new DefinitionError(d.message,d.path,`Correct official Agent JSON (${d.code}); graph=${d.graphId??'-'}, node=${d.nodeId??'-'}.`);throw error;}
- const d=compiled.definition,nodes=officialNodes(d);validateToolArtifacts(tools);
+ const d=compiled.definition,nodes=officialNodes(d);assertOfficialNodeOrigins(d);validateToolArtifacts(tools);
  const refs=(v:any):string[]=>!v||typeof v!=='object'?[]:Object.hasOwn(v,'$literal')?[]:[...(typeof v.$ref==='string'?[v.$ref]:[]),...Object.values(v).flatMap(refs)];
  check(!refs(d).some(r=>r==='input.task.id'||r.startsWith('input.task.id.')),'Task IDs are audit metadata, not searchable solution inputs','/graphs');
  const firstLoad=nodes.find(n=>n.node.type==='CONTEXT.LOAD')?.id;
@@ -33,17 +42,10 @@ export function validateOfficialDefinition(source:unknown,tools:readonly ToolDef
  check(nodes.length<=24,'At most 24 logical leaf nodes are allowed','/graphs');
  check(nodes.filter(n=>n.node.type==='INFER.REASONING.SAMPLE').length<=1,'At most one SAMPLE declaration is allowed; use other native Workers','/graphs');
  for(const {graph,node}of nodes){
-  check(OFFICIAL_CAPABILITIES.includes(node.type),'Node type is not registered in this experiment',`/graphs/${graph}/nodes/${node.id}/type`);
   if(node.type.startsWith('INFER.REASONING.')){
    const input=node.input as any;
    check(input&&typeof input==='object'&&!Array.isArray(input),'Infer input must be a declared native input object',`/graphs/${graph}/nodes/${node.id}/input`);
    for(const field of ['model','generation'])check(input[field]===undefined||digest(input[field])===digest({$ref:`input.host.${field}`}),`${field} must use the immutable host reference`,`/graphs/${graph}/nodes/${node.id}/input/${field}`);
-  }
-  const input=node.input as any;
-  if(node.type===DATA_TRANSFORM_NODE&&(input?.sourceKind==='model-json'||['decision','decision-attempt'].includes(input?.operation))){
-   const ref=input?.value?.$ref,match=typeof ref==='string'?/^nodes\.([^.]+)\.output\.(message|result)\.content$/.exec(ref):null;
-   const producer=match?d.graphs[graph]?.nodes.find(n=>n.id===match[1]):undefined;
-   check(producer&&'type'in producer&&producer.type.startsWith('INFER.REASONING.')&&node.dependsOn?.includes(producer.id),'Model-format classification requires direct native Infer content and an explicit dependency',`/graphs/${graph}/nodes/${node.id}/input/value`);
   }
  }
  for(const [graph,plan]of Object.entries(compiled.graphs)){
@@ -52,8 +54,6 @@ export function validateOfficialDefinition(source:unknown,tools:readonly ToolDef
  }
  const deployment=d.deployment;
  check(!deployment?.workers?.some(w=>w.services!==undefined),'Search cannot select service/permission profiles','/deployment/workers');
- const allowedWorkers=new Set(['context','infer','memory','interaction','retrieval','host-data']);
- check(!deployment?.workers?.some(w=>!allowedWorkers.has(w.use)),'Unknown host Worker registration','/deployment/workers');
  validateOfficialNativeContracts(d);
  return d;
 }

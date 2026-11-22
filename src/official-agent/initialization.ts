@@ -2,8 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import type {DatasetName} from '../domain.js';
 import {artifactHash} from '../unified/store.js';
-import {INITIAL_USER_STRATEGIES_VERSION,INITIAL_USER_STRATEGIES,AUTOMATION_INITIAL_GUIDANCE} from './task-strategies.js';
-import {AUTOMATION_DECISION_INSTRUCTION} from '../graph-agent/automation-baseline.js';
+import {INITIAL_USER_STRATEGIES_VERSION,INITIAL_USER_STRATEGIES,AUTOMATION_INITIAL_GUIDANCE,AUTOMATION_NATIVE_DECISION_STRATEGY} from './task-strategies.js';
 import {BFCL_DECISION_STRATEGY} from './bfcl-strategy.js';
 
 export const OFFICIAL_INITIALIZATION_VERSION='official-optional-user-initialization-v1';
@@ -46,7 +45,7 @@ export function loadOfficialInitialization(dataset:DatasetName,selection:Officia
  let guidance:OfficialInitialization['guidance']=null,seedStrategy:string|undefined,presentation:OfficialTaskPresentation='no-repeat';
  let provenance:OfficialInitialization['provenance']={assets:[]};
  if(selection==='manual-seeded'){
-  seedStrategy=dataset==='automationbench'?AUTOMATION_DECISION_INSTRUCTION+'\n'+AUTOMATION_INITIAL_GUIDANCE:dataset==='bfcl'?BFCL_DECISION_STRATEGY:INITIAL_USER_STRATEGIES[dataset];
+  seedStrategy=dataset==='automationbench'?AUTOMATION_NATIVE_DECISION_STRATEGY+'\n'+AUTOMATION_INITIAL_GUIDANCE:dataset==='bfcl'?BFCL_DECISION_STRATEGY:INITIAL_USER_STRATEGIES[dataset];
   if(seedStrategy===undefined)throw Error(`No reviewed manual initialization for ${dataset}`);
   guidance={source:'manual-public-task-user-initialization',version:INITIAL_USER_STRATEGIES_VERSION,seedStrategySha256:createHash('sha256').update(seedStrategy).digest('hex'),scope:'Generic public task and interface guidance only; no private reference answers, task-ID rules, test assertions, or extra permissions. The fixed system and public contracts remain authoritative.'};
  }else if(selection==='pr10-selected'){

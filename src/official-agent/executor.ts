@@ -1,6 +1,5 @@
 import {compileAgent,type AgentDefinition,type CompiledAgent} from '@codesoul-co/ditto/runtime';
 import type {ModelProvider,SampleOutput} from '@codesoul-co/ditto/worker/infer';
-import type {WorkerDefinition} from '@codesoul-co/ditto/worker';
 import type {RegisteredTool} from '@codesoul-co/ditto/worker/interaction';
 import {isDeepStrictEqual} from 'node:util';
 import type {BenchmarkTask,CheckerAudit} from '../domain.js';
@@ -19,18 +18,17 @@ import {ModelOutputFormatError} from '../graph-agent/bindings.js';
 import type {GraphAgentResult,ModelResponseRecord} from '../graph-agent/executor.js';
 import {createTaskRetrieval} from '../graph-agent/retrieval.js';
 import {NODE_SYSTEM_PROMPT,NODE_SYSTEM_VERSION} from '../graph-agent/system.js';
-import {automationScope,AUTOMATION_TOOLS} from '../benchmark/automation.js';
+import {automationScope} from '../benchmark/automation.js';
 import {createAutomationTools} from '../ditto/automation-tools.js';
 import {bfclScope,BFCL_GUIDE} from '../benchmark/bfcl.js';
 import {createBfclTools} from '../ditto/bfcl-tools.js';
 import {AutomationActorBudgetExceeded} from '../execution/automation-budget.js';
-import {createOfficialDataWorker} from './helpers.js';
-import {createToolProgressTracker} from './progress.js';
 import {HOST_INFER_MESSAGES_SCHEMA} from './native-contracts.js';
 import {validateNativeLiteral} from './native-validation.js';
 import {DefinitionError} from '../graph-agent/schema.js';
+import {assertOfficialNodeOrigins} from './schema.js';
 
-export const OFFICIAL_EXECUTOR_VERSION='ditto-official-compiled-agent-v1';
+export const OFFICIAL_EXECUTOR_VERSION='ditto-official-compiled-agent-v2-native-only';
 export const OFFICIAL_EVIDENCE_VERSION='official-native-source-map-v1';
 
 export class OfficialAgentContractError extends Error {
@@ -46,7 +44,7 @@ export interface OfficialAgentResult extends GraphAgentResult {
  readonly sourceMap:CompiledAgent['sourceMap'];
  readonly executorVersion:typeof OFFICIAL_EXECUTOR_VERSION;
 }
-export interface OfficialExecutionOptions {readonly tools?:readonly RegisteredTool[];readonly workers?:readonly WorkerDefinition[];}
+export interface OfficialExecutionOptions {readonly tools?:readonly RegisteredTool[];}
 
 const modelErrors=new Set(['INVALID_MODEL_OUTPUT','INCOMPLETE_MODEL_OUTPUT','NO_CONSENSUS']);
 const infrastructureErrors=new Set(['TIMEOUT','CANCELLED','PROVIDER_UNAVAILABLE','RETRIEVAL_BACKEND_ERROR','RETRIEVAL_PROVIDER_UNAVAILABLE','RETRIEVAL_TIMEOUT','RETRIEVAL_CANCELLED']);
@@ -70,13 +68,14 @@ function messageText(value:unknown,nodeId:string):string{
   if(part?.type==='json'&&Object.hasOwn(part,'data'))return JSON.stringify(part.data);
   throw new OfficialAgentContractError('Unsupported native message part in final answer',nodeId);
  }).join('\n');
- throw new OfficialAgentContractError('Final output must be an answer string or native MessagePart[] content; explicitly serialize numeric/tool values with HOST.DATA.TRANSFORM operation:"text" before projecting Graph/Loop output',nodeId);
+ throw new OfficialAgentContractError('Final output must be a string or native text/JSON MessagePart[]',nodeId);
 }
 
 /** The npm compiler owns expressions, Subgraph expansion, bindings, DAG and Loop scheduling. */
 export async function runOfficialAgent(definition:AgentDefinition,task:BenchmarkTask,shared:ExperimentRuntime,settings:ProviderSettings,options:OfficialExecutionOptions={}):Promise<OfficialAgentResult>{
  let compiled:CompiledAgent;
- try{compiled=compileAgent(definition);}catch(error){
+ try{compiled=compileAgent(definition);assertOfficialNodeOrigins(compiled.definition);}catch(error){
+  if(error instanceof DefinitionError)throw new OfficialAgentContractError(error.detail,undefined,error.path);
   const diagnostic=(error as {diagnostic?:{path?:string;message?:string}})?.diagnostic;
   throw new OfficialAgentContractError(diagnostic?.message??(error instanceof Error?error.message:String(error)),undefined,diagnostic?.path);
  }
@@ -86,7 +85,7 @@ export async function runOfficialAgent(definition:AgentDefinition,task:Benchmark
  const toolCatalog=automation?`Available official task-world tools:\n${JSON.stringify(automation.tools)}`:bfcl?`${BFCL_GUIDE}\nAvailable official conversation tools:\n${JSON.stringify(bfcl.tools)}`:'';
  const taskRequirements=taskOutputRequirements(task),originalTaskMessage={role:'user' as const,content:`Original task:\n${task.prompt}\n\nTask output requirements:\n${taskRequirements}`};
  const model={provider:shared.providerName,model:shared.model};
- const host={model,generation:GENERATION,system:NODE_SYSTEM_PROMPT,taskRequirements,originalTaskMessage,taskMessage:originalTaskMessage.content,
+ const host={model,generation:GENERATION,system:NODE_SYSTEM_PROMPT,taskRequirements,originalTaskMessage,taskMessage:originalTaskMessage.content,actions:automation?.tools??bfcl?.tools??[],
   messages:[{role:'system',content:NODE_SYSTEM_PROMPT},originalTaskMessage],toolCatalog};
  const input={task:{id:task.id,dataset:task.dataset,prompt:task.prompt,outputInstruction:task.outputInstruction},host};
  const standard=createBenchmarkTools(),retrieval=createTaskRetrieval(task);
@@ -102,8 +101,7 @@ export async function runOfficialAgent(definition:AgentDefinition,task:Benchmark
    return response;
   }catch(error){providerFault=error;throw error;}
  }};
- const progress=createToolProgressTracker();
- const scoped=createExperimentRuntime(settings,{provider:recordingProvider,managedProvider:true,tools:[...standard,...createAutomationTools(),...createBfclTools(),...(options.tools??[])],workers:[retrieval.worker,createOfficialDataWorker(progress),...(options.workers??[])],memory:createTaskMemory(),reflectionEvent:async event=>{
+ const scoped=createExperimentRuntime(settings,{provider:recordingProvider,managedProvider:true,tools:[...standard,...createAutomationTools(),...createBfclTools(),...(options.tools??[])],workers:[retrieval.worker],memory:createTaskMemory(),reflectionEvent:async event=>{
   if(event.outcome==='exhausted')exhaustedReflections.set(String(event.nodeId),event.error??'Model reflection did not satisfy its fixed response contract');
   await shared.reflectionEvent?.(event);
  }});
@@ -136,7 +134,10 @@ export async function runOfficialAgent(definition:AgentDefinition,task:Benchmark
    }
    if(taskRequirements)prepared.messages.push({role:'user',content:`Fixed public task output requirements (apply to final answers; preserve an explicitly requested intermediate artifact format):\n${taskRequirements}`});
    try{validateNativeLiteral(prepared.messages,HOST_INFER_MESSAGES_SCHEMA,`${sourceFor(event)?.path??'nodes/'+nodeId}/input/messages`);}
-   catch(error){if(error instanceof DefinitionError)throw new OfficialAgentContractError(`${error.detail}. This host requires string content or {type:"text",text:string}[]; use HOST.DATA.TRANSFORM text/json/concat to serialize data. $op:concat joins arrays, not text.`,nodeId,error.path);throw error;}
+   catch(error){if(error instanceof DefinitionError)throw new OfficialAgentContractError(`${error.detail}. Use native text/JSON message parts or a string. $op:concat joins arrays, not text.`,nodeId,error.path);throw error;}
+   prepared.messages=prepared.messages.map((message:any)=>Array.isArray(message.content)&&message.content.some((part:any)=>part.type==='json')
+    ? {...message,content:messageText(message.content,nodeId)} : message);
+   if(prepared.actions!==undefined&&!isDeepStrictEqual(prepared.actions,host.actions))throw new OfficialAgentContractError('actions must use the current benchmark tool descriptors from input.host.actions',nodeId);
    if(type==='INFER.REASONING.REFLECT'){
     const criteria=(prepared.criteria??[]).map((c:any)=>c.description);
     validateCheckerCriteria(task.dataset,criteria);
@@ -148,22 +149,11 @@ export async function runOfficialAgent(definition:AgentDefinition,task:Benchmark
     reflectionBindings.set(nodeId,{target,targetNodeId,feedback:[],criteria:prepared.criteria.map((c:any)=>c.description)});
    }
   }
-  if(type==='HOST.DATA.TRANSFORM'&&prepared?.operation==='evidence'){
-   const declaration=declarationFor(event),source=sourceFor(event);
-   prepared.provenance=references(declaration?.input).filter(r=>r.startsWith('nodes.')).map(ref=>{
-    const [,id,...path]=ref.split('.'),producer=definition.graphs[source?.graphId??'']?.nodes.find(n=>n.id===id);
-    return{graphId:source?.graphId,nodeId:id,nativePath:path,...(producer&&'type'in producer?{nodeType:producer.type}:{})};
-   });
-  }
   nodeInputs[nodeId]=structuredClone(prepared);return prepared;
  };
  const complete=(event:CapabilityCompletion):unknown=>{
   const nodeId=key(event),type=String(event.nodeType),raw=event.output as any;
   rawNodeOutputs[nodeId]=structuredClone(raw);executedNodeIds.push(nodeId);trace.push({graphId:event.graphId,nodeId:event.nodeId,output:structuredClone(raw)});
-  if(automation&&type==='INTERACTION.ACT.TOOL'){
-   const call=nodeInputs[nodeId]?.call;
-   if(call&&(AUTOMATION_TOOLS as readonly string[]).includes(call.name))progress.record(call,raw);
-  }
   if(type.startsWith('INTERACTION.')){
    try{automation?.assertHealthy();bfcl?.assertHealthy();}catch(error){throw Object.assign(error instanceof Error?error:new Error(String(error)),{infrastructureFailure:true});}
   }
@@ -192,6 +182,7 @@ export async function runOfficialAgent(definition:AgentDefinition,task:Benchmark
   const answer=await captureCapabilityExecution({before:prepare,after:complete},()=>compiled.run(scoped.runtime,input,{
    ...(signal?{signal}:{}),onGraph:event=>{if(event.status==='started')executedGraphIds.push(event.graphId);},onBoundary:boundary=>{state=structuredClone(boundary.state);},
   }));
+  if(providerFault)throw providerFault;
   return result(messageText(answer,'output'));
  }catch(error){
   if(error instanceof AutomationActorBudgetExceeded||providerFault instanceof AutomationActorBudgetExceeded)return{...result(''),executionBudget:(providerFault instanceof AutomationActorBudgetExceeded?providerFault:error as AutomationActorBudgetExceeded).outcome};

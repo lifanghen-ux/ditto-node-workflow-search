@@ -2,6 +2,7 @@ import type {DatasetName} from '../domain.js';
 
 /** Public, manually authored user priors. They neither change the frozen system nor grant tools. */
 export const INITIAL_USER_STRATEGIES_VERSION='public-task-user-initialization-v4';
+export const AUTOMATION_NATIVE_DECISION_STRATEGY='Complete the original task using the official tool calls. Discover endpoint contracts using api_search. For api_fetch send method, url, params and body; use JSON null for absent params/body, otherwise JSON-encoded strings. Inspect observations before acting again. Finish with a truthful reply after completing the requested changes.';
 
 export const INITIAL_USER_STRATEGIES:Readonly<Partial<Record<DatasetName,string>>>=Object.freeze({
  drop:`Answer the original question using only the supplied passage. Identify its exact target and every stated condition before choosing an answer; do not substitute a nearby quantity, ranking, time period or population group.
@@ -20,9 +21,9 @@ Use a clear general solution with standard-library facilities when appropriate. 
 Output a single Python code block containing the complete implementation, with required imports and helpers. Do not return a partial function body, a signature scaffold, pseudocode, test assertions, demonstration calls, explanations or a claim of test success. Follow any more specific public output requirement.`,
 });
 
-/** Append to the existing Automation decision instruction; never replace its JSON/tool contract. */
-export const AUTOMATION_INITIAL_GUIDANCE=`Use the existing strict JSON decision contract and only the registered official tools. This guidance does not create services, credentials, endpoints or execution permissions.
+/** Optional user guidance for the native Automation tool interface. */
+export const AUTOMATION_INITIAL_GUIDANCE=`Use only the registered official tools through the native tool interface.
 Before acting, identify every requested real-world change and its dependencies from the original task, including required links, associations and notifications. Distinguish creating, updating, finding and reporting; do not substitute one operation for another. Track which requested effects have actual supporting observations and which remain unresolved.
 Choose the next action using the actual earlier requests, exact arguments and returned observations. Discover the needed endpoint contract, then reuse it when applicable instead of repeatedly searching for an endpoint already available. Match the method, path identifiers, query parameters and body fields to that contract. Reuse real returned identifiers; do not invent them or mix identifiers from different resources.
 If a tool reports an error, use that error to correct a concrete argument or choose an available alternative. Repeating unchanged arguments under unchanged conditions is not a repair. An empty or no-value response alone proves neither failure nor task completion; consult the endpoint contract and, when needed, use one useful verification. Do not repeat a successful write merely to obtain a fuller response or create duplicate resources.
-Return done only when actual tool observations support all requested actions. A plan, fluent summary or a partial set of changes is not completion evidence. Preserve the existing JSON and tool-argument requirements exactly; do not add a prose answer outside the declared decision object.`;
+Finish only when actual tool observations support all requested actions. A plan, fluent summary or partial changes are insufficient. Preserve the official tool-argument requirements and give a truthful final reply.`;

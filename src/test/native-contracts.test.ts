@@ -10,8 +10,8 @@ import {NODE_TYPES} from '../graph-agent/schema.js';
 import {NATIVE_CONTRACTS,HOST_TOOL_CONTRACTS,nativeOutputSchema} from '../official-agent/native-contracts.js';
 
 test('catalogue covers the registered leaf names and serializes without creating capabilities',()=>{
- assert.deepEqual(Object.keys(NATIVE_CONTRACTS).sort(),[...NODE_TYPES,'HOST.DATA.TRANSFORM'].sort());
- assert.equal(Object.keys(JSON.parse(JSON.stringify(NATIVE_CONTRACTS))).length,NODE_TYPES.length+1);
+ assert.deepEqual(Object.keys(NATIVE_CONTRACTS).sort(),[...NODE_TYPES].sort());
+ assert.equal(Object.keys(JSON.parse(JSON.stringify(NATIVE_CONTRACTS))).length,NODE_TYPES.length);
  assert(!NATIVE_CONTRACTS['INTERACTION.ACT.MCP']);
  assert.match(NATIVE_CONTRACTS['RETRIEVAL.SEARCH']!.notes.join(' '),/only lexical segments/);
 });
@@ -59,6 +59,6 @@ test('registered pure tool schemas and native ACT/OBSERVE paths distinguish arit
   assert.equal(literalShape.properties?.structuredContent?.properties?.matches?.type,'array');assert(!literalShape.properties?.structuredContent?.properties?.result);
   const automationShape=nativeOutputSchema('INTERACTION.ACT.TOOL',{call:{name:'api_fetch'}});
   assert.equal(automationShape.properties?.content?.type,'string');assert(!automationShape.properties?.structuredContent);
-  assert.equal(nativeOutputSchema('HOST.DATA.TRANSFORM',{operation:'evidence'}).type,'string');
+  assert.equal(Object.hasOwn(NATIVE_CONTRACTS,'HOST.DATA.TRANSFORM'),false);
  }finally{await closeBenchmarkTools(tools);}
 });

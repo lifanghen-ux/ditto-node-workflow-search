@@ -6,7 +6,6 @@ import {loadBenchmark,DockerPythonJudge} from '../dist/benchmark/index.js';
 import {loadProviderSettings} from '../dist/config.js';
 import {createExperimentRuntime} from '../dist/ditto/runtime.js';
 import {officialBaseline} from '../dist/official-agent/baselines.js';
-import {automationLayeredController} from '../dist/official-agent/layered-controller.js';
 import {loadOfficialInitialization} from '../dist/official-agent/initialization.js';
 import {runOfficialAgent} from '../dist/official-agent/executor.js';
 import {searchOfficialWorkflows} from '../dist/official-agent/search.js';
@@ -25,6 +24,7 @@ import {GENERATION} from '../dist/protocol.js';
 const flags=new Map();for(let i=2;i<process.argv.length;i+=2){if(!process.argv[i+1])throw Error('Missing flag value');flags.set(process.argv[i].replace(/^--/,''),process.argv[i+1]);}
 const dataset=flags.get('dataset');
 if(!['drop','humaneval','mbpp','automationbench','bfcl'].includes(dataset))throw Error('One supported --dataset is required');
+if(flags.get('controller')&&flags.get('controller')!=='default')throw Error('Historical Automation controllers using local graph nodes are retired; use the native default.');
 const store=new UnifiedRunStore(resolve(flags.get('output')??`runs/contract-small/${dataset}`));
 const resume=flags.get('resume')==='true',previous=await store.optional('manifest.json');
 if(previous&&!resume)throw Error('Existing experiment directory; use --resume true only for the same execution identity');
@@ -65,7 +65,7 @@ try{
  await store.write('selection.json',{data:benchmark.identity,sourceCount:benchmark.tasks.length,selectionRule:dataset==='bfcl'?'one per public category, sha256(42:id) order':'sha256(42:id) order',tasks});
  const subset={...benchmark,tasks};
  const initialization=loadOfficialInitialization(dataset,flags.get('initialization')??'baseline');
- const initialDefinition=structuredClone(dataset==='automationbench'&&flags.get('controller')==='layered-v10'?automationLayeredController():officialBaseline(dataset));initialDefinition.config={...initialDefinition.config,...(initialization.seedStrategy?{strategy:initialization.seedStrategy}:{}),firstTaskRepeat:initialization.presentation==='repeat-task-on-first-sample'};
+ const initialDefinition=officialBaseline(dataset);initialDefinition.config={...initialDefinition.config,...(initialization.seedStrategy?{strategy:initialization.seedStrategy}:{}),firstTaskRepeat:initialization.presentation==='repeat-task-on-first-sample'};
  Object.assign(manifest,{initialization,dataIdentity:benchmark.identity,taskIds:tasks.map(t=>t.id),status:'searching'});await store.write('manifest.json',manifest);
  if(flags.get('preflight-only')==='true'){validateOfficialDefinition(initialDefinition);manifest.status='preflight-passed';}else{
  shared=createExperimentRuntime(settings,{timeBudget,connectTimeoutMs:10000,beforeProviderCall:async input=>{await budget.beforeProviderCall(input);await store.append('provider-requests.jsonl',{metadata:input.metadata,input});},afterProviderCall:async event=>{await budget.afterProviderCall(event);await store.append('provider-responses.jsonl',{metadata:event.input.metadata,output:event.output,error:event.error?.message,diagnostics:event.diagnostics});}});

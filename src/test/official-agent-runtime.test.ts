@@ -7,6 +7,8 @@ import {createExperimentRuntime} from '../ditto/runtime.js';
 import {withWorkflowTimeBudget} from '../execution/time-budget.js';
 import {NODE_SYSTEM_PROMPT} from '../graph-agent/system.js';
 import {bfclScope} from '../benchmark/bfcl.js';
+import {generatedTools} from '../graph-agent/tools.js';
+import {parseOfficialProposal} from '../official-agent/search.js';
 
 const settings={baseUrl:'https://example.invalid',apiKey:'offline',model:'mock',concurrency:2,timeoutMs:3000};
 const task:BenchmarkTask={id:'official-public-fixture',dataset:'drop',prompt:'Passage: Team A scored 21, then scored another 21.\nQuestion: How many total?',outputInstruction:'Return only the numeric answer.',metadata:{}};
@@ -14,10 +16,17 @@ const ref=(path:string)=>({$ref:path});
 const messages=()=>({$op:'concat',args:[ref('input.host.messages'),[{role:'user',content:'Return the requested final answer.'}]]});
 const solve=(id='solve',dependsOn:string[]=[])=>({id,type:'INFER.REASONING.SAMPLE',dependsOn,input:{messages:messages(),model:ref('input.host.model'),generation:ref('input.host.generation')}});
 const base=():any=>({version:1,id:'official-fixture',graphs:{main:{nodes:[solve()],output:ref('nodes.solve.output.message.content')}}});
-async function execute(definition:AgentDefinition,respond:(input:any,index:number)=>any=()=>({message:{role:'assistant',content:'42'},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}})){
+function nativeDecision(decision:{done:boolean;tool:string;arguments:object;finalAnswer?:string},index:number){
+ assert(decision,'Unexpected extra model call');
+ const usage={inputTokens:2,outputTokens:1,totalTokens:3};
+ if(decision.done)return{message:{role:'assistant' as const,content:decision.finalAnswer??''},finishReason:'stop' as const,usage};
+ const actionRequests=[{id:`call-${index}`,name:decision.tool,arguments:decision.arguments as any}];
+ return{message:{role:'assistant' as const,content:'',metadata:{actionRequests}},finishReason:'action_request' as const,actionRequests,usage};
+}
+async function execute(definition:AgentDefinition,respond:(input:any,index:number)=>any=()=>({message:{role:'assistant',content:'42'},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}}),options:Parameters<typeof runOfficialAgent>[4]={}){
  const calls:any[]=[];
  const shared=createExperimentRuntime(settings,{provider:{async invoke(input){calls.push(structuredClone(input));return respond(input,calls.length);}}});
- try{return{result:await withWorkflowTimeBudget({requestMs:3000,workflowMs:5000},()=>runOfficialAgent(definition,task,shared,settings)),calls};}finally{await shared.close();}
+ try{return{result:await withWorkflowTimeBudget({requestMs:3000,workflowMs:5000},()=>runOfficialAgent(definition,task,shared,settings,options)),calls};}finally{await shared.close();}
 }
 
 test('official compiler executes a native SAMPLE with host messages and real usage accounting',async()=>{
@@ -32,7 +41,7 @@ test('host rejects provider-incompatible message content with a public field pat
  for(const content of [['plain string array'],{unexpected:'JSON object'},42]){
   const definition=base();definition.graphs.main.nodes[0].input.messages={$op:'concat',args:[ref('input.host.messages'),[{role:'user',content}]]};
   let calls=0;
-  await assert.rejects(execute(definition,()=>{calls++;throw Error('Provider must not be called');}),(error:any)=>error instanceof OfficialAgentContractError&&/\/input\/messages\/2\/content/.test(error.publicIssue.path)&&/HOST.DATA.TRANSFORM/.test(error.publicMessage));
+  await assert.rejects(execute(definition,()=>{calls++;throw Error('Provider must not be called');}),(error:any)=>error instanceof OfficialAgentContractError&&/\/input\/messages\/2\/content/.test(error.publicIssue.path)&&/native text\/JSON message parts/.test(error.publicMessage));
   assert.equal(calls,0);
  }
  const definition=base();definition.graphs.main.nodes[0].input.messages={$op:'concat',args:[ref('input.host.messages'),[{role:'user',content:[{type:'text',text:'Public evidence'}]}]]};
@@ -72,21 +81,21 @@ test('host policy rejects dynamic system, model and dropped-task mutations befor
 });
 
 test('native task-local Memory write/search is consumed without global output unwrapping',async()=>{
- const definition=base(),node=definition.graphs.main.nodes[0];node.dependsOn=['recall'];node.input.messages={$op:'concat',args:[ref('input.host.messages'),[{role:'user',content:ref('nodes.evidence')}]]};node.dependsOn=['evidence'];
+ const definition=base(),node=definition.graphs.main.nodes[0];node.dependsOn=['recall'];node.input.messages={$op:'concat',args:[ref('input.host.messages'),[{role:'user',content:[{type:'json',data:ref('nodes.recall.output')}]}]]};
  definition.graphs.main.nodes.unshift(
   {id:'remember',type:'MEMORY.WRITE',input:{memories:[{key:'passage',content:ref('input.task.prompt')}]}},
   {id:'recall',type:'MEMORY.SEARCH',dependsOn:['remember'],input:{query:ref('input.task.prompt'),limit:1}},
-  {id:'evidence',type:'HOST.DATA.TRANSFORM',dependsOn:['recall'],input:{operation:'evidence',value:ref('nodes.recall.output')}},
  );
  const {result,calls}=await execute(definition);assert.equal(result.answer,'42');assert.match(JSON.stringify(calls[0].messages),/Team A scored 21/);
- assert.match(JSON.stringify(calls[0].messages),/Artifact provenance/);assert.match(JSON.stringify(calls[0].messages),/HOST.DATA.TRANSFORM/);
+ assert.match(JSON.stringify(calls[0].messages),/Artifact provenance/);assert.match(JSON.stringify(calls[0].messages),/MEMORY.SEARCH/);
  assert(Array.isArray(result.rawNodeOutputs['main/remember'].output));assert(Array.isArray(result.rawNodeOutputs['main/recall'].output));
 });
 
-test('declared malformed model JSON stays a quality failure, while host binding errors stay engineering failures',async()=>{
+test('the execution boundary rejects a historical host node before starting the provider',async()=>{
  const definition=base();definition.graphs.main.nodes.push({id:'parsed',type:'HOST.DATA.TRANSFORM',dependsOn:['solve'],input:{operation:'parse',sourceKind:'model-json',value:ref('nodes.solve.output.message.content')}});definition.graphs.main.output=ref('nodes.parsed.answer');
- const {result}=await execute(definition,()=>({message:{role:'assistant',content:'not JSON'},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}}));
- assert.equal(result.answer,'');assert.equal(result.modelFailure?.kind,'model-output');assert.equal(result.totalTokens,3);
+ let calls=0;
+ await assert.rejects(execute(definition,()=>{calls++;}),(error:any)=>error instanceof OfficialAgentContractError&&/Only Ditto package node types/.test(error.publicMessage));
+ assert.equal(calls,0);
  const wrong=base();wrong.graphs.main.output=ref('nodes.solve.missing');
  await assert.rejects(execute(wrong),(error:any)=>error instanceof OfficialAgentContractError&&(error as any).partialRun?.modelResponses.length===1);
 });
@@ -98,10 +107,27 @@ test('provider errors preserve their original infrastructure identity and partia
 test('ordinary registered tool errors remain actual observations for a following solver',async()=>{
  const definition=base(),solver=definition.graphs.main.nodes[0];
  definition.graphs.main.nodes.unshift({id:'arith',type:'INTERACTION.ACT.TOOL',input:{call:{id:'bad-expression',name:'bounded_arithmetic',arguments:{expression:'not arithmetic'}}}},
-  {id:'observation',type:'INTERACTION.OBSERVE',dependsOn:['arith'],input:{result:ref('nodes.arith')}},
-  {id:'evidence',type:'HOST.DATA.TRANSFORM',dependsOn:['observation'],input:{operation:'json',value:ref('nodes.observation')}});
- solver.dependsOn=['evidence'];solver.input.messages={$op:'concat',args:[ref('input.host.messages'),[{role:'user',content:ref('nodes.evidence')}]]};
+  {id:'observation',type:'INTERACTION.OBSERVE',dependsOn:['arith'],input:{result:ref('nodes.arith')}});
+ solver.dependsOn=['observation'];solver.input.messages={$op:'concat',args:[ref('input.host.messages'),[{role:'user',content:ref('nodes.observation.message.content')}]]};
  const {result,calls}=await execute(definition);assert.equal(result.answer,'42');assert.equal(result.rawNodeOutputs['main/arith'].status,'failed');assert.match(JSON.stringify(calls[0].messages),/unsupported characters/);
+});
+
+test('search-declared tool code is available only to its candidate through the native tool node',async()=>{
+ const definition=base(),solver=definition.graphs.main.nodes[0];
+ definition.graphs.main.nodes.unshift({id:'normalize',type:'INTERACTION.ACT.TOOL',input:{call:{id:'normalize-answer',name:'normalize_public_text',arguments:{text:'  42  '}}}});
+ solver.dependsOn=['normalize'];
+ solver.input.messages={$op:'concat',args:[ref('input.host.messages'),[{role:'user',content:ref('nodes.normalize.structuredContent.result.value')}]]};
+ const proposal=parseOfficialProposal(JSON.stringify({rationale:'Normalize a public answer.',definition,toolArtifacts:[{
+  name:'normalize_public_text',description:'Trim whitespace',inputSchema:{type:'object',properties:{text:{type:'string'}},required:['text']},
+  executeSource:'function(args){return {value:args.text.trim()};}',
+ }]}));
+ const custom=generatedTools(proposal.toolArtifacts??[]);
+ try{
+  const {result,calls}=await execute(proposal.definition,undefined,{tools:custom.tools});
+  assert.equal(result.rawNodeOutputs['main/normalize'].structuredContent.result.value,'42');
+  assert.equal(calls[0].messages[2].content,'42');
+  await assert.rejects(execute(proposal.definition),OfficialAgentContractError);
+ }finally{await custom.close();}
 });
 
 test('official-world infrastructure failures cannot become normal tool observations or quality zero',async()=>{
@@ -125,7 +151,7 @@ test('BFCL baseline supplies one structured observation and executes call, respo
  const state=()=>({turn:0,complete,history:[{role:'user',content:'Add 20 and 22.'}],functions:[{name:'add',description:'Compute sum',parameters:{type:'object',properties:{a:{type:'integer'},b:{type:'integer'}}}}]});
  const fakeWorld:any={tools:['bfcl_state','bfcl_call','bfcl_respond'].map(name=>({name,description:name,inputSchema:{type:'object',additionalProperties:true}})),assertHealthy(){},async call(name:string,args:any){actions.push(name);if(name==='bfcl_respond'){complete=true;return state();}if(name==='bfcl_call'){assert.deepEqual(args.calls,[{name:'add',arguments:{a:20,b:22}}]);return{turn:0,observations:['42'],complete:false};}return state();}};
  const decisions=[{done:false,tool:'bfcl_call',arguments:{turn:0,calls:[{name:'add',arguments:{a:20,b:22}}]}},{done:false,tool:'bfcl_respond',arguments:{turn:0,message:'42'}},{done:true,tool:'',arguments:{}}];
- const shared=createExperimentRuntime(settings,{provider:{async invoke(input){seen.push(input);return{message:{role:'assistant',content:JSON.stringify(decisions[seen.length-1])},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};}}});
+ const shared=createExperimentRuntime(settings,{provider:{async invoke(input){seen.push(input);return nativeDecision(decisions[seen.length-1]!,seen.length);}}});
  try{const result=await bfclScope.run(fakeWorld,()=>runOfficialAgent(definition,{...task,dataset:'bfcl'},shared,settings));assert.equal(result.modelFailure,undefined);assert.deepEqual(actions,['bfcl_state','bfcl_call','bfcl_respond']);assert.equal(seen.length,2);assert(!result.executionBudget);assert.equal(JSON.stringify(seen[0].messages).split('Compute sum').length-1,1);assert.match(JSON.stringify(seen[1].messages),/42/);}finally{await shared.close();}
 });
 
@@ -137,8 +163,8 @@ test('BFCL missing capability reply reveals new tools without automatic business
  const state=()=>({turn,complete,history:[{role:'user',content:'PUBLIC_REQUEST'},...(turn?[{role:'assistant',content:'Cannot run it without the function.'},{role:'user',content:'NEW_PUBLIC_FUNCTION'}]:[])],functions:[{name:'status',description:'INITIAL_SCHEMA'},...(turn?[{name:'perform',description:'ADDED_SCHEMA'}]:[])]});
  const fakeWorld:any={tools:['bfcl_state','bfcl_call','bfcl_respond'].map(name=>({name,description:name,inputSchema:{type:'object',additionalProperties:true}})),assertHealthy(){},async call(name:string,args:any){actions.push(name);if(name==='bfcl_respond'){assert.equal(args.turn,turn);turn++;complete=turn===2;return state();}if(name==='bfcl_call'){assert.equal(turn,1);assert.equal(args.calls[0].name,'perform');return{turn,complete:false,observations:['ACTUAL_SUCCESS']};}return state();}};
  const decisions=[{done:false,tool:'bfcl_respond',arguments:{turn:0,message:'Cannot run it without the function.'}},{done:false,tool:'bfcl_call',arguments:{turn:1,calls:[{name:'perform',arguments:{}}]}},{done:false,tool:'bfcl_respond',arguments:{turn:1,message:'Done based on ACTUAL_SUCCESS'}},{done:true,tool:'',arguments:{}}];
- const shared=createExperimentRuntime(settings,{provider:{async invoke(input){seen.push(input);return{message:{role:'assistant',content:JSON.stringify(decisions[seen.length-1])},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};}}});
- try{const definition=officialBaseline('bfcl');const result=await bfclScope.run(fakeWorld,()=>runOfficialAgent(definition,{...task,dataset:'bfcl'},shared,settings));assert.equal(result.modelFailure,undefined);assert.deepEqual(actions,['bfcl_state','bfcl_respond','bfcl_call','bfcl_respond']);assert.doesNotMatch(JSON.stringify(seen[0].messages),/ADDED_SCHEMA/);assert.match(JSON.stringify(seen[1].messages),/ADDED_SCHEMA/);assert.equal(JSON.stringify(seen[1].messages).split('INITIAL_SCHEMA').length-1,1);assert.equal(JSON.stringify(seen[1].messages).split('PUBLIC_REQUEST').length-1,1);assert.match(JSON.stringify(seen[2].messages),/ACTUAL_SUCCESS/);assert.match(JSON.stringify(seen[0].messages),/Calling bfcl_state does not advance/);}finally{await shared.close();}
+ const shared=createExperimentRuntime(settings,{provider:{async invoke(input){seen.push(input);return nativeDecision(decisions[seen.length-1]!,seen.length);}}});
+ try{const definition=officialBaseline('bfcl');const result=await bfclScope.run(fakeWorld,()=>runOfficialAgent(definition,{...task,dataset:'bfcl'},shared,settings));assert.equal(result.modelFailure,undefined);assert.deepEqual(actions,['bfcl_state','bfcl_respond','bfcl_call','bfcl_respond']);assert.doesNotMatch(JSON.stringify(seen[0].messages),/ADDED_SCHEMA/);assert.match(JSON.stringify(seen[1].messages),/ADDED_SCHEMA/);assert.equal(seen[1].messages.filter((m:any)=>m.role==='tool'&&String(m.content).includes('NEW_PUBLIC_FUNCTION')).length,1);assert.match(JSON.stringify(seen[2].messages),/ACTUAL_SUCCESS/);assert.match(JSON.stringify(seen[0].messages),/Calling bfcl_state does not advance/);}finally{await shared.close();}
  const first=transformOfficialData({operation:'bfcl-history',value:{error:'Stale turn'},evidence:'ERROR_EVIDENCE',history:[]}).history;
  const next=transformOfficialData({operation:'bfcl-history',value:{turn:1,history:[],functions:[]},evidence:'FULL_SNAPSHOT',history:[...first,{role:'user',content:'OLD_SNAPSHOT'}]}).history;
  assert.match(next[0].content,/ERROR_EVIDENCE/);assert.match(next[1].content,/FULL_SNAPSHOT/);assert.equal(next.length,2);
@@ -150,7 +176,7 @@ test('BFCL missing capability reply reveals new tools without automatic business
 test('official BFCL forced completion ends the loop before another model request',async()=>{
  const {officialBaseline}=await import('../official-agent/baselines.js');let calls=0;let actions=0;
  const fakeWorld:any={tools:['bfcl_state','bfcl_call','bfcl_respond'].map(name=>({name,description:name,inputSchema:{type:'object',additionalProperties:true}})),assertHealthy(){},async call(name:string){actions++;return name==='bfcl_state'?{turn:0,complete:false,history:[],functions:[]}:{turn:0,observations:['official step limit reached'],complete:true,forced:true};}};
- const shared=createExperimentRuntime(settings,{provider:{async invoke(){calls++;assert.equal(calls,1,'No paid request after official completion');return{message:{role:'assistant',content:JSON.stringify({done:false,tool:'bfcl_call',arguments:{turn:0,calls:[{name:'available',arguments:{}}]}})},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};}}});
+ const shared=createExperimentRuntime(settings,{provider:{async invoke(){calls++;assert.equal(calls,1,'No paid request after official completion');return nativeDecision({done:false,tool:'bfcl_call',arguments:{turn:0,calls:[{name:'available',arguments:{}}]}},calls);}}});
  try{const result=await bfclScope.run(fakeWorld,()=>runOfficialAgent(officialBaseline('bfcl'),{...task,dataset:'bfcl'},shared,settings));assert.equal(actions,2);assert.equal(calls,1);assert.equal(result.executionBudget,undefined);assert.equal(result.rawNodeOutputs['action/observe'].structuredContent.forced,true);}finally{await shared.close();}
 });
 
@@ -171,9 +197,9 @@ test('BFCL next decisions retain executed function arguments, raw None and error
  const shared=createExperimentRuntime(settings,{provider:{async invoke(input){
   const step=requests++;assert(step<decisions.length,'Official completion needs no further model request');
   const messages=input.messages as any[];
-  if(step===1){const index=messages.findIndex(m=>m.role==='assistant');assert(index>=0);assert.deepEqual(JSON.parse(messages[index].content),write);assert.match(messages[index+1].content,/"observations":\["None"\]/);assert.match(messages[index+1].content,/proves neither failure nor successful completion/);}
-  if(step===2||step===3){const index=messages.findIndex(m=>m.role==='assistant'&&JSON.parse(m.content).arguments.calls?.[0]?.name==='read_report');assert(index>=0);assert.deepEqual(JSON.parse(messages[index].content),failed);assert.match(messages[index+1].content,/Requested report is unavailable/);}
-  return{message:{role:'assistant',content:JSON.stringify(decisions[step])},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};
+  if(step===1){const index=messages.findIndex(m=>m.role==='assistant');assert(index>=0);assert.deepEqual(messages[index].metadata.actionRequests[0].arguments,write.arguments);assert.equal(messages[index+1].metadata.actionRequestId,'call-0');assert.match(messages[index+1].content,/"observations":\["None"\]/);}
+  if(step===2||step===3){const index=messages.findIndex(m=>m.role==='assistant'&&m.metadata.actionRequests[0].arguments.calls?.[0]?.name==='read_report');assert(index>=0);assert.deepEqual(messages[index].metadata.actionRequests[0].arguments,failed.arguments);assert.match(messages[index+1].content,/Requested report is unavailable/);}
+  return nativeDecision(decisions[step]!,step);
  }}});
  try{const result=await bfclScope.run(fakeWorld,()=>runOfficialAgent(officialBaseline('bfcl'),{...task,dataset:'bfcl'},shared,settings));assert.equal(result.modelFailure,undefined);assert.equal(requests,4);assert.deepEqual(actions,['bfcl_state','bfcl_call','bfcl_call','bfcl_state','bfcl_respond']);assert.equal(result.executionBudget,undefined);}finally{await shared.close();}
 });
@@ -201,10 +227,10 @@ test('Automation Loop preserves actual endpoint arguments paired with errors and
  const shared=createExperimentRuntime(settings,{provider:{async invoke(input){
   const step=requests++;assert(step<decisions.length,'No unrequested extra model call');const messages=input.messages as any[];
   const recorded=messages.filter(m=>m.role==='assistant');assert.equal(recorded.length,step);
-  for(let index=0;index<recorded.length;index++){const expected=decisions[index]!;assert.deepEqual(JSON.parse(recorded[index].content),{done:false,tool:expected.tool,arguments:expected.arguments});const position=messages.indexOf(recorded[index]);const evidence=messages[position+1];assert.equal(evidence.role,'user');assert.match(evidence.content,/Evidence supplied by declared upstream nodes/);assert(evidence.content.includes(JSON.stringify(bodies[index])),'Exact raw tool response stays paired with its originating endpoint and arguments');}
-  return{message:{role:'assistant',content:JSON.stringify(decisions[step])},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};
+  for(let index=0;index<recorded.length;index++){const expected=decisions[index]!,request=recorded[index].metadata.actionRequests[0];assert.equal(request.name,expected.tool);assert.deepEqual(request.arguments,expected.arguments);const evidence=messages[messages.indexOf(recorded[index])+1];assert.equal(evidence.role,'tool');assert.equal(evidence.metadata.actionRequestId,request.id);assert.equal(evidence.content,bodies[index]);}
+  return nativeDecision(decisions[step]!,step);
  }}});
- try{const result=await automationScope.run(fakeWorld,()=>runOfficialAgent(officialBaseline('automationbench'),{...task,dataset:'automationbench',prompt:'Discover the API and create the requested public record.',outputInstruction:'Use the official tools.'},shared,settings));assert.equal(result.modelFailure,undefined);assert.equal(result.executionBudget,undefined);assert.equal(result.answer,decisions[3]!.finalAnswer);assert.equal(requests,4,'Business complete fields must not be used as official conversation termination');assert.equal(invoked.length,3);assert.equal(result.rawNodeOutputs['action/history'].complete,false);}finally{await shared.close();}
+ try{const result=await automationScope.run(fakeWorld,()=>runOfficialAgent(officialBaseline('automationbench'),{...task,dataset:'automationbench',prompt:'Discover the API and create the requested public record.',outputInstruction:'Use the official tools.'},shared,settings));assert.equal(result.modelFailure,undefined);assert.equal(result.executionBudget,undefined);assert.equal(result.answer,decisions[3]!.finalAnswer);assert.equal(requests,4,'Business complete fields must not be used as official conversation termination');assert.equal(invoked.length,3);assert.equal(result.rawNodeOutputs['action/observe'].source,'api_fetch');}finally{await shared.close();}
 });
 
 test('generic tool history preserves native failure evidence without inferring completion',async()=>{

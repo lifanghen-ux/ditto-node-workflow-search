@@ -33,8 +33,8 @@ test('literal invalid HTTP message parts are rejected even though native Infer a
 
 test('native preflight preserves dynamic JSON, explicit fallback, literal data and Subgraph projections',()=>{
  const d=clone();d.graphs.main.output={answer:{$ref:'nodes.solve.output.message.content'},fallback:{$ref:'nodes.context.absent',default:'intentional fallback'}};assert.doesNotThrow(()=>validateOfficialDefinition(d));
- const p=clone();p.graphs.main.nodes.push({id:'parsed',type:'HOST.DATA.TRANSFORM',dependsOn:['solve'],input:{operation:'parse',sourceKind:'model-json',value:{$ref:'nodes.solve.output.message.content'}}});p.graphs.main.output={$ref:'nodes.parsed.arbitrary.nested.value'};assert.doesNotThrow(()=>validateOfficialDefinition(p));
- const sub:any={version:1,id:'projected',graphs:{main:{nodes:[{id:'child',kind:'subgraph',graph:'child',input:{$ref:'input'}}],output:{$ref:'nodes.child.output'}},child:{nodes:[{id:'literal',type:'HOST.DATA.TRANSFORM',input:{operation:'coalesce',value:[{$literal:{$ref:'nodes.not-a-real-reference'}}]}}],output:{output:{$ref:'nodes.literal'}}}}};
+ const p=clone();p.graphs.main.nodes[1].input.messages={$op:'concat',args:[{$ref:'input.host.messages'},[{role:'user',content:[{type:'json',data:{$ref:'nodes.context'}}]}]]};assert.doesNotThrow(()=>validateOfficialDefinition(p));
+ const sub:any={version:1,id:'projected',graphs:{main:{nodes:[{id:'child',kind:'subgraph',graph:'child',input:{$ref:'input'}}],output:{$ref:'nodes.child.output'}},child:{nodes:[{id:'context',type:'CONTEXT.LOAD',input:{sources:[{role:'user',content:'evidence'}]}}],output:{loaded:{$ref:'nodes.context'},output:{$literal:{$ref:'nodes.not-a-real-reference'}}}}}};
  assert.doesNotThrow(()=>validateOfficialDefinition(sub));
  for(const dataset of ['drop','humaneval','mbpp','bfcl','automationbench'] as const)assert.doesNotThrow(()=>validateOfficialDefinition(officialBaseline(dataset)));
 });

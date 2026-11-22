@@ -2,7 +2,7 @@
  * Schemas describe resolved native values, not the expression language. A schema is
  * not a resource grant: host registration, task scope and runtime validation win.
  */
-export const NATIVE_CONTRACTS_VERSION='ditto-0.1.5-native-contracts-v6-review';
+export const NATIVE_CONTRACTS_VERSION='ditto-0.1.5-native-contracts-v7-no-host-nodes';
 export interface NativeSchema {
  readonly type?:string|readonly string[];
  readonly properties?:Readonly<Record<string,NativeSchema>>;
@@ -29,7 +29,7 @@ const names=array(name),jsonObject=obj(),nonnegative:NativeSchema={type:'integer
 const reference=obj({uri:name,mediaType:name,digest:name},['uri']);
 const message=obj({role:{enum:['system','user','assistant','tool']},content:choice(text,array(any)),name:text,metadata:jsonObject},['role','content']);
 /** Host restriction of the fixed text-model HTTP adapter; native Infer's unknown[] is broader. */
-export const HOST_INFER_MESSAGES_SCHEMA=array(obj({role:{enum:['system','user','assistant','tool']},content:choice(text,array(obj({type:{enum:['text']},text},['type','text'],false))),metadata:jsonObject},['role','content']));
+export const HOST_INFER_MESSAGES_SCHEMA=array(obj({role:{enum:['system','user','assistant','tool']},content:choice(text,array(choice(obj({type:{enum:['text']},text},['type','text'],false),obj({type:{enum:['json']},data:any},['type','data'],false)))),metadata:jsonObject},['role','content']));
 export const PROGRESS_HISTORY_SCHEMA=obj({complete:bool,history:array(message),progress:obj({version:text,observationIndex:nonnegative,groupId:text,businessError:bool,consecutiveEquivalentFailures:nonnegative,consecutiveUnchangedObservations:nonnegative,requestComparison:text,stalled:bool},['version','observationIndex','groupId','businessError','consecutiveEquivalentFailures','consecutiveUnchangedObservations','requestComparison','stalled'],false)},['complete','history','progress'],false);
 export const EXECUTION_EVIDENCE_SCHEMA=obj({source:text,businessErrors:nonnegative,mutationCount:nonnegative,recentObservations:array(any),currentResources:array(any),sourceObservations:array(any),operationsWithoutResourceRead:array(any),executedOperations:array(any),latestReadbackConflict:bool,effects:array(obj({method:text,url:text,resourceUrl:text,requestedFields:jsonObject,status:{enum:['unverified','witnessed','conflicting']},mismatchedFields:names,unobservedFields:names},['method','url','requestedFields','status'],false)),reviewRecommended:bool},['source','businessErrors','effects','reviewRecommended'],false);
 export const LAYERED_HISTORY_SCHEMA=obj({...PROGRESS_HISTORY_SCHEMA.properties,evidence:EXECUTION_EVIDENCE_SCHEMA,requiresInspection:bool,inspection:choice(jsonObject,{type:'null'})},['complete','history','progress','evidence','requiresInspection','inspection'],false);
@@ -85,7 +85,6 @@ export const NATIVE_CONTRACTS:Readonly<Record<string,NativeContract>>=Object.fre
  'INTERACTION.ACT.TOOL':contract(obj({call},['call']),externalResult,{call:{id:'compute',name:'bounded_arithmetic',arguments:{expression:'2+3'}}},['status','content','structuredContent','error'],['Direct ExternalResult, no output wrapper. Use only currently registered tool names and their exact argument schemas. Success transport status is not proof of task completion; failures may omit structuredContent.'],source('interaction','contracts.d.ts;worker.js')),
  'INTERACTION.OBSERVE':contract(obj({result:externalResult},['result']),observation,{result:{$ref:'nodes.act'}},['message','message.content','structuredContent','status','error'],['Direct Observation; consume the actual ACT ExternalResult, not nodes.act.output. message contains the source result; structuredContent remains optional and tool-specific.'],source('interaction','contracts.d.ts;observe.js')),
  'RETRIEVAL.SEARCH':contract(obj({query:obj({content:text,metadata:jsonObject},['content']),target:obj({name:{enum:['task-public']},type:name,namespace:name,metadata:jsonObject},['name']),strategy:{enum:['lexical']},filter:jsonObject,limit,options:jsonObject},['query','target']),nodeResult(obj({candidates:array(obj({id:name,content:any,score:number,source:obj({target:name,ref:name}),metadata:jsonObject},['content'])),target:obj({name:name,type:name,namespace:name,metadata:jsonObject},['name']),strategy:name,metadata:jsonObject},['candidates','target'],false)),{query:{content:{$ref:'input.task.prompt'}},target:{name:'task-public'},strategy:'lexical',limit:5},['output.candidates','output.candidates.0.content','output.candidates.0.source','output.target'],['Current registered provider searches only lexical segments of this task public input. No external corpus or file/network target is registered. Returned candidates are evidence, not guaranteed correct answers.'], '@codesoul-co/ditto-retrieval@0.1.0/dist/{worker.js,search/schema.js};host:src/graph-agent/retrieval.ts'),
- 'HOST.DATA.TRANSFORM':contract(obj({operation:{enum:['json','text','parse','decision','decision-attempt','automation-review','automation-review-feedback','concat','memory-ids','coalesce','evidence','tool-history','tool-history-progress','tool-history-layered','bfcl-history']},value:any,sourceKind:{enum:['model-json']},allowedTools:names,provenance:array(any),history:array(message),tool:name,decision:obj({done:bool,tool:text,arguments:jsonObject},['done','tool','arguments']),evidence:text,progressThreshold:{type:'integer',minimum:2,maximum:10},compactRepeatedFailures:bool,inspectMutations:bool,stage:text,protocolFailures:nonnegative,maxProtocolFailures:{type:'integer',minimum:1,maximum:3}},['operation']),any,{operation:'evidence',value:{$ref:'nodes.loaded'}},[],['Direct value with operation-specific output; no NodeResult.output wrapper. json/text/concat/evidence return strings; parse/coalesce preserve arbitrary JSON; memory-ids returns IDs. decision returns done/tool/arguments/finalAnswer. decision-attempt structurally decodes one JSON or DSML action, returning valid/protocol; malformed responses allow a bounded same-contract retry without selecting business arguments. history operations require actual executed decision/observation and return complete/history, never select or execute actions. tool-history-progress additionally returns progress.stalled and host-counted consecutiveEquivalentFailures; optional repeated-error compaction retains the actual last action/result and counter. tool-history-layered preserves baseline successful messages and additionally returns actual execution evidence, including opaque-write receipts and conflicting readbacks. automation-review exposes a pending action, display-only decoded payload and actual host evidence; independent reviewer history excludes tagged prior review opinions. automation-review-feedback preserves native findings for the actor and rejects contradictory passed/error output. No successful response proves task completion.'], 'host:src/official-agent/helpers.ts'),
 });
 
 export interface HostToolContract {readonly inputSchema:NativeSchema;readonly structuredContentSchema?:NativeSchema;readonly contentSchema?:NativeSchema;readonly exampleArguments:unknown;readonly source:string;readonly scope:string;}
@@ -104,17 +103,6 @@ export const HOST_TOOL_CONTRACTS:Readonly<Record<string,HostToolContract>>=Objec
 /** Specialize deterministic host primitives and known literal registered tool results. */
 export function nativeOutputSchema(nodeType:string,input?:unknown):NativeSchema {
  const value=input&&typeof input==='object'&&!Array.isArray(input)?input as Record<string,any>:undefined;
- if(nodeType==='HOST.DATA.TRANSFORM'){
-  if(['json','text','concat','evidence'].includes(value?.operation))return text;
-  if(value?.operation==='memory-ids')return names;
-  if(value?.operation==='decision')return obj({done:bool,tool:text,arguments:jsonObject,finalAnswer:text},['done','tool','arguments','finalAnswer'],false);
-  if(value?.operation==='decision-attempt')return DECISION_ATTEMPT_SCHEMA;
-  if(value?.operation==='automation-review')return AUTOMATION_REVIEW_SCHEMA;
-  if(value?.operation==='automation-review-feedback')return AUTOMATION_REVIEW_FEEDBACK_SCHEMA;
-  if(value?.operation==='tool-history-progress')return PROGRESS_HISTORY_SCHEMA;
-  if(value?.operation==='tool-history-layered')return LAYERED_HISTORY_SCHEMA;
-  if(['bfcl-history','tool-history'].includes(value?.operation))return obj({complete:bool,history:array(message)},['complete','history'],false);
- }
  if(nodeType==='INTERACTION.ACT.TOOL'&&typeof value?.call?.name==='string'){
   const tool=HOST_TOOL_CONTRACTS[value.call.name];
   if(tool?.structuredContentSchema)return obj({...externalProperties,structuredContent:tool.structuredContentSchema},['callId','source','status'],false);

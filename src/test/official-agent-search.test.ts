@@ -49,10 +49,10 @@ test('moving a solver into a reusable Subgraph is structural search, not unrelat
  assert.doesNotThrow(()=>validateOfficialChange(OFFICIAL_BASELINE,d));
 });
 
-test('model-error classification cannot be assigned to a non-model parse source',()=>{
+test('search preflight rejects the former local graph extension',()=>{
  const d=clone(OFFICIAL_BASELINE);d.graphs.main.nodes.push({id:'fake',type:'HOST.DATA.TRANSFORM',input:{operation:'parse',sourceKind:'model-json',value:{$ref:'input.task.prompt'}}});
  d.graphs.main.nodes[1].dependsOn.push('fake');d.graphs.main.nodes[1].input.messages={$op:'concat',args:[d.graphs.main.nodes[1].input.messages,[{role:'user',content:{$ref:'nodes.fake'}}]]};
- assert.throws(()=>validateOfficialDefinition(d),/direct native Infer/);
+ assert.throws(()=>validateOfficialDefinition(d),/Only Ditto package node types/);
 });
 
 test('official search preserves parent policy, protected native directions, and private-reference exclusion',async()=>{
@@ -82,7 +82,7 @@ test('legacy memory graph imports into native JSON and executes with the npm com
  solve.dependencies=['context','recall'];solve.config.evidence=[{ref:['nodes','recall']}];
  const imported=migrateLegacyDefinition(old),settings={baseUrl:'https://example.invalid',apiKey:'offline',model:'mock',concurrency:1,timeoutMs:3000};
  const shared=createExperimentRuntime(settings,{provider:{async invoke(input){assert.match(JSON.stringify(input.messages),/49 yards/);return{message:{role:'assistant',content:'49'},finishReason:'stop',usage:{inputTokens:3,outputTokens:1,totalTokens:4}};}}});
- try{const result=await runOfficialAgent(imported.definition,task,shared,settings);assert.equal(result.answer,'49');assert(result.executedNodeIds.includes('main/recall'));assert(result.executedNodeIds.some(id=>id.startsWith('main/transform-')));}finally{await shared.close();}
+ try{const result=await runOfficialAgent(imported.definition,task,shared,settings);assert.equal(result.answer,'49');assert(result.executedNodeIds.includes('main/recall'));assert.equal(result.executedNodeIds.length,4);}finally{await shared.close();}
  const unsupported=clone(old);unsupported.loop.transitions.agent={kind:'repeat',graphId:'agent',maxVisits:2,until:{source:{from:'literal',value:true},operator:'truthy'}};assert.throws(()=>migrateLegacyDefinition(unsupported),/single-pass/);
 });
 

@@ -18,8 +18,8 @@ function connectedAddition():any{
  child.graphs.main.nodes.splice(1,0,
   {id:'compute',type:'INTERACTION.ACT.TOOL',input:{call:{id:'public-find',name:'literal_text_find',arguments:{text:{$ref:'input.task.prompt'},needle:'49'}}}},
   {id:'observe',type:'INTERACTION.OBSERVE',dependsOn:['compute'],input:{result:{$ref:'nodes.compute'}}},
-  {id:'render',type:'HOST.DATA.TRANSFORM',dependsOn:['observe'],input:{operation:'evidence',value:{$ref:'nodes.observe'}}});
- solve.dependsOn=['render'];solve.input.messages={$op:'concat',args:[solve.input.messages,[{role:'user',content:{$ref:'nodes.render'}}]]};return child;
+  {id:'render',type:'CONTEXT.LOAD',dependsOn:['observe'],input:{sources:[{role:'user',content:{$ref:'nodes.observe.message.content'}}]}});
+ solve.dependsOn=['render'];solve.input.messages={$op:'concat',args:[solve.input.messages,[{role:'user',content:[{type:'json',data:{$ref:'nodes.render'}}]}]]};return child;
 }
 const mutation=()=>({primaryNodeId:'compute',auxiliary:[{nodeId:'observe',reason:'Expose the actual tool result.'},{nodeId:'render',reason:'Feed observed evidence into the existing solver.'}]});
 

@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {loadProviderSettings} from '../dist/config.js';
 import {automationIdentity} from '../dist/benchmark/automation.js';
 import {HUBSPOT_CATALOG_COMPAT} from '../dist/benchmark/automation-compat.js';
-import {automationLayeredController,AUTOMATION_LAYERED_CONTROLLER_VERSION} from '../dist/official-agent/layered-controller.js';
+import {officialBaseline} from '../dist/official-agent/baselines.js';
 import {runUnifiedExperiment,providerEnvironment} from '../dist/official-agent/runner.js';
 import {assertOfficialComplete} from '../dist/official-agent/search.js';
 import {evaluationRuntimeIdentity,assertEvaluationRuntimeIdentity} from '../dist/run/case-recovery.js';
@@ -46,9 +46,9 @@ export async function runFormalCampaign(directory,resume=false){
   const projectRoot=process.cwd(),settings={...loadProviderSettings(),concurrency:FORMAL_PROFILE.concurrency};
   const executionIdentity=await evaluationRuntimeIdentity(projectRoot,providerEnvironment(projectRoot));
   const officialEnvironment=await automationIdentity();
-  const seed=structuredClone(automationLayeredController());seed.config={...seed.config,firstTaskRepeat:false};
+  const seed=officialBaseline('automationbench');seed.config={...seed.config,firstTaskRepeat:false};
   const data={drop:resolve('../data/datasets'),automationbench:resolve(process.env.DITTO_AUTOMATION_DATA??'../output/five-dataset-small-20261104/data/automationbench')};
-  const configuration={profile:FORMAL_PROFILE,executionIdentity,officialEnvironment,seedHash:artifactHash(seed),controller:AUTOMATION_LAYERED_CONTROLLER_VERSION,
+  const configuration={profile:FORMAL_PROFILE,executionIdentity,officialEnvironment,seedHash:artifactHash(seed),controller:'automation-native-tools-v1',
    model:settings.model,endpoint:settings.baseUrl,generation:GENERATION,data};
   if(previous&&artifactHash(previous.configuration)!==artifactHash(configuration))throw Error('Formal runtime/data/model/controller/profile changed');
   campaign={...previous,schemaVersion:1,status:'running',createdAt:previous?.createdAt??new Date().toISOString(),

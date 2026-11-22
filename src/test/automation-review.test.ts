@@ -3,55 +3,7 @@ import test from 'node:test';
 import {automationReview,automationReviewFeedback} from '../official-agent/automation-review.js';
 import {createToolProgressTracker} from '../official-agent/progress.js';
 import {createExecutionEvidence} from '../official-agent/execution-evidence.js';
-import {automationLayeredController} from '../official-agent/layered-controller.js';
-import {officialBaseline} from '../official-agent/baselines.js';
-import {createExperimentRuntime} from '../ditto/runtime.js';
-import {runOfficialAgent} from '../official-agent/executor.js';
-import {automationScope} from '../benchmark/automation.js';
-import {NODE_SYSTEM_PROMPT,REFLECTION_SYSTEM_CONTRACT} from '../graph-agent/system.js';
-import type {BenchmarkTask} from '../domain.js';
 import {createMutationInspector} from '../official-agent/mutation-inspection.js';
-
-async function chainedReadback(queryFails:boolean){
- const base='https://instance.salesforce.com/services/data/v61.0',url=base+'/sobjects/Contact/contact1',queryUrl=base+'/query';
- const calls:{name:string;arguments:any}[]=[];let writes=0,actors=0,reviews=0;
- const task:BenchmarkTask={id:'chained-readback-fixture',dataset:'automationbench',prompt:'Update the contact city to Paris using the available service.',outputInstruction:'Use actual tools.',metadata:{}};
- const settings={baseUrl:'https://example.invalid',apiKey:'offline',model:'mock',concurrency:1,timeoutMs:3000};
- const world:any={tools:['api_search','api_fetch','base64_encode'].map(name=>({name,inputSchema:{type:'object',additionalProperties:true}})),record(){},assertHealthy(){},async call(name:string,args:any){
-  calls.push({name,arguments:structuredClone(args)});
-  if(name==='api_search')return{content:JSON.stringify({results:[{method:'GET',url:base+'/sobjects/Contact/{id}',parameters:{id:{required:true,location:'path'}}},{method:'GET',url:queryUrl,parameters:{q:{required:true,location:'query'}}}]})};
-  if(args.method==='PATCH'){writes++;return{content:'{}'};}
-  if(args.url===queryUrl){assert.equal(JSON.parse(args.params).q,"SELECT Id, MailingCity FROM Contact WHERE Id = 'contact1'");return{content:JSON.stringify(queryFails?{error:{code:404,message:'Projection unavailable'}}:{records:[{Id:'contact1',MailingCity:'Paris'}]})};}
-  return{content:JSON.stringify({Id:'contact1',AccountId:'account1'})};
- }};
- const runtime=createExperimentRuntime(settings,{provider:{async invoke(input){
-  const review=input.metadata?.nodeType==='INFER.REASONING.REFLECT';
-  if(review){
-   reviews++;const evidence=JSON.parse(String(input.messages.at(-1)?.content)).context[0].content.actualExecution;
-   if(!queryFails){assert.equal(evidence.currentResources[0].content.AccountId,'account1');assert.equal(evidence.currentResources[0].content.MailingCity,'Paris');}
-  }else{
-   actors++;
-   if(writes)assert.equal(calls.filter(c=>c.arguments.url===queryUrl).length,1,'queued projection must execute before the next actor decision');
-  }
-  return{message:{role:'assistant',content:JSON.stringify(review?{assessment:{passed:!queryFails,summary:queryFails?'Actual projection failed; no field observation.':'Complete record and projected field match the requested effects.'},issues:queryFails?[{severity:'error',description:'Projection returned an actual error.'}]:[]}:writes?{done:true,tool:'',arguments:{}}:{done:false,tool:'api_fetch',arguments:{method:'PATCH',url,params:null,body:'{"MailingCity":"Paris"}'}})},finishReason:'stop',usage:{inputTokens:1,outputTokens:1,totalTokens:2}};
- }}});
- try{return{run:await automationScope.run(world,()=>runOfficialAgent(automationLayeredController(),task,runtime,settings)),calls,writes,actors,reviews};}finally{await runtime.close();}
-}
-
-test('inspection drains the complete-record and missing-field projection chain before returning to the actor',async()=>{
- const {run,calls,writes,actors,reviews}=await chainedReadback(false);
- assert.equal(run.modelFailure,undefined);assert.equal(writes,1);assert.equal(actors,4);assert.equal(reviews,1);
- assert.deepEqual(calls.map(c=>c.name==='api_search'?'catalog':c.arguments.method==='PATCH'?'write':c.arguments.url.endsWith('/query')?'projection':'record'),['catalog','record','write','record','projection']);
- assert.equal(run.rawNodeOutputs['inspect/history'].evidence.effects[0].status,'witnessed');
-});
-
-test('a failed chained projection remains an actual error and is not dispatched forever',async()=>{
- const {run,calls,writes,reviews}=await chainedReadback(true);
- assert.equal(run.modelFailure,undefined);assert.equal(writes,1);assert.equal(reviews,4);
- assert.equal(calls.filter(c=>c.name==='api_fetch'&&c.arguments.url.endsWith('/query')).length,1);
- assert.match(run.answer,/audit budget exhausted/i);
- assert.equal(run.rawNodeOutputs['inspect/history'].evidence.effects[0].status,'unverified');
-});
 
 test('independent review separates prior opinions from executed facts and only decodes proposed bytes for display',()=>{
  const raw=Buffer.from('To: sample@example.invalid\r\nSubject: Status\r\n\r\nActual update.').toString('base64url');
@@ -172,41 +124,6 @@ test('explicit ISO offsets compare instants without erasing actual time, local-z
  assert.equal(state(0,'1970-01-01T00:00:00Z'),'conflicting');
 });
 
-test('read-only inspection exposes actual fields before writing; the actor chooses corrected arguments under the frozen strategy',async()=>{
- const task:BenchmarkTask={id:'review-fixture',dataset:'automationbench',prompt:'Set the record title to Approved.',outputInstruction:'Use tools.',metadata:{}};
- const settings={baseUrl:'https://example.invalid',apiKey:'offline',model:'mock',concurrency:1,timeoutMs:3000};
- const action=(title:string)=>({done:false,tool:'api_fetch',arguments:{method:'PATCH',url:'https://service.invalid/records/one',params:null,body:JSON.stringify({title})}});
- const decisions=[action('Wrong'),action('Wrong'),action('Approved'),{done:true,tool:'',arguments:{}}];
- const executed:any[]=[];let actors=0,reviews=0,storedTitle='Before';
- const world:any={tools:['api_fetch','api_search','base64_encode'].map(name=>({name,inputSchema:{type:'object',additionalProperties:true}})),record(){},assertHealthy(){},async call(name:string,args:any){
-  executed.push({name,arguments:structuredClone(args)});
-  if(name==='api_fetch'&&args.method==='PATCH')storedTitle=JSON.parse(args.body).title;
-  return{content:JSON.stringify(name==='api_search'?{results:[{method:'GET',url:'https://service.invalid/records/{id}',parameters:{id:{required:true,location:'path'}}}]}:args.method==='GET'?{title:storedTitle,allowedTitle:'Approved'}:{title:storedTitle})};
- }};
- const runtime=createExperimentRuntime(settings,{provider:{async invoke(input){
-  const reviewing=input.metadata?.nodeType==='INFER.REASONING.REFLECT';
-  if(!reviewing){
-   assert.deepEqual(input.messages.filter(m=>m.role==='system').map(m=>m.content),[NODE_SYSTEM_PROMPT]);
-   assert(actors<decisions.length);
-   if(actors===2)assert(input.messages.some(m=>String(m.content).includes('allowedTitle')),'the changed action is chosen after seeing the real read');
-   return{message:{role:'assistant',content:JSON.stringify(decisions[actors++])},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};
-  }
-  reviews++;const payload=JSON.parse(String(input.messages.at(-1)?.content));
-  assert.equal(input.messages.filter(m=>m.role==='system')[1]?.content,REFLECTION_SYSTEM_CONTRACT);
-  assert(payload.messages.some((m:any)=>m.content===(officialBaseline('automationbench').config as any).strategy));
-  assert(!payload.messages.some((m:any)=>m.metadata?.frameworkReviewFeedback===true));
-  assert.equal(executed.length,4);assert.equal(payload.context[0].content.actualExecution.currentResources[0].content.title,'Approved');
-  return{message:{role:'assistant',content:JSON.stringify({assessment:{passed:true,summary:'Matches the task and actual evidence.'},issues:[]})},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};
- }}});
- try{
-  const run=await automationScope.run(world,()=>runOfficialAgent(automationLayeredController(),task,runtime,settings));
-  assert.equal(run.modelFailure,undefined);assert.equal(executed.length,4);assert.equal(reviews,1);
-  assert.equal(executed[0].name,'api_search');assert.equal(executed[1].arguments.method,'GET');
-  assert.deepEqual(executed[2].arguments,action('Approved').arguments);
-  assert.equal(executed[3].arguments.method,'GET','actual readback follows the single actual write');
- }finally{await runtime.close();}
-});
-
 test('inspection discovers public GET contracts, reads positional layout once, and never invents an unsupported read',()=>{
  const inspector=createMutationInspector();
  const call={name:'api_fetch',arguments:{method:'POST',url:'https://sheets.invalid/v4/spreadsheets/example/values/Log!A1:E1:append',body:JSON.stringify({values:[['2026-01-01','call','Person','notes','done']]})}};
@@ -223,27 +140,4 @@ test('inspection discovers public GET contracts, reads positional layout once, a
  const first=failed.next(patch)!;
  failed.record({name:first.tool,arguments:first.arguments},{content:'{"error":{"code":404}}'},true);
  assert.equal(failed.next(patch),null,'failed inspection is retained as evidence, not repeated forever');
-});
-
-test('an ignored write enters review on its real readback despite changing timestamp metadata',async()=>{
- const settings={baseUrl:'https://example.invalid',apiKey:'offline',model:'mock',concurrency:1,timeoutMs:3000};
- const task:BenchmarkTask={id:'ignored-write-fixture',dataset:'automationbench',prompt:'Set the record title to Approved.',outputInstruction:'Use tools.',metadata:{}};
- const patch=(title:string)=>JSON.stringify({done:false,tool:'api_fetch',arguments:{method:'PATCH',url:'https://service.invalid/records/one',params:null,body:JSON.stringify({title})}});
- const decisions=[patch('Wrong'),patch('Wrong'),patch('Wrong'),patch('Approved'),JSON.stringify({done:true,tool:'',arguments:{}})];
- let actors=0,reviews=0,title='Before',revision=0;
- const world:any={tools:['api_fetch','api_search','base64_encode'].map(name=>({name,inputSchema:{type:'object',additionalProperties:true}})),record(){},assertHealthy(){},async call(name:string,args:any){
-  if(name==='api_search')return{content:JSON.stringify({results:[{method:'GET',url:'https://service.invalid/records/{id}'}]})};
-  if(args.method==='PATCH'){revision++;if(JSON.parse(args.body).title==='Approved')title='Approved';return{content:'{}'};}
-  return{content:JSON.stringify({title,LastModifiedDate:'revision-'+revision})};
- }};
- const runtime=createExperimentRuntime(settings,{provider:{async invoke(input){
-  if(input.metadata?.nodeType!=='INFER.REASONING.REFLECT')return{message:{role:'assistant',content:decisions[actors++]!},finishReason:'stop',usage:{inputTokens:1,outputTokens:1,totalTokens:2}};
-  reviews++;
-  const context=JSON.parse(String(input.messages.at(-1)?.content)).context[0].content;
-  assert.equal(context.actualExecution.executedOperations[0].method,'PATCH');
-  if(reviews===1){assert.equal(actors,3);assert.equal(context.stage,'observed-stall');assert.equal(title,'Before');}
-  const passed=title==='Approved';
-  return{message:{role:'assistant',content:JSON.stringify({assessment:{passed,summary:passed?'Actual title is correct.':'The acknowledged write did not change the actual title.'},issues:passed?[]:[{severity:'error',description:'Actual title remains Before; the requested change has not taken effect.'}]})},finishReason:'stop',usage:{inputTokens:1,outputTokens:1,totalTokens:2}};
- }}});
- try{const run=await automationScope.run(world,()=>runOfficialAgent(automationLayeredController(),task,runtime,settings));assert.equal(run.modelFailure,undefined);assert.equal(title,'Approved');assert.equal(reviews,2);assert.equal(actors,5);}finally{await runtime.close();}
 });

@@ -13,7 +13,7 @@ export function createBfclTools(): readonly RegisteredTool[] {
       if(bfclScope.getStore()!==session||!(BFCL_TOOLS as readonly string[]).includes(descriptor.name))throw Error('BFCL tool invoked outside its registered conversation');
       session.assertHealthy();const result=await session.call(descriptor.name,args);
       // Domain errors remain actual observations; transport faults throw above.
-      return{status:'success',content:JSON.stringify(result),structuredContent:result as JsonObject};
+      return{status:'success',structuredContent:result as JsonObject};
     },
   }));
 }

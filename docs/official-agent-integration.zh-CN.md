@@ -31,11 +31,11 @@ npm run search -- --dataset bfcl --data-dir DATA_BFCL --output-dir runs/bfcl-off
 
 ## 工具与数据处理
 
-`toolArtifacts` 使用已有受限纯 JS 工具契约，经宿主静态检查、inputSchema 校验和隔离执行后注册。官方 JSON 内只声明 ACT.TOOL 调用，不内嵌执行器、SDK、网络或资源配置代码。
+`toolArtifacts` 使用受限纯 JS 工具契约。搜索模型声明工具源码与 `inputSchema`，宿主校验后仅在该候选的执行环境中注册，Graph 用原生 `INTERACTION.ACT.TOOL` 调用。
 
-对官方表达式没有提供的 JSON 解析、序列化和文本呈现，注册了固定 `HOST.DATA.TRANSFORM` Node。其操作不是通用 JS：`json/text/parse/concat/memory-ids/coalesce/evidence`。证据呈现由宿主附加真实来源；明确的模型 JSON 格式失败计模型零分，非模型数据的绑定或解析问题计工程无效。不能用伪造的 sourceKind 把程序 Bug 改成模型零分。
+Graph 的节点类型以 Ditto npm 包能力目录为准。历史 `HOST.DATA.TRANSFORM` 图会在预检和执行入口被拒绝。传递结构化证据时，在消息里声明原生 `{type:"json",data:Expression}`，由模型接口序列化并附加实际来源标签。官方表达式之外的纯数据处理可由搜索提出候选专属工具。Automation 和 BFCL 的默认基线使用模型原生工具请求、ACT.TOOL、OBSERVE 和 Loop。历史 Automation layered/progress 控制器需要原运行快照复现。
 
-候选最多一个逻辑 SAMPLE；子图展开后也不能在同一 Graph 内变成多个 SAMPLE。新增必要前后置节点需声明主改动和辅助理由。可修改任意位置的依赖边，按展开后边差异预算校验。图中的纯计算结果必须被数据/控制消费者使用，不能仅靠调度依赖宣称探索成功。
+候选最多一个逻辑 SAMPLE。子图展开后，同一 Graph 内也只能有一个 SAMPLE。单次最多改动一个功能节点，依赖边及必要引用接线单独校验。图中的纯计算结果必须被数据或控制消费者使用。
 
 ## 旧图迁移与对照
 

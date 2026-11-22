@@ -2,15 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {decodeAutomationDecision,automationDecisionAttempt} from '../official-agent/decision-protocol.js';
 import {automationLayeredController} from '../official-agent/layered-controller.js';
-import {officialBaseline} from '../official-agent/baselines.js';
 import {transformOfficialData} from '../official-agent/helpers.js';
 import {createToolProgressTracker} from '../official-agent/progress.js';
 import {createExecutionEvidence} from '../official-agent/execution-evidence.js';
-import {runOfficialAgent} from '../official-agent/executor.js';
-import {createExperimentRuntime} from '../ditto/runtime.js';
-import {automationScope} from '../benchmark/automation.js';
-import {NODE_SYSTEM_PROMPT,REFLECTION_SYSTEM_CONTRACT} from '../graph-agent/system.js';
-import type {BenchmarkTask} from '../domain.js';
 
 const tools=['api_search','api_fetch','base64_encode'];
 const action={done:false,tool:'api_fetch',arguments:{method:'PATCH',url:'https://service.invalid/records/one',params:null,body:'{"title":"Updated"}'}};
@@ -78,50 +72,8 @@ test('successful layered histories exactly match standard histories while eviden
  const standard=transformOfficialData({operation:'tool-history',...input});
  const layered=transformOfficialData({operation:'tool-history-layered',...input},tracker);
  assert.deepEqual(layered.history,standard.history);assert.equal(layered.evidence.reviewRecommended,true);
- const base:any=officialBaseline('automationbench'),changed:any=automationLayeredController();
- assert.deepEqual(changed.config,base.config);assert.deepEqual(changed.graphs.main.nodes[0],base.graphs.main.nodes[0]);
 });
 
-const settings={baseUrl:'https://example.invalid',apiKey:'offline',model:'mock',concurrency:1,timeoutMs:3000};
-const task:BenchmarkTask={id:'public-layered-fixture',dataset:'automationbench',prompt:'Update the requested record title.',outputInstruction:'Use tools.',metadata:{}};
-async function integration(responses:string[],observation:any){
- let actors=0,audits=0,actions=0;
- const world:any={tools:tools.map(name=>({name,inputSchema:{type:'object',additionalProperties:true}})),record(){},assertHealthy(){},async call(){actions++;return{content:JSON.stringify(observation)};}};
- const runtime=createExperimentRuntime(settings,{provider:{async invoke(input){
-  const review=input.metadata?.nodeType==='INFER.REASONING.REFLECT';
-  const systems=input.messages.filter(m=>m.role==='system').map(m=>m.content);
-  if(review){
-   audits++;assert.equal(systems[1],REFLECTION_SYSTEM_CONTRACT);
-   const payload=JSON.parse(String(input.messages.at(-1)?.content));
-   assert(payload.messages.some((m:any)=>m.content===(officialBaseline('automationbench').config as any).strategy));
-   assert.match(payload.context[0].content.targetSource,/actor-control-decision/);
-   const evidence=payload.context[0].content.actualExecution;
-   if(JSON.stringify(observation)==='{}'&&evidence.operationsWithoutResourceRead?.length)assert.deepEqual(evidence.operationsWithoutResourceRead[0].content,{},'an empty acknowledgment is retained without fabricating field verification');
-  }else{assert.deepEqual(systems,[NODE_SYSTEM_PROMPT]);assert(actors<responses.length);}
-  return{message:{role:'assistant',content:review?JSON.stringify({assessment:{passed:true,summary:'The actual observed action is consistent with this task.'},issues:[]}):responses[actors++]!},finishReason:'stop',usage:{inputTokens:2,outputTokens:1,totalTokens:3}};
- }}});
- try{const run=await automationScope.run(world,()=>runOfficialAgent(automationLayeredController({inspectMutations:false}),task,runtime,settings));return{run,actors,audits,actions};}finally{await runtime.close();}
-}
-
-test('protocol failure returns evidence for one same-contract retry without executing a malformed action',async()=>{
- const value=await integration(['Not a decision',JSON.stringify(action),JSON.stringify(done)],{title:'Updated'});
- assert.equal(value.run.modelFailure,undefined);assert.equal(value.actions,1);assert.equal(value.actors,3);assert.equal(value.audits,1);
- assert.equal(value.run.state.protocolFailures,1);assert(value.run.trace.some(e=>(e.output as any)?.protocol?.rawContent==='Not a decision'));
- const exhausted=await integration(['Invalid response','Still invalid'],{});
- assert.equal(exhausted.run.modelFailure?.code,'MODEL_OUTPUT_FORMAT');assert.equal(exhausted.actions,0);assert.equal(exhausted.actors,2);
-});
-
-test('completion review also checks substantive successful writes',async()=>{
- const certain=await integration([JSON.stringify(action),JSON.stringify(done)],{title:'Updated'});
- assert.equal(certain.run.modelFailure,undefined);assert.equal(certain.audits,1);
- const uncertain=await integration([JSON.stringify(action),JSON.stringify(done)],{});
- assert.equal(uncertain.run.modelFailure,undefined);assert.equal(uncertain.audits,1);
- const converted=await integration([dsml('api_fetch',param('arguments',JSON.stringify(action.arguments),true)),JSON.stringify(done)],{title:'Updated'});
- assert.equal(converted.run.modelFailure,undefined);assert.equal(converted.actions,1);assert.equal(converted.audits,1);
-});
-
-test('unchanged successful reads trigger a standard review before the outer Loop is exhausted',async()=>{
- const read=(id:string)=>JSON.stringify({done:false,tool:'api_fetch',arguments:{method:'GET',url:'https://service.invalid/'+id}});
- const result=await integration([read('a'),read('b'),read('a'),read('b'),JSON.stringify(done)],{title:'Updated'});
- assert.equal(result.run.modelFailure,undefined);assert.equal(result.actions,4);assert.equal(result.actors,5);assert.equal(result.audits,1);
+test('historical layered controller cannot run local graph nodes',()=>{
+ assert.throws(()=>automationLayeredController(),/controller is retired/);
 });

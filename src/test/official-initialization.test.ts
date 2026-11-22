@@ -53,7 +53,9 @@ test('new official optimizer has a distinct frozen protocol and the legacy syste
  assert.equal(UNIFIED_OPTIMIZER_SYSTEM_SHA256,'b24585922532b06f09bc927f5f9471bd6e40fe68af123769d2b7dd6364daa00a');
  assert.notEqual(OFFICIAL_OPTIMIZER_SYSTEM_SHA256,UNIFIED_OPTIMIZER_SYSTEM_SHA256);
  assert.match(OFFICIAL_OPTIMIZER_SYSTEM,/official version:1/);assert.match(OFFICIAL_OPTIMIZER_SYSTEM,/role:system/);
- assert.match(OFFICIAL_DEFINITION_GUIDE,/toolArtifacts/);assert.match(OFFICIAL_DEFINITION_GUIDE,/concat joins ARRAYS, not strings/);
+ assert.match(OFFICIAL_DEFINITION_GUIDE,/toolArtifacts/);assert.match(OFFICIAL_DEFINITION_GUIDE,/concat joins ARRAYS/);
+ assert.match(OFFICIAL_DEFINITION_GUIDE,/candidate-local registration/);
+ assert.match(OFFICIAL_DEFINITION_GUIDE,/"type":"json"/);
  assert.match(OFFICIAL_DEFINITION_GUIDE,/nodes.solve.output.message.content/);
 });
 

@@ -2,7 +2,6 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {runUnifiedExperiment} from '../dist/official-agent/runner.js';
-import {automationLayeredController} from '../dist/official-agent/layered-controller.js';
 const [directory,dataset,command]=process.argv.slice(2);
 if(!directory||!['drop','automationbench'].includes(dataset)||!['search','test'].includes(command))throw Error('Usage: root dataset search|test');
 const root=resolve(directory),profile=JSON.parse((await readFile(join(root,'profile.json'),'utf8')).replace(/^\uFEFF/,''));
@@ -13,7 +12,7 @@ const options={command,dataset,projectRoot:process.cwd(),dataDir:resolve(dataset
  resume,offlineOnly:false,maxValidEvaluations:20,maxDesignRounds:100000,maxProposalAttempts:3,seed:42,
  concurrency:profile.concurrency[dataset],maxCalls:dataset==='drop'?50000:250000,maxTokens:dataset==='drop'?100000000:1000000000,
  requestMs:600000,workflowMs:null,dockerImage:'python:3.13-slim',
- ...(command==='search'?{searchDeadlineAt:Date.parse(profile.searchDeadlineAt),initialization:'baseline',...(dataset==='automationbench'?{initialDefinition:structuredClone(automationLayeredController())}:{})}:{}),
+ ...(command==='search'?{searchDeadlineAt:Date.parse(profile.searchDeadlineAt),initialization:'baseline'}:{}),
  ...(command==='test'||resume?{runDir:searchRoot}:{outputDir:searchRoot})};
 await mkdir(join(root,dataset),{recursive:true});
 await writeFile(join(root,dataset,command+'-invocation.json'),JSON.stringify({at:new Date().toISOString(),sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),options},null,2));
