@@ -8,7 +8,7 @@ The experiment used `@codesoul-co/ditto` 0.1.2 with the supplied `react-0.1.2.pa
 
 The caller must create and close an independent official task world, provide its tools and provider, enforce the 50 provider-dispatch limit and 10-minute per-request deadline, and capture snapshots and official grading. `maxSteps` is not a provider-dispatch budget. Failures and incomplete grading must remain distinct from valid zero scores. These external responsibilities are not implemented by this loop.
 
-The historical comparison also used private execution and recovery infrastructure; this extracted entry has not been evaluated against the benchmark and does not itself reproduce the reported scores. Run the local deterministic checks with `node --test automation-native/*.test.mjs`.
+The historical comparison also used private execution and recovery infrastructure; the exact delivery reference evaluation has started but remains incomplete (16 valid scores and 20 missing); it does not itself reproduce the historical scores. Run the local deterministic checks with `node --test automation-native/*.test.mjs`.
 
 ## Invocation
 
@@ -54,7 +54,7 @@ Run `node --test automation-native/*.test.mjs`.
 
 ## Subject encoding helper
 
-`encodeSubjectHeader(subject)` returns an RFC 2047 representation of a single unfolded Subject value. ASCII is unchanged; CR/LF, mixed encoded/non-ASCII values, and lossy Unicode are rejected. Use the returned value when constructing a message before encoding its complete bytes; the helper does not inspect or change recipients or body. It is not wired into the reference loop. Local zero-model simulator counterfactuals showed a header compatibility effect on two messages; they do not establish task-level improvement.
+`encodeSubjectHeader(subject)` returns an RFC 2047 representation of a single unfolded Subject value. ASCII is unchanged; CR/LF, mixed encoded/non-ASCII values, and lossy Unicode are rejected. Use the returned value when constructing a message before encoding its complete bytes; the helper does not inspect or change recipients or body. The helper is exposed as an explicit tool; it does not automatically rewrite messages. Local zero-model simulator counterfactuals showed a header compatibility effect on two messages; they do not establish task-level improvement.
 
 The RP reference requires `createAutomationTools(tools)` before creating the runtime: register its returned tools, call `markVisible(input)` on each provider invocation, and call `dispose()` on world exit. Pass the same returned tools to `runNativeAutomation`; the optional `providerName` defaults to `deepseek` and may be explicitly injected by the host. The explicit `encode_subject_header` tool converts a supplied Subject before constructing and base64-encoding a message; it does not automatically rewrite emails.
 

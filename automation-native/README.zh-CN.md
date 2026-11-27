@@ -8,7 +8,7 @@
 
 调用方负责创建和关闭独立官方任务世界、提供工具与模型 provider、执行最多 50 次模型派发和单请求 10 分钟的限制，以及保存快照和官方评分。`maxSteps` 不等于模型派发预算。本循环不实现这些外部责任；失败和未取得评分须与有效零分分开。
 
-历史对照还使用了私有运行与恢复设施；此处提取的入口尚未重新进行 benchmark 评测，不能单独声称复现已有分数。可运行 `node --test automation-native/*.test.mjs` 检查确定性行为。
+历史对照还使用了私有运行与恢复设施；准确交付参考入口的 36 题评测已开始，但目前仅 16 个有效评分、20 个缺分，尚未完成，不能单独声称复现已有分数。可运行 `node --test automation-native/*.test.mjs` 检查确定性行为。
 
 ## 调用
 
@@ -54,7 +54,7 @@ try {
 
 ## 主题编码辅助函数
 
-`encodeSubjectHeader(subject)` 接收单个未折行的主题值，返回 RFC 2047 表示。ASCII 保持不变；拒绝 CR/LF、已编码与非 ASCII 混合值及不能无损编码的 Unicode。构造邮件时在完整字节编码之前使用返回值；函数不读取或修改收件人和正文，也未接入参考循环。两份本地零模型模拟器反事实验证了头表示兼容性，不代表整题效果提升。
+`encodeSubjectHeader(subject)` 接收单个未折行的主题值，返回 RFC 2047 表示。ASCII 保持不变；拒绝 CR/LF、已编码与非 ASCII 混合值及不能无损编码的 Unicode。构造邮件时在完整字节编码之前使用返回值；函数不读取或修改收件人和正文，仅作为显式工具提供，不会自动改写邮件。两份本地零模型模拟器反事实验证了头表示兼容性，不代表整题效果提升。
 
 RP 参考入口要求在创建运行时之前调用 `createAutomationTools(tools)` 并注册返回的工具；每次 provider 调用前执行 `markVisible(input)`，世界结束时执行 `dispose()`。将同一组工具传给 `runNativeAutomation`；可选 `providerName` 默认 `deepseek`，宿主可显式注入。`encode_subject_header` 是构造邮件并完整编码前显式调用的主题工具，不会自动改写邮件。
 
