@@ -401,7 +401,8 @@
           "firstEvent": "2026-11-27T15:52:29.582Z",
           "lastEvent": "2026-11-27T15:54:11.991Z"
         }
-      ]
+      ],
+      "candidateDefinitionSha256": "d5d4fe80e0d9c3014caae3aa76698d00cdf8611c89f090ab2cedf7658f1e7afb"
     },
     {
       "name": "contract_on_demand",
@@ -802,7 +803,8 @@
           "firstEvent": "2026-11-27T16:08:56.100Z",
           "lastEvent": "2026-11-27T16:11:07.311Z"
         }
-      ]
+      ],
+      "candidateDefinitionSha256": "5ece86d22b6eb6371953ec911d21c33e5bee301b746bdc2af8a758c9f118d5a1"
     },
     {
       "name": "action_checklist",
@@ -939,7 +941,8 @@
           "firstEvent": "2026-11-27T16:24:24.951Z",
           "lastEvent": "2026-11-27T16:27:07.031Z"
         }
-      ]
+      ],
+      "candidateDefinitionSha256": "c2448b7457d6d09bc095d4c92ac893f8a43d078467a5c8e4457e30064fd42788"
     },
     {
       "name": "deterministic_calculation",
@@ -1076,7 +1079,8 @@
           "firstEvent": "2026-11-27T16:50:26.905Z",
           "lastEvent": "2026-11-27T16:53:28.824Z"
         }
-      ]
+      ],
+      "candidateDefinitionSha256": "97b592ba87b3a9fc8961f8583f0fa31a47f8a72b3269823def037000bd9ef7de"
     }
   ],
   "finalReference": {
@@ -1335,5 +1339,20 @@
         "strict": null
       }
     ]
+  },
+  "developmentSample": {
+    "tasks": 36,
+    "domains": {
+      "finance": 6,
+      "hr": 6,
+      "marketing": 6,
+      "operations": 6,
+      "sales": 6,
+      "support": 6
+    },
+    "difficultyProxy": {
+      "high": 24,
+      "medium": 12
+    }
   }
 }
