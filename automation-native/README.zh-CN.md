@@ -57,3 +57,5 @@ try {
 `encodeSubjectHeader(subject)` 接收单个未折行的主题值，返回 RFC 2047 表示。ASCII 保持不变；拒绝 CR/LF、已编码与非 ASCII 混合值及不能无损编码的 Unicode。构造邮件时在完整字节编码之前使用返回值；函数不读取或修改收件人和正文，也未接入参考循环。两份本地零模型模拟器反事实验证了头表示兼容性，不代表整题效果提升。
 
 RP 参考入口要求在创建运行时之前调用 `createAutomationTools(tools)` 并注册返回的工具；每次 provider 调用前执行 `markVisible(input)`，世界结束时执行 `dispose()`。将同一组工具传给 `runNativeAutomation`；可选 `providerName` 默认 `deepseek`，宿主可显式注入。`encode_subject_header` 是构造邮件并完整编码前显式调用的主题工具，不会自动改写邮件。
+
+Windows 上应用补丁时使用 `git -c core.autocrlf=false apply`，以保持已验证的 LF 运行时字节。

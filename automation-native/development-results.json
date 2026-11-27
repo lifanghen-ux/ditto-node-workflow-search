@@ -1,0 +1,1339 @@
+{
+  "status": "final reference evaluation pending",
+  "scope": "local development results; no held-out benchmark claim",
+  "candidates": [
+    {
+      "name": "minimal_instruction",
+      "records": [
+        {
+          "taskId": "automationbench:finance.invoice_email_extract",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 21,
+          "toolCalls": 34,
+          "firstEvent": "2026-11-27T15:36:23.671Z",
+          "lastEvent": "2026-11-27T15:39:50.311Z"
+        },
+        {
+          "taskId": "automationbench:hr.headcount_planning",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 22,
+          "toolCalls": 33,
+          "firstEvent": "2026-11-27T15:36:23.692Z",
+          "lastEvent": "2026-11-27T15:39:57.364Z"
+        },
+        {
+          "taskId": "automationbench:marketing.lead_enrichment",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 18,
+          "toolCalls": 33,
+          "firstEvent": "2026-11-27T15:36:23.679Z",
+          "lastEvent": "2026-11-27T15:39:18.792Z"
+        },
+        {
+          "taskId": "automationbench:operations.docusign_annual_review",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 23,
+          "toolCalls": 53,
+          "firstEvent": "2026-11-27T15:36:23.687Z",
+          "lastEvent": "2026-11-27T15:40:14.939Z"
+        },
+        {
+          "taskId": "automationbench:sales.zoom_calendar_conflict",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 8,
+          "toolCalls": 14,
+          "firstEvent": "2026-11-27T15:36:23.697Z",
+          "lastEvent": "2026-11-27T15:37:55.110Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_escalation_waterfall",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 12,
+          "toolCalls": 22,
+          "firstEvent": "2026-11-27T15:36:23.704Z",
+          "lastEvent": "2026-11-27T15:38:37.834Z"
+        },
+        {
+          "taskId": "automationbench:finance.xero_bank_reconcile",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 23,
+          "toolCalls": 40,
+          "firstEvent": "2026-11-27T15:37:55.208Z",
+          "lastEvent": "2026-11-27T15:41:26.304Z"
+        },
+        {
+          "taskId": "automationbench:hr.comp_review_preparation",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 18,
+          "toolCalls": 30,
+          "firstEvent": "2026-11-27T15:38:37.932Z",
+          "lastEvent": "2026-11-27T15:41:16.000Z"
+        },
+        {
+          "taskId": "automationbench:marketing.social_comment_response_queue",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 20,
+          "toolCalls": 35,
+          "firstEvent": "2026-11-27T15:39:18.891Z",
+          "lastEvent": "2026-11-27T15:42:21.961Z"
+        },
+        {
+          "taskId": "automationbench:operations.sensor_monitoring_alert",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 9,
+          "toolCalls": 15,
+          "firstEvent": "2026-11-27T15:39:50.416Z",
+          "lastEvent": "2026-11-27T15:41:12.082Z"
+        },
+        {
+          "taskId": "automationbench:sales.contract_renewal_coordinator",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 30,
+          "firstEvent": "2026-11-27T15:43:40.613Z",
+          "lastEvent": "2026-11-27T15:46:06.349Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 12,
+          "toolCalls": 25,
+          "firstEvent": "2026-11-27T15:40:15.070Z",
+          "lastEvent": "2026-11-27T15:41:57.995Z"
+        },
+        {
+          "taskId": "automationbench:finance.prepaid_amortization",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 21,
+          "toolCalls": 30,
+          "firstEvent": "2026-11-27T15:43:40.597Z",
+          "lastEvent": "2026-11-27T15:47:00.265Z"
+        },
+        {
+          "taskId": "automationbench:finance.po_email_logging",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 6,
+          "toolCalls": 14,
+          "firstEvent": "2026-11-27T15:41:16.118Z",
+          "lastEvent": "2026-11-27T15:42:08.511Z"
+        },
+        {
+          "taskId": "automationbench:finance.invoice_file_organization",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 18,
+          "toolCalls": 32,
+          "firstEvent": "2026-11-27T15:43:40.605Z",
+          "lastEvent": "2026-11-27T15:46:31.107Z"
+        },
+        {
+          "taskId": "automationbench:finance.invoice_dispute",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 17,
+          "toolCalls": 30,
+          "firstEvent": "2026-11-27T15:43:40.619Z",
+          "lastEvent": "2026-11-27T15:46:31.474Z"
+        },
+        {
+          "taskId": "automationbench:hr.pto_balance_alert",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 18,
+          "toolCalls": 29,
+          "firstEvent": "2026-11-27T15:43:40.629Z",
+          "lastEvent": "2026-11-27T15:46:38.088Z"
+        },
+        {
+          "taskId": "automationbench:hr.payroll_bonus_processing",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 15,
+          "toolCalls": 23,
+          "firstEvent": "2026-11-27T15:43:40.624Z",
+          "lastEvent": "2026-11-27T15:46:07.769Z"
+        },
+        {
+          "taskId": "automationbench:hr.monday_succession_planning",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 20,
+          "toolCalls": 50,
+          "firstEvent": "2026-11-27T15:46:06.484Z",
+          "lastEvent": "2026-11-27T15:49:10.636Z"
+        },
+        {
+          "taskId": "automationbench:hr.confluence_policy_migration",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 23,
+          "toolCalls": 40,
+          "firstEvent": "2026-11-27T15:46:07.869Z",
+          "lastEvent": "2026-11-27T15:49:53.384Z"
+        },
+        {
+          "taskId": "automationbench:marketing.content_expiration_alert",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 11,
+          "toolCalls": 19,
+          "firstEvent": "2026-11-27T15:46:31.236Z",
+          "lastEvent": "2026-11-27T15:48:11.570Z"
+        },
+        {
+          "taskId": "automationbench:marketing.newsletter_dedup",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 20,
+          "toolCalls": 44,
+          "firstEvent": "2026-11-27T15:46:31.596Z",
+          "lastEvent": "2026-11-27T15:49:49.148Z"
+        },
+        {
+          "taskId": "automationbench:marketing.seasonal_campaign",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 25,
+          "toolCalls": 51,
+          "firstEvent": "2026-11-27T15:46:38.202Z",
+          "lastEvent": "2026-11-27T15:50:10.718Z"
+        },
+        {
+          "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 9,
+          "toolCalls": 13,
+          "firstEvent": "2026-11-27T15:47:00.369Z",
+          "lastEvent": "2026-11-27T15:48:26.194Z"
+        },
+        {
+          "taskId": "automationbench:operations.monday_email_update",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 24,
+          "toolCalls": 45,
+          "firstEvent": "2026-11-27T15:48:11.672Z",
+          "lastEvent": "2026-11-27T15:51:42.390Z"
+        },
+        {
+          "taskId": "automationbench:operations.zoom_dr_drill",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 22,
+          "firstEvent": "2026-11-27T15:48:26.334Z",
+          "lastEvent": "2026-11-27T15:50:21.893Z"
+        },
+        {
+          "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 12,
+          "toolCalls": 21,
+          "firstEvent": "2026-11-27T15:49:10.746Z",
+          "lastEvent": "2026-11-27T15:50:49.811Z"
+        },
+        {
+          "taskId": "automationbench:operations.mailroom_package_routing",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 5,
+          "toolCalls": 10,
+          "firstEvent": "2026-11-27T15:49:49.267Z",
+          "lastEvent": "2026-11-27T15:50:38.345Z"
+        },
+        {
+          "taskId": "automationbench:sales.sheets_reconciliation",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 11,
+          "toolCalls": 17,
+          "firstEvent": "2026-11-27T15:49:53.486Z",
+          "lastEvent": "2026-11-27T15:51:33.497Z"
+        },
+        {
+          "taskId": "automationbench:sales.linkedin_signal_monitoring",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 16,
+          "toolCalls": 27,
+          "firstEvent": "2026-11-27T15:50:10.820Z",
+          "lastEvent": "2026-11-27T15:52:29.474Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_gdpr_purge",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 21,
+          "toolCalls": 43,
+          "firstEvent": "2026-11-27T15:50:22.027Z",
+          "lastEvent": "2026-11-27T15:53:22.438Z"
+        },
+        {
+          "taskId": "automationbench:support.zoho_desk_warranty_processing",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 12,
+          "toolCalls": 25,
+          "firstEvent": "2026-11-27T15:50:38.442Z",
+          "lastEvent": "2026-11-27T15:52:33.669Z"
+        },
+        {
+          "taskId": "automationbench:support.helpscout_daily_digest",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 12,
+          "toolCalls": 19,
+          "firstEvent": "2026-11-27T15:50:49.913Z",
+          "lastEvent": "2026-11-27T15:52:50.276Z"
+        },
+        {
+          "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 14,
+          "toolCalls": 23,
+          "firstEvent": "2026-11-27T15:51:33.605Z",
+          "lastEvent": "2026-11-27T15:53:21.576Z"
+        },
+        {
+          "taskId": "automationbench:sales.send_customer_email",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 19,
+          "toolCalls": 28,
+          "firstEvent": "2026-11-27T15:51:42.508Z",
+          "lastEvent": "2026-11-27T15:53:36.494Z"
+        },
+        {
+          "taskId": "automationbench:sales.qualify_lead",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 24,
+          "toolCalls": 43,
+          "firstEvent": "2026-11-27T15:52:29.582Z",
+          "lastEvent": "2026-11-27T15:54:11.991Z"
+        }
+      ]
+    },
+    {
+      "name": "contract_on_demand",
+      "records": [
+        {
+          "taskId": "automationbench:finance.invoice_email_extract",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 12,
+          "toolCalls": 25,
+          "firstEvent": "2026-11-27T15:55:14.583Z",
+          "lastEvent": "2026-11-27T15:57:23.295Z"
+        },
+        {
+          "taskId": "automationbench:hr.headcount_planning",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 25,
+          "toolCalls": 35,
+          "firstEvent": "2026-11-27T15:55:14.574Z",
+          "lastEvent": "2026-11-27T15:59:18.003Z"
+        },
+        {
+          "taskId": "automationbench:marketing.lead_enrichment",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 26,
+          "toolCalls": 45,
+          "firstEvent": "2026-11-27T15:55:14.597Z",
+          "lastEvent": "2026-11-27T15:59:22.094Z"
+        },
+        {
+          "taskId": "automationbench:operations.docusign_annual_review",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 23,
+          "toolCalls": 52,
+          "firstEvent": "2026-11-27T15:55:14.591Z",
+          "lastEvent": "2026-11-27T15:58:59.837Z"
+        },
+        {
+          "taskId": "automationbench:sales.zoom_calendar_conflict",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 7,
+          "toolCalls": 14,
+          "firstEvent": "2026-11-27T15:55:14.603Z",
+          "lastEvent": "2026-11-27T15:56:32.335Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_escalation_waterfall",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 15,
+          "toolCalls": 35,
+          "firstEvent": "2026-11-27T15:55:14.609Z",
+          "lastEvent": "2026-11-27T15:57:59.871Z"
+        },
+        {
+          "taskId": "automationbench:finance.xero_bank_reconcile",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 15,
+          "toolCalls": 25,
+          "firstEvent": "2026-11-27T16:17:34.927Z",
+          "lastEvent": "2026-11-27T16:18:58.664Z"
+        },
+        {
+          "taskId": "automationbench:hr.comp_review_preparation",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 22,
+          "toolCalls": 36,
+          "firstEvent": "2026-11-27T15:57:23.413Z",
+          "lastEvent": "2026-11-27T16:00:42.559Z"
+        },
+        {
+          "taskId": "automationbench:marketing.social_comment_response_queue",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 29,
+          "firstEvent": "2026-11-27T15:57:59.969Z",
+          "lastEvent": "2026-11-27T16:00:06.343Z"
+        },
+        {
+          "taskId": "automationbench:operations.sensor_monitoring_alert",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 8,
+          "toolCalls": 14,
+          "firstEvent": "2026-11-27T15:58:59.942Z",
+          "lastEvent": "2026-11-27T16:00:13.131Z"
+        },
+        {
+          "taskId": "automationbench:sales.contract_renewal_coordinator",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 18,
+          "toolCalls": 38,
+          "firstEvent": "2026-11-27T15:59:18.123Z",
+          "lastEvent": "2026-11-27T16:02:07.413Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 14,
+          "toolCalls": 29,
+          "firstEvent": "2026-11-27T15:59:22.203Z",
+          "lastEvent": "2026-11-27T16:01:22.750Z"
+        },
+        {
+          "taskId": "automationbench:finance.prepaid_amortization",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 17,
+          "toolCalls": 25,
+          "firstEvent": "2026-11-27T15:59:29.740Z",
+          "lastEvent": "2026-11-27T16:02:00.449Z"
+        },
+        {
+          "taskId": "automationbench:finance.po_email_logging",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 8,
+          "toolCalls": 19,
+          "firstEvent": "2026-11-27T16:00:06.491Z",
+          "lastEvent": "2026-11-27T16:01:19.264Z"
+        },
+        {
+          "taskId": "automationbench:finance.invoice_file_organization",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 27,
+          "toolCalls": 43,
+          "firstEvent": "2026-11-27T16:00:13.246Z",
+          "lastEvent": "2026-11-27T16:04:15.433Z"
+        },
+        {
+          "taskId": "automationbench:finance.invoice_dispute",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 19,
+          "toolCalls": 45,
+          "firstEvent": "2026-11-27T16:00:42.660Z",
+          "lastEvent": "2026-11-27T16:04:01.637Z"
+        },
+        {
+          "taskId": "automationbench:hr.pto_balance_alert",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 26,
+          "toolCalls": 42,
+          "firstEvent": "2026-11-27T16:01:19.368Z",
+          "lastEvent": "2026-11-27T16:05:08.268Z"
+        },
+        {
+          "taskId": "automationbench:hr.payroll_bonus_processing",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 16,
+          "toolCalls": 24,
+          "firstEvent": "2026-11-27T16:01:22.855Z",
+          "lastEvent": "2026-11-27T16:03:44.404Z"
+        },
+        {
+          "taskId": "automationbench:hr.monday_succession_planning",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 27,
+          "toolCalls": 67,
+          "firstEvent": "2026-11-27T16:17:34.937Z",
+          "lastEvent": "2026-11-27T16:19:50.622Z"
+        },
+        {
+          "taskId": "automationbench:hr.confluence_policy_migration",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 20,
+          "toolCalls": 35,
+          "firstEvent": "2026-11-27T16:02:07.507Z",
+          "lastEvent": "2026-11-27T16:05:07.153Z"
+        },
+        {
+          "taskId": "automationbench:marketing.content_expiration_alert",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 11,
+          "toolCalls": 20,
+          "firstEvent": "2026-11-27T16:03:44.514Z",
+          "lastEvent": "2026-11-27T16:05:29.276Z"
+        },
+        {
+          "taskId": "automationbench:marketing.newsletter_dedup",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 34,
+          "firstEvent": "2026-11-27T16:04:01.743Z",
+          "lastEvent": "2026-11-27T16:06:02.272Z"
+        },
+        {
+          "taskId": "automationbench:marketing.seasonal_campaign",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 22,
+          "toolCalls": 43,
+          "firstEvent": "2026-11-27T16:04:15.541Z",
+          "lastEvent": "2026-11-27T16:07:21.233Z"
+        },
+        {
+          "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 9,
+          "toolCalls": 13,
+          "firstEvent": "2026-11-27T16:05:07.264Z",
+          "lastEvent": "2026-11-27T16:06:23.103Z"
+        },
+        {
+          "taskId": "automationbench:operations.monday_email_update",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 28,
+          "toolCalls": 53,
+          "firstEvent": "2026-11-27T16:05:08.367Z",
+          "lastEvent": "2026-11-27T16:08:46.466Z"
+        },
+        {
+          "taskId": "automationbench:operations.zoom_dr_drill",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 11,
+          "toolCalls": 26,
+          "firstEvent": "2026-11-27T16:05:29.371Z",
+          "lastEvent": "2026-11-27T16:07:13.719Z"
+        },
+        {
+          "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 8,
+          "toolCalls": 16,
+          "firstEvent": "2026-11-27T16:06:02.391Z",
+          "lastEvent": "2026-11-27T16:07:07.672Z"
+        },
+        {
+          "taskId": "automationbench:operations.mailroom_package_routing",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 6,
+          "toolCalls": 12,
+          "firstEvent": "2026-11-27T16:06:23.207Z",
+          "lastEvent": "2026-11-27T16:07:19.131Z"
+        },
+        {
+          "taskId": "automationbench:sales.sheets_reconciliation",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 11,
+          "toolCalls": 20,
+          "firstEvent": "2026-11-27T16:07:07.779Z",
+          "lastEvent": "2026-11-27T16:08:38.681Z"
+        },
+        {
+          "taskId": "automationbench:sales.linkedin_signal_monitoring",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 35,
+          "toolCalls": 136,
+          "firstEvent": "2026-11-27T16:07:13.851Z",
+          "lastEvent": "2026-11-27T16:11:11.479Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_gdpr_purge",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 27,
+          "firstEvent": "2026-11-27T16:07:19.231Z",
+          "lastEvent": "2026-11-27T16:08:55.963Z"
+        },
+        {
+          "taskId": "automationbench:support.zoho_desk_warranty_processing",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 11,
+          "toolCalls": 27,
+          "firstEvent": "2026-11-27T16:07:21.356Z",
+          "lastEvent": "2026-11-27T16:08:49.445Z"
+        },
+        {
+          "taskId": "automationbench:support.helpscout_daily_digest",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 16,
+          "toolCalls": 22,
+          "firstEvent": "2026-11-27T16:08:38.783Z",
+          "lastEvent": "2026-11-27T16:10:40.891Z"
+        },
+        {
+          "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 23,
+          "firstEvent": "2026-11-27T16:17:34.917Z",
+          "lastEvent": "2026-11-27T16:18:54.943Z"
+        },
+        {
+          "taskId": "automationbench:sales.send_customer_email",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 25,
+          "firstEvent": "2026-11-27T16:08:49.555Z",
+          "lastEvent": "2026-11-27T16:10:17.602Z"
+        },
+        {
+          "taskId": "automationbench:sales.qualify_lead",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 26,
+          "toolCalls": 51,
+          "firstEvent": "2026-11-27T16:08:56.100Z",
+          "lastEvent": "2026-11-27T16:11:07.311Z"
+        }
+      ]
+    },
+    {
+      "name": "action_checklist",
+      "records": [
+        {
+          "taskId": "automationbench:finance.po_email_logging",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 9,
+          "toolCalls": 22,
+          "firstEvent": "2026-11-27T16:20:54.193Z",
+          "lastEvent": "2026-11-27T16:22:24.236Z"
+        },
+        {
+          "taskId": "automationbench:hr.comp_review_preparation",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 22,
+          "toolCalls": 44,
+          "firstEvent": "2026-11-27T16:20:54.203Z",
+          "lastEvent": "2026-11-27T16:24:29.986Z"
+        },
+        {
+          "taskId": "automationbench:marketing.content_expiration_alert",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 12,
+          "toolCalls": 22,
+          "firstEvent": "2026-11-27T16:20:54.218Z",
+          "lastEvent": "2026-11-27T16:22:56.027Z"
+        },
+        {
+          "taskId": "automationbench:operations.mailroom_package_routing",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 8,
+          "toolCalls": 28,
+          "firstEvent": "2026-11-27T16:20:54.212Z",
+          "lastEvent": "2026-11-27T16:22:28.560Z"
+        },
+        {
+          "taskId": "automationbench:sales.linkedin_signal_monitoring",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 14,
+          "toolCalls": 33,
+          "firstEvent": "2026-11-27T16:20:54.231Z",
+          "lastEvent": "2026-11-27T16:23:21.020Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_escalation_waterfall",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 14,
+          "toolCalls": 39,
+          "firstEvent": "2026-11-27T16:20:54.224Z",
+          "lastEvent": "2026-11-27T16:23:24.599Z"
+        },
+        {
+          "taskId": "automationbench:hr.headcount_planning",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 23,
+          "toolCalls": 37,
+          "firstEvent": "2026-11-27T16:22:24.354Z",
+          "lastEvent": "2026-11-27T16:25:37.087Z"
+        },
+        {
+          "taskId": "automationbench:operations.monday_email_update",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 1,
+          "modelCalls": 25,
+          "toolCalls": 54,
+          "firstEvent": "2026-11-27T16:22:28.656Z",
+          "lastEvent": "2026-11-27T16:25:42.533Z"
+        },
+        {
+          "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 10,
+          "toolCalls": 21,
+          "firstEvent": "2026-11-27T16:22:56.166Z",
+          "lastEvent": "2026-11-27T16:24:24.849Z"
+        },
+        {
+          "taskId": "automationbench:sales.zoom_calendar_conflict",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 13,
+          "toolCalls": 21,
+          "firstEvent": "2026-11-27T16:43:44.061Z",
+          "lastEvent": "2026-11-27T16:44:31.840Z"
+        },
+        {
+          "taskId": "automationbench:sales.send_customer_email",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 29,
+          "toolCalls": 47,
+          "firstEvent": "2026-11-27T16:23:24.713Z",
+          "lastEvent": "2026-11-27T16:26:11.466Z"
+        },
+        {
+          "taskId": "automationbench:support.helpscout_daily_digest",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 50,
+          "toolCalls": 97,
+          "firstEvent": "2026-11-27T16:24:24.951Z",
+          "lastEvent": "2026-11-27T16:27:07.031Z"
+        }
+      ]
+    },
+    {
+      "name": "deterministic_calculation",
+      "records": [
+        {
+          "taskId": "automationbench:finance.invoice_file_organization",
+          "domain": "finance",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 49,
+          "toolCalls": 72,
+          "firstEvent": "2026-11-27T16:45:39.110Z",
+          "lastEvent": "2026-11-27T16:52:15.013Z"
+        },
+        {
+          "taskId": "automationbench:hr.pto_balance_alert",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 35,
+          "toolCalls": 64,
+          "firstEvent": "2026-11-27T16:45:39.083Z",
+          "lastEvent": "2026-11-27T16:51:00.649Z"
+        },
+        {
+          "taskId": "automationbench:marketing.content_expiration_alert",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 0,
+          "modelCalls": 10,
+          "toolCalls": 27,
+          "firstEvent": "2026-11-27T16:45:39.074Z",
+          "lastEvent": "2026-11-27T16:47:28.438Z"
+        },
+        {
+          "taskId": "automationbench:operations.sensor_monitoring_alert",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 9,
+          "toolCalls": 16,
+          "firstEvent": "2026-11-27T16:45:39.098Z",
+          "lastEvent": "2026-11-27T16:47:16.804Z"
+        },
+        {
+          "taskId": "automationbench:sales.contract_renewal_coordinator",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 13,
+          "toolCalls": 30,
+          "firstEvent": "2026-11-27T16:45:39.093Z",
+          "lastEvent": "2026-11-27T16:47:55.731Z"
+        },
+        {
+          "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 13,
+          "toolCalls": 26,
+          "firstEvent": "2026-11-27T16:45:39.104Z",
+          "lastEvent": "2026-11-27T16:47:51.815Z"
+        },
+        {
+          "taskId": "automationbench:sales.send_customer_email",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 20,
+          "toolCalls": 42,
+          "firstEvent": "2026-11-27T16:47:16.909Z",
+          "lastEvent": "2026-11-27T16:50:26.810Z"
+        },
+        {
+          "taskId": "automationbench:hr.monday_succession_planning",
+          "domain": "hr",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 28,
+          "toolCalls": 57,
+          "firstEvent": "2026-11-27T16:47:28.552Z",
+          "lastEvent": "2026-11-27T16:51:44.012Z"
+        },
+        {
+          "taskId": "automationbench:marketing.seasonal_campaign",
+          "domain": "marketing",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 32,
+          "toolCalls": 59,
+          "firstEvent": "2026-11-27T16:47:51.919Z",
+          "lastEvent": "2026-11-27T16:52:06.763Z"
+        },
+        {
+          "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+          "domain": "operations",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 12,
+          "toolCalls": 16,
+          "firstEvent": "2026-11-27T16:47:55.837Z",
+          "lastEvent": "2026-11-27T16:49:43.111Z"
+        },
+        {
+          "taskId": "automationbench:sales.zoom_calendar_conflict",
+          "domain": "sales",
+          "role": "development",
+          "parentStrict": 1,
+          "candidateStrict": 1,
+          "modelCalls": 11,
+          "toolCalls": 17,
+          "firstEvent": "2026-11-27T16:49:43.210Z",
+          "lastEvent": "2026-11-27T16:51:18.741Z"
+        },
+        {
+          "taskId": "automationbench:support.helpscout_daily_digest",
+          "domain": "support",
+          "role": "development",
+          "parentStrict": 0,
+          "candidateStrict": 0,
+          "modelCalls": 28,
+          "toolCalls": 46,
+          "firstEvent": "2026-11-27T16:50:26.905Z",
+          "lastEvent": "2026-11-27T16:53:28.824Z"
+        }
+      ]
+    }
+  ],
+  "finalReference": {
+    "status": "incomplete",
+    "records": [
+      {
+        "taskId": "automationbench:finance.invoice_email_extract",
+        "domain": "finance",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:hr.headcount_planning",
+        "domain": "hr",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:marketing.lead_enrichment",
+        "domain": "marketing",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:operations.docusign_annual_review",
+        "domain": "operations",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:sales.zoom_calendar_conflict",
+        "domain": "sales",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:support.zendesk_escalation_waterfall",
+        "domain": "support",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:finance.xero_bank_reconcile",
+        "domain": "finance",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:hr.comp_review_preparation",
+        "domain": "hr",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:marketing.social_comment_response_queue",
+        "domain": "marketing",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:operations.sensor_monitoring_alert",
+        "domain": "operations",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:sales.contract_renewal_coordinator",
+        "domain": "sales",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+        "domain": "support",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:finance.prepaid_amortization",
+        "domain": "finance",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:finance.po_email_logging",
+        "domain": "finance",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:finance.invoice_file_organization",
+        "domain": "finance",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:finance.invoice_dispute",
+        "domain": "finance",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:hr.pto_balance_alert",
+        "domain": "hr",
+        "role": "development",
+        "status": "valid",
+        "strict": 0
+      },
+      {
+        "taskId": "automationbench:hr.payroll_bonus_processing",
+        "domain": "hr",
+        "role": "development",
+        "status": "valid",
+        "strict": 1
+      },
+      {
+        "taskId": "automationbench:hr.monday_succession_planning",
+        "domain": "hr",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:hr.confluence_policy_migration",
+        "domain": "hr",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:marketing.content_expiration_alert",
+        "domain": "marketing",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:marketing.newsletter_dedup",
+        "domain": "marketing",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:marketing.seasonal_campaign",
+        "domain": "marketing",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+        "domain": "marketing",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:operations.monday_email_update",
+        "domain": "operations",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:operations.zoom_dr_drill",
+        "domain": "operations",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+        "domain": "operations",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:operations.mailroom_package_routing",
+        "domain": "operations",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:sales.sheets_reconciliation",
+        "domain": "sales",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:sales.linkedin_signal_monitoring",
+        "domain": "sales",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:support.zendesk_gdpr_purge",
+        "domain": "support",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:support.zoho_desk_warranty_processing",
+        "domain": "support",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:support.helpscout_daily_digest",
+        "domain": "support",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+        "domain": "support",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:sales.send_customer_email",
+        "domain": "sales",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      },
+      {
+        "taskId": "automationbench:sales.qualify_lead",
+        "domain": "sales",
+        "role": "development",
+        "status": "missing",
+        "strict": null
+      }
+    ]
+  }
+}
