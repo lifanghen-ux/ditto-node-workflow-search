@@ -2,10 +2,8 @@
 
 [中文](RESULTS.zh-CN.md)
 
-The historical native RP reference scored 12/36 on the fixed development set. The minimal-instruction candidate scored 11/36 and on-demand contracts 12/36. In their separate 12-task samples, the action checklist changed the relevant group from 3/6 to 2/6, and explicit calculation changed it from 4/6 to 3/6. These are exploratory local measurements with reused, noncontemporaneous controls, not held-out benchmark results or proof of causality. The final delivery reference evaluation is pending; no result is inferred for unfinished tasks.
+The historical native RP reference scored 12/36 on the fixed development set. Minimal instructions scored 11/36 and on-demand contracts 12/36. In their separate 12-task samples, the action checklist changed the related group from 3/6 to 2/6, and explicit calculation changed it from 4/6 to 3/6. The final delivery reference scored 11/36; its 36 results came from two local execution routes. The previous RP comparison is noncontemporaneous.
 
-The final reference run currently has 16 valid scores and 20 missing scores; it is incomplete and has no complete-set rate.
+These are exploratory local development measurements, not held-out benchmark results or proof of causality. Scores are official strict scores, not a complete assessment of business authorization. In the headcount task, the destination channel was returned as non-private despite the task requiring a private channel; a strict pass did not establish that business condition. This observation does not identify actual channel membership or prove disclosure to particular people.
 
-Scores above are official strict scores, not a complete assessment of business authorization. In the previously reviewed headcount task, the destination channel was returned as non-private despite the task requiring a private channel; strict pass did not establish that business condition.
-
-The same private-channel conflict was independently observed in the current partial final-reference run; this does not identify actual channel membership or prove disclosure to particular people.
+The dataset contains 36 unique development tasks across six domains. The two 12-task specialist samples each contain six related and six control tasks and overlap each other. See `development-results.json` for the fixed roles and per-task observations.

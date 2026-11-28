@@ -8,7 +8,7 @@ The experiment used `@codesoul-co/ditto` 0.1.2 with the supplied `react-0.1.2.pa
 
 The caller must create and close an independent official task world, provide its tools and provider, enforce the 50 provider-dispatch limit and 10-minute per-request deadline, and capture snapshots and official grading. `maxSteps` is not a provider-dispatch budget. Failures and incomplete grading must remain distinct from valid zero scores. These external responsibilities are not implemented by this loop.
 
-The historical comparison also used private execution and recovery infrastructure; the exact delivery reference evaluation has started but remains incomplete (16 valid scores and 20 missing); it does not itself reproduce the historical scores. Run the local deterministic checks with `node --test automation-native/*.test.mjs`.
+The historical comparison also used private execution and recovery infrastructure; the exact delivery reference scored 11/36 on the fixed development set across two local execution routes; it does not by itself reproduce the historical scores. Run the local deterministic checks with `node --test automation-native/*.test.mjs`.
 
 ## Invocation
 
