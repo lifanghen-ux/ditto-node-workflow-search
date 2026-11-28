@@ -153,6 +153,7 @@
       "scope": "36/36有效；Subject 37次／引用40次"
     }
   ],
+  "finalSourceSha256": "9cefddbe44034aa91972d104df7347e75053eefc68196d520f801649e3caa1a3",
   "methodComparisonData": "../data/method-comparison.json",
   "methodComparisonSha256": "4bb2dde7b74774c08c677612f74b4c56e2af9dca3684e35b8cd133aa97c81a08"
 }

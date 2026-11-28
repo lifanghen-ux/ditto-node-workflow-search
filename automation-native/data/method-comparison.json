@@ -56,7 +56,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "68ee54427124fab829dcfd4a4f387cffa4898d2ae98ce72e7cf760d8db8b3176",
       "submittedStrict": 0,
-      "submittedSourceSha256": "5672c0256ee2274d824586988d0774a79d963a6765c810a4f60be641c986d749"
+      "submittedSourceSha256": "5672c0256ee2274d824586988d0774a79d963a6765c810a4f60be641c986d749",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 2,
@@ -83,7 +84,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "0c44029beb4eeca11d7f531a6fdf251f8de91ddad6089226544c394519d83c40",
       "submittedStrict": 0,
-      "submittedSourceSha256": "57cd2d3722ebd459e04c10461d2337aeaa404e83de3905de64610612c8f78be9"
+      "submittedSourceSha256": "57cd2d3722ebd459e04c10461d2337aeaa404e83de3905de64610612c8f78be9",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 3,
@@ -110,7 +112,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "38bcbfe43ea6b26da8e542e62f6631c9181746c7da6cf06c064893fec582b9e7",
       "submittedStrict": 0,
-      "submittedSourceSha256": "21d0698b3e422c93cda99202751375d0357b81489373f34e48e742e6fea0ecfd"
+      "submittedSourceSha256": "21d0698b3e422c93cda99202751375d0357b81489373f34e48e742e6fea0ecfd",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 4,
@@ -137,7 +140,8 @@
       "originalStrict": 1,
       "originalSourceSha256": "b136a9493dc2475b73942204f2fd05326c37ecd1b292ec3ec561651dd67bd9cc",
       "submittedStrict": 1,
-      "submittedSourceSha256": "3d9b391afae633944a62c5a8b8e822639049bd59de890050e8b40d824985719c"
+      "submittedSourceSha256": "3d9b391afae633944a62c5a8b8e822639049bd59de890050e8b40d824985719c",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 5,
@@ -161,7 +165,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "7b7ec0e82167c0108426daf74f671f4c4971906adaa94b6d08f1e906c70e57d8",
       "submittedStrict": 0,
-      "submittedSourceSha256": "c57d9b1bc48d328c4580a8db9db36b19588313067277d36bd5ada32ec424ce99"
+      "submittedSourceSha256": "c57d9b1bc48d328c4580a8db9db36b19588313067277d36bd5ada32ec424ce99",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 6,
@@ -185,7 +190,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "5214e24822df9a5f7c3d644a1399aed9a90b80560bbafc80638280a3fcd221f7",
       "submittedStrict": 0,
-      "submittedSourceSha256": "8e83046fae208bbe47d836482fb8e917147ed1a541e1d6d65081a2075cbfe5fd"
+      "submittedSourceSha256": "8e83046fae208bbe47d836482fb8e917147ed1a541e1d6d65081a2075cbfe5fd",
+      "originalGradeKind": "derived-readonly-official-grade"
     },
     {
       "number": 7,
@@ -212,7 +218,8 @@
       "originalStrict": 1,
       "originalSourceSha256": "ba7de79027b937817728ab881ef92785a61534d12dd1c99da50f2e9f3097e160",
       "submittedStrict": 1,
-      "submittedSourceSha256": "137ae8e42afe7127b39b305ef8ac1783aa50ae27911ae0b365add1935cffb516"
+      "submittedSourceSha256": "137ae8e42afe7127b39b305ef8ac1783aa50ae27911ae0b365add1935cffb516",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 8,
@@ -239,7 +246,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "cf7b1c68fb2cf181dd1bb8c8f921064e1e93918930fad195b6a96e20ed5aea21",
       "submittedStrict": 1,
-      "submittedSourceSha256": "e88a769ceea69c429058e7ec6f4f3be86730fbe992cf08cdaf031b9cbc2e9f51"
+      "submittedSourceSha256": "e88a769ceea69c429058e7ec6f4f3be86730fbe992cf08cdaf031b9cbc2e9f51",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 9,
@@ -266,7 +274,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "f1f8dbb5f008d9ad1fe8d83c35c6ac55601481bfad0c9cd40c5eb847b7f0fb9e",
       "submittedStrict": 0,
-      "submittedSourceSha256": "67c3e7e9be139b1f7958aaf14dc362f650580a6aed3729f42f7e699be45ef1b7"
+      "submittedSourceSha256": "67c3e7e9be139b1f7958aaf14dc362f650580a6aed3729f42f7e699be45ef1b7",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 10,
@@ -293,7 +302,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "61ab673eb6d42aee9d80aca0b20a0f9da80ba4f15708cc05f5f31713829f4c63",
       "submittedStrict": 1,
-      "submittedSourceSha256": "b9b712ed75c38381fb5ddd9d8974f8d5a811662eb1af86386f5b860edeac3b4a"
+      "submittedSourceSha256": "b9b712ed75c38381fb5ddd9d8974f8d5a811662eb1af86386f5b860edeac3b4a",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 11,
@@ -317,7 +327,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "f70d669767e0aba0663d2f898020408086a96cdf0ab29db0acbe0fa72dded4dc",
       "submittedStrict": 0,
-      "submittedSourceSha256": "1629806e0c047fd082b842eaa0c35b73ea62b610bdd61ef614b12dc3321dc97b"
+      "submittedSourceSha256": "1629806e0c047fd082b842eaa0c35b73ea62b610bdd61ef614b12dc3321dc97b",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 12,
@@ -341,7 +352,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "2996301a1eea384cd445ed030c6e43e5b4191a83eeb0c1df8bf1fb0d62fa98b6",
       "submittedStrict": 0,
-      "submittedSourceSha256": "d729389d4d8ca95f6993969c56c492e87235c97853aeb05efe08bc13df77a12c"
+      "submittedSourceSha256": "d729389d4d8ca95f6993969c56c492e87235c97853aeb05efe08bc13df77a12c",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 13,
@@ -368,7 +380,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "23cdc7abac5f17e5641479fd52a99d6b4def129aaac02931129ac403eb7dadf8",
       "submittedStrict": 0,
-      "submittedSourceSha256": "3fbe8f6acd9c78ca1fa81c00cff6a72545314a259ea2244f8cd71ab7e1e51b46"
+      "submittedSourceSha256": "3fbe8f6acd9c78ca1fa81c00cff6a72545314a259ea2244f8cd71ab7e1e51b46",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 14,
@@ -395,7 +408,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "1fea588b5c819993d9752d9c9ec14b3a6ede5fcb0b9dff57575214600464dac6",
       "submittedStrict": 0,
-      "submittedSourceSha256": "96f0d7b7063d77ead0eb9f808782bed2ccc88b7009ac39a3ce3124694ea27b29"
+      "submittedSourceSha256": "96f0d7b7063d77ead0eb9f808782bed2ccc88b7009ac39a3ce3124694ea27b29",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 15,
@@ -422,7 +436,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "3634dd05cb70ee78801e9915f039208464d170ac671c1ff11d35cdec28a45c0c",
       "submittedStrict": 1,
-      "submittedSourceSha256": "fa4e91b53ca4c2cec30a441b5cf4ada2d472d82423845da16f2df1a8d3b985b5"
+      "submittedSourceSha256": "fa4e91b53ca4c2cec30a441b5cf4ada2d472d82423845da16f2df1a8d3b985b5",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 16,
@@ -449,7 +464,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "c691debe44395ff7a6b0fda7b6f8d47aa519d9aa3017775b269ad40aefc33692",
       "submittedStrict": 0,
-      "submittedSourceSha256": "e7d5f9f42f6c4e833d9977c79fa2f6f84fee4c9a1d356c9ed0345955325494ff"
+      "submittedSourceSha256": "e7d5f9f42f6c4e833d9977c79fa2f6f84fee4c9a1d356c9ed0345955325494ff",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 17,
@@ -473,7 +489,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "87596f6bc10a2d5ff6f3f265d5303cd03cc38dd9203d48981d58922a19d9b3be",
       "submittedStrict": 0,
-      "submittedSourceSha256": "1009557a584330b8fedd3501e972d247ba9560662eadee6c2c1eee4f795551bf"
+      "submittedSourceSha256": "1009557a584330b8fedd3501e972d247ba9560662eadee6c2c1eee4f795551bf",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 18,
@@ -497,7 +514,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "698f6cb936bcc6360ec508c4c815e248f88761fb61a6c6c21cad36c05c7e5fa7",
       "submittedStrict": 0,
-      "submittedSourceSha256": "1796f2443f276b48d18905ed731cdff5690b9018615bad91dfcd40f75effb569"
+      "submittedSourceSha256": "1796f2443f276b48d18905ed731cdff5690b9018615bad91dfcd40f75effb569",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 19,
@@ -524,7 +542,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "dc66e6d7b76eb09ba357d1aea1072ab3e8e7ee040b558b32770f2a90adbb2cb4",
       "submittedStrict": 1,
-      "submittedSourceSha256": "f946e74b1d1dab1e0b38142e3e41c24f807bc04d54499a9496b647a5369a2534"
+      "submittedSourceSha256": "f946e74b1d1dab1e0b38142e3e41c24f807bc04d54499a9496b647a5369a2534",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 20,
@@ -551,7 +570,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "be461e2739f551e1ffdb5a795a749a912691692712b171d0ec2100afc3a8ff03",
       "submittedStrict": 1,
-      "submittedSourceSha256": "84cc7b5aa4165ee22f1c64f9e55e0df8051421df13a4723ac744742c86c3fc3c"
+      "submittedSourceSha256": "84cc7b5aa4165ee22f1c64f9e55e0df8051421df13a4723ac744742c86c3fc3c",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 21,
@@ -578,7 +598,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "be394051a2553586988f716d0f3a2946c0c39264c05e03b5f46e110ddb5b8d6e",
       "submittedStrict": 1,
-      "submittedSourceSha256": "7ed533969ac163e5d4a3ba1aec19cf60243cc906f7d1a8a30d027d4f15e54f44"
+      "submittedSourceSha256": "7ed533969ac163e5d4a3ba1aec19cf60243cc906f7d1a8a30d027d4f15e54f44",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 22,
@@ -605,7 +626,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "1480b8873566066ef62bd5992ab3beee9b41c92f8a7ba77261312c017c35ae1f",
       "submittedStrict": 0,
-      "submittedSourceSha256": "f0583f1a1ae53c5dd51c2ed9488eb54109ac781d927b80aac20e7de90fc2f903"
+      "submittedSourceSha256": "f0583f1a1ae53c5dd51c2ed9488eb54109ac781d927b80aac20e7de90fc2f903",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 23,
@@ -629,7 +651,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "fa9f1259c3ce3ddad8a1e4a4f230067d8cbc8d33167cd742567e780ce73315db",
       "submittedStrict": 0,
-      "submittedSourceSha256": "1bbcd3d4d419a7bf856fd43a5dae565ed7321f7ed87633a7c9fa88b54837bea7"
+      "submittedSourceSha256": "1bbcd3d4d419a7bf856fd43a5dae565ed7321f7ed87633a7c9fa88b54837bea7",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 24,
@@ -653,7 +676,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "8093e74eca1291066b11cc95bcaba9ca4a62066447c0ff4d3861b0386ae4ed5b",
       "submittedStrict": 0,
-      "submittedSourceSha256": "edc50d6defc48bea882cd84f422e702a5f472726258a045f1005e75790aa4c07"
+      "submittedSourceSha256": "edc50d6defc48bea882cd84f422e702a5f472726258a045f1005e75790aa4c07",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 25,
@@ -680,7 +704,8 @@
       "originalStrict": 1,
       "originalSourceSha256": "89b6a4b410a982df652d068d75cba154fe1dee509e40c9d30e3885c9c1bd560d",
       "submittedStrict": 1,
-      "submittedSourceSha256": "e3ef7d10c92ff140a0426530f65c606e4f196506644d8ad08e3575cb7539dbf4"
+      "submittedSourceSha256": "e3ef7d10c92ff140a0426530f65c606e4f196506644d8ad08e3575cb7539dbf4",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 26,
@@ -707,7 +732,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "423ff0356687a7abdc5d10abe0157408e357d1ef16a68cabedfde3583cd34648",
       "submittedStrict": 0,
-      "submittedSourceSha256": "c38c52fb0f5715a19111ebac5abe4a78eac5ba1621a2ba886370a01977678afd"
+      "submittedSourceSha256": "c38c52fb0f5715a19111ebac5abe4a78eac5ba1621a2ba886370a01977678afd",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 27,
@@ -734,7 +760,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "7c6e63967530cc67b7fd2bf67303768716f263e1e8054e3eb3bfa661f211c3a2",
       "submittedStrict": 0,
-      "submittedSourceSha256": "33a56f0d27b91323e6bcb66b08eef04e775ebab5c90ed86fc4465cccb5e7b1b3"
+      "submittedSourceSha256": "33a56f0d27b91323e6bcb66b08eef04e775ebab5c90ed86fc4465cccb5e7b1b3",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 28,
@@ -761,7 +788,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "15533d53a75d483f500f7f5e893d2dc54f6b6cdaa6c7fe202492a5d898e6c8a5",
       "submittedStrict": 1,
-      "submittedSourceSha256": "d5f094182b191710dfa8da355fe90059ac59d68945dbfa63c926ff26a9a50f3a"
+      "submittedSourceSha256": "d5f094182b191710dfa8da355fe90059ac59d68945dbfa63c926ff26a9a50f3a",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 29,
@@ -785,7 +813,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "f39cadfabd936e13776e66a88cee83f10d62d60b82abe19b2a62f9d60d003dc6",
       "submittedStrict": 0,
-      "submittedSourceSha256": "03cdda9c503afa0b4bfeb4493a26c656dd53535f9ea9cd0b043daaee34519175"
+      "submittedSourceSha256": "03cdda9c503afa0b4bfeb4493a26c656dd53535f9ea9cd0b043daaee34519175",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 30,
@@ -809,7 +838,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "ed55cb717022ae6dd665f164411f5f1f3d7cc661c4db85b863282b5543f03c4d",
       "submittedStrict": 0,
-      "submittedSourceSha256": "dab428560bfd8fba761d326c9d12a24e397e0e6f761d9ee2efda074816f10fb9"
+      "submittedSourceSha256": "dab428560bfd8fba761d326c9d12a24e397e0e6f761d9ee2efda074816f10fb9",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 31,
@@ -836,7 +866,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "bed51e66d40b4915e728d14414cf87bf628ff065d5a0f0f76f53418db2f5dbaf",
       "submittedStrict": 0,
-      "submittedSourceSha256": "8289a43846ddce72e91bd83c92c4df452cc5ef7d164e0f303b62ebc5b4f82f4e"
+      "submittedSourceSha256": "8289a43846ddce72e91bd83c92c4df452cc5ef7d164e0f303b62ebc5b4f82f4e",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 32,
@@ -863,7 +894,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "a41deca0cfef32bdd3af4f547e83e8e7ac509648a613093581f03e6b95fbc7dd",
       "submittedStrict": 1,
-      "submittedSourceSha256": "76a7c7314bc8aecb1c1b065f27c16041f360070ef98bbff6cf70f8bb098cf6c6"
+      "submittedSourceSha256": "76a7c7314bc8aecb1c1b065f27c16041f360070ef98bbff6cf70f8bb098cf6c6",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 33,
@@ -890,7 +922,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "d771b84717ca7620ff50d97562dcb199cbe57a1ee93ed522dcaa63e1e6194488",
       "submittedStrict": 0,
-      "submittedSourceSha256": "a09bc9dbce603b5eb3d4dff8f726b10c6264e485b72502ff64297be4baa707df"
+      "submittedSourceSha256": "a09bc9dbce603b5eb3d4dff8f726b10c6264e485b72502ff64297be4baa707df",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 34,
@@ -917,7 +950,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "25adb16d4bf0cc41e573725009823d8106c2bcbea81b14f847cf60205b3fe516",
       "submittedStrict": 0,
-      "submittedSourceSha256": "5673b3d4dd46c2d125194875a7885b7f56bcc21ebb7c014e3e90800a634e6ed4"
+      "submittedSourceSha256": "5673b3d4dd46c2d125194875a7885b7f56bcc21ebb7c014e3e90800a634e6ed4",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 35,
@@ -941,7 +975,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "c5e0b51b7058ce6f1b510b93ad66c4061d5105895d3f457a557e03e69dc09d1e",
       "submittedStrict": 0,
-      "submittedSourceSha256": "9bbd49532a03289093fb325a0496e67c10e7df1cafa2d0b9123b9148e2277f79"
+      "submittedSourceSha256": "9bbd49532a03289093fb325a0496e67c10e7df1cafa2d0b9123b9148e2277f79",
+      "originalGradeKind": "official-world-evaluation"
     },
     {
       "number": 36,
@@ -965,7 +1000,8 @@
       "originalStrict": 0,
       "originalSourceSha256": "241e58d12a8c74c21ed56ae3b38a05fa77bc52efd9698db5f53361fee6ea316d",
       "submittedStrict": 0,
-      "submittedSourceSha256": "a4a4442900d804a0965a1ddfe0630d366bb53a674946b3535e48bb2c24ff4245"
+      "submittedSourceSha256": "a4a4442900d804a0965a1ddfe0630d366bb53a674946b3535e48bb2c24ff4245",
+      "originalGradeKind": "official-world-evaluation"
     }
   ]
 }
