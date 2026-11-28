@@ -59,3 +59,5 @@ try {
 RP 参考入口要求在创建运行时之前调用 `createAutomationTools(tools)` 并注册返回的工具；每次 provider 调用前执行 `markVisible(input)`，世界结束时执行 `dispose()`。将同一组工具传给 `runNativeAutomation`；可选 `providerName` 默认 `deepseek`，宿主可显式注入。`encode_subject_header` 是构造邮件并完整编码前显式调用的主题工具，不会自动改写邮件。
 
 Windows 上应用补丁时使用 `git -c core.autocrlf=false apply`，以保持已验证的 LF 运行时字节。
+
+参考入口传入 temperature 和 token 上限；宿主 provider 须显式关闭 thinking 并核对实际请求参数。仅在隔离的 0.1.2 包根目录应用补丁，例如 `git -c core.autocrlf=false -C /absolute/path/to/isolated/package apply /absolute/path/to/automation-native/react-0.1.2.patch`；不要修改正常使用的 0.1.5 安装。

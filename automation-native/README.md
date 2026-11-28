@@ -59,3 +59,5 @@ Run `node --test automation-native/*.test.mjs`.
 The RP reference requires `createAutomationTools(tools)` before creating the runtime: register its returned tools, call `markVisible(input)` on each provider invocation, and call `dispose()` on world exit. Pass the same returned tools to `runNativeAutomation`; the optional `providerName` defaults to `deepseek` and may be explicitly injected by the host. The explicit `encode_subject_header` tool converts a supplied Subject before constructing and base64-encoding a message; it does not automatically rewrite emails.
 
 On Windows, apply the patch with `git -c core.autocrlf=false apply` to preserve the verified LF runtime bytes.
+
+The reference passes temperature and token limit; the host provider must explicitly disable thinking and verify the actual request parameters. Apply the patch only to an isolated 0.1.2 package root, for example `git -c core.autocrlf=false -C /absolute/path/to/isolated/package apply /absolute/path/to/automation-native/react-0.1.2.patch`. Do not patch the normal 0.1.5 installation.

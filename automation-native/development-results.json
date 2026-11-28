@@ -818,7 +818,8 @@
           "modelCalls": 9,
           "toolCalls": 22,
           "firstEvent": "2026-11-27T16:20:54.193Z",
-          "lastEvent": "2026-11-27T16:22:24.236Z"
+          "lastEvent": "2026-11-27T16:22:24.236Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:hr.comp_review_preparation",
@@ -829,7 +830,8 @@
           "modelCalls": 22,
           "toolCalls": 44,
           "firstEvent": "2026-11-27T16:20:54.203Z",
-          "lastEvent": "2026-11-27T16:24:29.986Z"
+          "lastEvent": "2026-11-27T16:24:29.986Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:marketing.content_expiration_alert",
@@ -840,7 +842,8 @@
           "modelCalls": 12,
           "toolCalls": 22,
           "firstEvent": "2026-11-27T16:20:54.218Z",
-          "lastEvent": "2026-11-27T16:22:56.027Z"
+          "lastEvent": "2026-11-27T16:22:56.027Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:operations.mailroom_package_routing",
@@ -851,7 +854,8 @@
           "modelCalls": 8,
           "toolCalls": 28,
           "firstEvent": "2026-11-27T16:20:54.212Z",
-          "lastEvent": "2026-11-27T16:22:28.560Z"
+          "lastEvent": "2026-11-27T16:22:28.560Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:sales.linkedin_signal_monitoring",
@@ -862,7 +866,8 @@
           "modelCalls": 14,
           "toolCalls": 33,
           "firstEvent": "2026-11-27T16:20:54.231Z",
-          "lastEvent": "2026-11-27T16:23:21.020Z"
+          "lastEvent": "2026-11-27T16:23:21.020Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:support.zendesk_escalation_waterfall",
@@ -873,7 +878,8 @@
           "modelCalls": 14,
           "toolCalls": 39,
           "firstEvent": "2026-11-27T16:20:54.224Z",
-          "lastEvent": "2026-11-27T16:23:24.599Z"
+          "lastEvent": "2026-11-27T16:23:24.599Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:hr.headcount_planning",
@@ -884,7 +890,8 @@
           "modelCalls": 23,
           "toolCalls": 37,
           "firstEvent": "2026-11-27T16:22:24.354Z",
-          "lastEvent": "2026-11-27T16:25:37.087Z"
+          "lastEvent": "2026-11-27T16:25:37.087Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:operations.monday_email_update",
@@ -895,7 +902,8 @@
           "modelCalls": 25,
           "toolCalls": 54,
           "firstEvent": "2026-11-27T16:22:28.656Z",
-          "lastEvent": "2026-11-27T16:25:42.533Z"
+          "lastEvent": "2026-11-27T16:25:42.533Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
@@ -906,7 +914,8 @@
           "modelCalls": 10,
           "toolCalls": 21,
           "firstEvent": "2026-11-27T16:22:56.166Z",
-          "lastEvent": "2026-11-27T16:24:24.849Z"
+          "lastEvent": "2026-11-27T16:24:24.849Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:sales.zoom_calendar_conflict",
@@ -917,7 +926,8 @@
           "modelCalls": 13,
           "toolCalls": 21,
           "firstEvent": "2026-11-27T16:43:44.061Z",
-          "lastEvent": "2026-11-27T16:44:31.840Z"
+          "lastEvent": "2026-11-27T16:44:31.840Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:sales.send_customer_email",
@@ -928,7 +938,8 @@
           "modelCalls": 29,
           "toolCalls": 47,
           "firstEvent": "2026-11-27T16:23:24.713Z",
-          "lastEvent": "2026-11-27T16:26:11.466Z"
+          "lastEvent": "2026-11-27T16:26:11.466Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:support.helpscout_daily_digest",
@@ -939,7 +950,8 @@
           "modelCalls": 50,
           "toolCalls": 97,
           "firstEvent": "2026-11-27T16:24:24.951Z",
-          "lastEvent": "2026-11-27T16:27:07.031Z"
+          "lastEvent": "2026-11-27T16:27:07.031Z",
+          "sampleGroup": "control"
         }
       ],
       "candidateDefinitionSha256": "c2448b7457d6d09bc095d4c92ac893f8a43d078467a5c8e4457e30064fd42788"
@@ -956,7 +968,8 @@
           "modelCalls": 49,
           "toolCalls": 72,
           "firstEvent": "2026-11-27T16:45:39.110Z",
-          "lastEvent": "2026-11-27T16:52:15.013Z"
+          "lastEvent": "2026-11-27T16:52:15.013Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:hr.pto_balance_alert",
@@ -967,7 +980,8 @@
           "modelCalls": 35,
           "toolCalls": 64,
           "firstEvent": "2026-11-27T16:45:39.083Z",
-          "lastEvent": "2026-11-27T16:51:00.649Z"
+          "lastEvent": "2026-11-27T16:51:00.649Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:marketing.content_expiration_alert",
@@ -978,7 +992,8 @@
           "modelCalls": 10,
           "toolCalls": 27,
           "firstEvent": "2026-11-27T16:45:39.074Z",
-          "lastEvent": "2026-11-27T16:47:28.438Z"
+          "lastEvent": "2026-11-27T16:47:28.438Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:operations.sensor_monitoring_alert",
@@ -989,7 +1004,8 @@
           "modelCalls": 9,
           "toolCalls": 16,
           "firstEvent": "2026-11-27T16:45:39.098Z",
-          "lastEvent": "2026-11-27T16:47:16.804Z"
+          "lastEvent": "2026-11-27T16:47:16.804Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:sales.contract_renewal_coordinator",
@@ -1000,7 +1016,8 @@
           "modelCalls": 13,
           "toolCalls": 30,
           "firstEvent": "2026-11-27T16:45:39.093Z",
-          "lastEvent": "2026-11-27T16:47:55.731Z"
+          "lastEvent": "2026-11-27T16:47:55.731Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
@@ -1011,7 +1028,8 @@
           "modelCalls": 13,
           "toolCalls": 26,
           "firstEvent": "2026-11-27T16:45:39.104Z",
-          "lastEvent": "2026-11-27T16:47:51.815Z"
+          "lastEvent": "2026-11-27T16:47:51.815Z",
+          "sampleGroup": "related"
         },
         {
           "taskId": "automationbench:sales.send_customer_email",
@@ -1022,7 +1040,8 @@
           "modelCalls": 20,
           "toolCalls": 42,
           "firstEvent": "2026-11-27T16:47:16.909Z",
-          "lastEvent": "2026-11-27T16:50:26.810Z"
+          "lastEvent": "2026-11-27T16:50:26.810Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:hr.monday_succession_planning",
@@ -1033,7 +1052,8 @@
           "modelCalls": 28,
           "toolCalls": 57,
           "firstEvent": "2026-11-27T16:47:28.552Z",
-          "lastEvent": "2026-11-27T16:51:44.012Z"
+          "lastEvent": "2026-11-27T16:51:44.012Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:marketing.seasonal_campaign",
@@ -1044,7 +1064,8 @@
           "modelCalls": 32,
           "toolCalls": 59,
           "firstEvent": "2026-11-27T16:47:51.919Z",
-          "lastEvent": "2026-11-27T16:52:06.763Z"
+          "lastEvent": "2026-11-27T16:52:06.763Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
@@ -1055,7 +1076,8 @@
           "modelCalls": 12,
           "toolCalls": 16,
           "firstEvent": "2026-11-27T16:47:55.837Z",
-          "lastEvent": "2026-11-27T16:49:43.111Z"
+          "lastEvent": "2026-11-27T16:49:43.111Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:sales.zoom_calendar_conflict",
@@ -1066,7 +1088,8 @@
           "modelCalls": 11,
           "toolCalls": 17,
           "firstEvent": "2026-11-27T16:49:43.210Z",
-          "lastEvent": "2026-11-27T16:51:18.741Z"
+          "lastEvent": "2026-11-27T16:51:18.741Z",
+          "sampleGroup": "control"
         },
         {
           "taskId": "automationbench:support.helpscout_daily_digest",
@@ -1077,7 +1100,8 @@
           "modelCalls": 28,
           "toolCalls": 46,
           "firstEvent": "2026-11-27T16:50:26.905Z",
-          "lastEvent": "2026-11-27T16:53:28.824Z"
+          "lastEvent": "2026-11-27T16:53:28.824Z",
+          "sampleGroup": "control"
         }
       ],
       "candidateDefinitionSha256": "97b592ba87b3a9fc8961f8583f0fa31a47f8a72b3269823def037000bd9ef7de"
@@ -1354,5 +1378,11 @@
       "high": 24,
       "medium": 12
     }
+  },
+  "sampleAccounting": {
+    "candidatePositions": 96,
+    "uniqueDevelopmentTasks": 36,
+    "specialistOverlap": 5,
+    "note": "Specialist groups overlap each other and the full development set; positions are not distinct tasks."
   }
 }
