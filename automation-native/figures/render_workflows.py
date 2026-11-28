@@ -9,6 +9,11 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / "figure-sources.json").read_text(encoding="utf-8"))
 assert hashlib.sha256((ROOT / DATA["measurementData"]).read_bytes()).hexdigest() == DATA["measurementSha256"], "Measurement data changed; update and verify figure sources before rendering"
+COMPARISON_PATH = ROOT / DATA["methodComparisonData"]
+assert hashlib.sha256(COMPARISON_PATH.read_bytes()).hexdigest() == DATA["methodComparisonSha256"], "Method comparison changed"
+COMPARISON = json.loads(COMPARISON_PATH.read_text(encoding="utf-8"))
+for i, passed, count in [(0, COMPARISON["all36"]["originalPass"], 36), (1, COMPARISON["common23"]["mflowPass"], COMPARISON["common23"]["count"]), (2, COMPARISON["all36"]["submittedPass"], 36)]:
+    DATA["workflows"][i]["result"] = f"{passed}/{count} · {100*passed/count:.2f}%"
 FONT = next((p for p in [Path("C:/Windows/Fonts/msyh.ttc"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")] if p.exists()))
 INK, MUTED, TEAL = "#20334d", "#5d718a", "#087f83"
 
@@ -54,7 +59,7 @@ class Figure:
         (ROOT / f"{name}.svg").write_text("\n".join(self.svg+["</svg>"]), encoding="utf-8")
 
 
-fig = Figure("Automation · 从单动作协议到原生工具循环", "固定36道开发题，六域各6题；正确率为官方严格评分。不同阶段的同名父流程分别保留测量身份。")
+fig = Figure("Automation · 三种执行流程对照", "Search共36题，六域各6题；MFlow列为23题历史有效参考，其余两列为完整36题。")
 for index, workflow in enumerate(DATA["workflows"]):
     x = 35 + index*585
     fig.text(x, 136, workflow["title"], 27)
@@ -70,8 +75,8 @@ for index, workflow in enumerate(DATA["workflows"]):
     fig.text(x+25, 792, "解析done后结束" if index == 0 else "无工具调用时直接结束，不经工具", 21, MUTED)
     fig.box(x+20, 845, 510, 65, ["最终回答；由评测宿主保存世界并评分"])
     fig.line([(x+20,exit_y),(x+7,exit_y),(x+7,876),(x+20,876)])
-fig.text(35, 943, "实线为运行时数据流与回环；青框为相对父流程的差异。工具或适配器不是新增Node类型。", 21, MUTED)
-fig.text(35, 982, "原生循环同时改变提示、动作协议、批量及历史呈现；3→11不能单独归因为某一项Core改动。", 21, MUTED)
+fig.text(35, 943, "实线：执行与回执回路；青框：相对原流程的工作流或工具边界改动。", 21, MUTED)
+fig.text(35, 982, "推理、工具与观察沿用Ditto节点；图中成绩为官方严格评分，预算与来源见报告。", 21, MUTED)
 fig.save("workflows")
 
 fig = Figure("Automation · 候选方案与实测结果", "保留原生循环、编码引用与结构化参数；各候选单独比较，不把失败方案组合。")
@@ -84,6 +89,6 @@ for index, candidate in enumerate(DATA["candidates"]):
     fig.text(x+17,y+155,candidate["gainLoss"],22)
     fig.text(x+17,y+203,candidate["decision"],22)
     fig.text(x+17,y+252,candidate["scope"],20,MUTED)
-fig.text(35, 967, "专项采用相关6题＋不相关6题，不能将不同题集的12题总率直接排名；父流程历史复用，正常失败不重跑择优。", 21, MUTED)
+fig.text(35, 967, "整体方案使用同一36题；两项专项各含相关6题与保持6题，均从相同父流程单独比较。", 21, MUTED)
 fig.save("candidates")
 print("Rendered workflows.png/.svg and candidates.png/.svg")

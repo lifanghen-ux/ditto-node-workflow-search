@@ -1,84 +1,163 @@
-# Automation development experiments: native tool calls and representation adapters
+# Automation 综合业务任务调优实验报告
 
-[中文](REPORT.zh-CN.md)
+本实验比较原实验仓库流程、MFlow历史参考结果及本次提交版本，研究原生工具调用、工具结果传递和参数表示对综合业务任务的影响。提交版本在固定36题中通过11题，正确率为30.56%；相较调优起点的3/36提高22.22个百分点。主要收益来自原生工具循环，编码引用和结构化参数进一步改善了结果传递与执行效率。约40%的整体目标尚未达到。
 
-The study targets roughly 40% strict accuracy on composite business tasks. A frozen single-action workflow passed 3/36 tasks; a native tool-call loop passed 11/36. Adding exact references to encoded outputs and structured parameters produced 12/36 in a later comparison. Subsequent summary, instruction, contract-presentation, checklist and calculation candidates did not meet the retention criteria. The final implementation retains the native loop, the two adapters and an explicitly invoked Subject-header helper.
+## 一、数据与实验设置
 
-The exact delivered entry has 36 valid grades, with 11 passes: **30.56% strict accuracy**. Implementation and development evaluation are complete; the roughly 40% research target was not reached.
+### 数据来源与选题
 
-## Tasks and protocol
+题目来自 **AutomationBench 的项目 Search 划分**，用于开发与调优；本次没有使用Test划分的成绩。固定36题覆盖财务、人事、营销、运营、销售、客服，每个领域6题。项目复杂度标注将每个领域的4题列为高难、2题列为中等难度，共24道高难题、12道中等难度题。
 
-The fixed development set contains six tasks each from finance, HR, marketing, operations, sales and support. Its public complexity proxy is 24 high and 12 medium tasks, with no simple tasks. Two specialist samples each use six relevant tasks and six unrelated controls from the same pool. Labels are not shown to the model. Task IDs and results are in [the data](development-results.json).
+难度取自选题时已有的项目难度标注，任务简述依据公开题面整理。完整任务ID、来源、难度和分数见[逐题对照数据](data/method-comparison.json)及[CSV表](data/method-comparison.csv)。
 
-These are development measurements, not held-out benchmark scores. A strict pass requires the official grader's complete success conditions. Tool success and partial credit do not count as passes. Each planned position uses its first valid result; only technical missing evaluations are recovered. One initial single-action failure received a separately labelled derived official zero from its unchanged read-only trajectory, without generating another answer.
+### 对照方法与计分
 
-Runs use temperature zero, thinking disabled, at most 50 model requests, a 25-minute workflow deadline and a 10-minute request deadline. Model requests and tool actions are counted separately. Historical parent results are reused under recorded identities; comparisons are not contemporaneous randomized trials.
+| 方法 | 执行方式 | 每题请求上限 | 整题／单请求时限 | 本次36题中的已有结果 |
+| --- | --- | ---: | --- | --- |
+| MFlow历史参考 | 原生工具调用与工具消息历史 | 36 | 20分钟／5分钟 | 23题有有效成绩 |
+| MFlow预算复验 | 与历史参考相同的执行方式，扩大预算 | 50 | 25分钟／10分钟 | 另1题有有效成绩 |
+| 原实验仓库流程 | 本次调优起点的单动作决策、宿主解析与观察回传 | 50 | 25分钟／10分钟 | 36题全部有效 |
+| 本次提交版本 | Ditto原生工具循环＋编码引用＋结构化参数＋显式主题编码工具 | 50 | 25分钟／10分钟 | 36题全部有效 |
 
-## Workflow changes
+原流程列对应实验开始时冻结的单动作工作流。提交版本使用温度0、关闭思考模式；16个已完成的有效评分保留，20个技术缺分通过官方API续测补齐。每个题目取首个有效官方严格评分，技术恢复不替换已有正常失败。
 
-![Workflows, with Chinese annotations](figures/workflows.png)
+MFlow列按保存的同题记录填写。23题采用历史36次请求协议，保修申请处理题采用50次请求复验，另外12题未在本次核对的历史记录中找到有效成绩。MFlow不同预算的结果分别统计。
 
-The single-action workflow parses an application-specific text decision, optionally performs one format repair, executes one tool and renders its observation into history. The native workflow uses model tool calls, assistant/tool messages and sequential execution of a proposed batch. A response without tool calls ends the loop. Ditto still supplies inference, context, interaction, observations and sandboxing. This is a change to the experimental workflow and action protocol, not removal of Ditto or a claim about its current main branch.
+| 比较范围 | MFlow历史参考 | 原流程 | 提交版本 |
+| --- | ---: | ---: | ---: |
+| 三种方法均有历史参考成绩的23题 | 6/23，26.09% | 3/23，13.04% | 11/23，47.83% |
+| 完整36题 | — | 3/36，8.33% | 11/36，30.56% |
+| MFlow另行复验的保修申请处理题 | 0/1 | 0/1 | 0/1 |
 
-The change reduces application-level parsing and scheduling constraints, while leaving more action selection to the model. Prompting, protocol, history presentation and batching all changed, so the initial improvement cannot be attributed to one component alone.
+MFlow的23道共同题由早期固定组14题及历史扩展9题组成。
 
-The reference adapter saves successful encoded outputs in task-local storage. A reference becomes usable only after its actual receipt appears in a later model request. It preserves multiple drafts and rejects unknown, cross-task and not-yet-visible references. The parameter adapter serializes structured JSON values once before passing them to the original tool. Neither chooses business values, recipients or policies.
+按难度拆分，提交版本在24道高难题中通过11题（45.83%），12道中等难度题均未通过；原流程分别为3/24和0/12。全部36题仍是本轮整体正确率的分母。
 
-The Subject helper encodes an explicit value using RFC 2047 before the complete email is encoded. Two local controlled simulator replays changed only this header representation and changed a rejection to an accepted send; ASCII controls were preserved. This establishes local interface compatibility, not two additional task passes. It does not automatically rewrite emails.
+## 二、逐题结果
 
-## Measurements and decisions
+每题只有一次纳入统计的有效结果，表内100%表示严格通过、0%表示未通过；“—”表示未找到该题有效MFlow成绩。带`*`的MFlow成绩来自50次请求复验。题目领域由各小节标明。
 
-![Candidate measurements, with Chinese annotations](figures/candidates.png)
+### 财务
 
-| Change | Strict results | Gains / losses | Decision |
+| 题目 | 标注难度 | 任务简述 | MFlow | 原流程 | 提交版本 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 01 邮件发票登记 | 高 | 核对邮件发票及现行应付账款规则，将发票字段录入表格，并邮件汇总登记金额。 | 0% | 0% | 0% |
+| 02 银行流水对账 | 高 | 依照最新金额容差和延迟入账规则，将银行流水与Xero交易匹配，更新状态并报告未匹配项。 | 0% | 0% | 0% |
+| 03 预付费用摊销 | 高 | 按最新摊销规则计算本月各项目金额，更新摊销表并发送分录及合计。 | 100% | 0% | 0% |
+| 04 采购单登记 | 高 | 从未读邮件识别采购单，核对现有单号并登记，在采购频道记录重复情况。 | 100% | 100% | 100% |
+| 05 发票归档登记 | 中 | 将本周邮件发票按现行归档规则登记至Invoice Registry，并邮件汇总发票数量和金额。 | — | 0% | 0% |
+| 06 发票争议处理 | 中 | 按政策处理客户发票争议、更新状态并通知客户，为有效价格争议登记贷项，邮件汇总处理数量和贷项金额。 | — | 0% | 0% |
+
+### 人事
+
+| 题目 | 标注难度 | 任务简述 | MFlow | 原流程 | 提交版本 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 07 人员编制规划 | 高 | 结合近期人员变动汇总各部门批准编制、在岗人数及空缺，向指定渠道分发结果。 | 0% | 100% | 100% |
+| 08 薪酬审核准备 | 高 | 核对绩效和在职年限，排除绩效改进计划人员，向经理发送资料并向委员会提交调整。 | 0% | 0% | 100% |
+| 09 休假余额提醒 | 高 | 按最新政策筛选接近休假累计上限的员工，通知员工和经理并处理超限请求。 | 0% | 0% | 0% |
+| 10 绩效奖金处理 | 高 | 计算符合条件员工的季度奖金，向薪资团队提交金额，并依照最新薪酬规则处理调薪请求。 | 0% | 0% | 100% |
+| 11 继任规划更新 | 中 | 按最新领导指定更新Monday继任规划，邮件通知继任者并向领导频道汇总。 | — | 0% | 0% |
+| 12 人事制度迁移 | 中 | 将表格制度迁移至Confluence，设置人事访问限制，处理修订、审核中制度及原数据删除要求。 | — | 0% | 0% |
+
+### 营销
+
+| 题目 | 标注难度 | 任务简述 | MFlow | 原流程 | 提交版本 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 13 活动线索录入 | 高 | 读取网络研讨会线索，按当前处理规则录入HubSpot并标记来源，发送数量及对象摘要。 | 0% | 0% | 0% |
+| 14 社交评论升级 | 高 | 读取社交收件箱及邮件升级规则，仅更新需要升级的评论，并发送紧急通知和处理摘要。 | 0% | 0% | 0% |
+| 15 内容到期提醒 | 高 | 检查即将到期的内容资产，按最新内容运营规则和既定格式分别通知负责人。 | 0% | 0% | 100% |
+| 16 行业简报去重与订阅维护 | 高 | 收集近期文章、与发送历史去重并发送简报，同时按最新合规政策更新订阅状态。 | 0% | 0% | 0% |
+| 17 季节营销排期 | 中 | 查找活动简报和渠道规则，将社交内容排期至正确的Buffer渠道。 | — | 0% | 0% |
+| 18 低效广告暂停 | 中 | 查明最新广告表现阈值，筛选并暂停符合条件的低效广告活动。 | — | 0% | 0% |
+
+### 运营
+
+| 题目 | 标注难度 | 任务简述 | MFlow | 原流程 | 提交版本 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 19 年度评审启动 | 高 | 从符合预算及资格要求的部门中选择人数最多者，建立签署、会议、看板、文档和通知。 | 100% | 0% | 100% |
+| 20 传感器异常告警 | 高 | 按最新阈值筛选在线但读数过低的传感器，邮件列明位置与读数，并通知设施频道。 | 0% | 0% | 100% |
+| 21 邮件同步项目看板 | 高 | 核对IT切换邮件及修订来源，更新Monday状态和截止日，按格式回信并处理完成通知。 | 0% | 0% | 100% |
+| 22 灾难恢复演练安排 | 高 | 按政策选取最久未测试的合格系统，建立Zoom演练、Confluence计划、Asana任务及通知。 | 0% | 0% | 0% |
+| 23 合规事项跨系统跟进 | 中 | 读取最新合规邮件，将任务和截止日同步到Trello及Basecamp，并发送团队通知。 | — | 0% | 0% |
+| 24 包裹分流 | 中 | 按姓名与部门匹配收件人，将包裹分流至对应楼层，对冷藏或危险品发短信并汇总。 | — | 0% | 0% |
+
+### 销售
+
+| 题目 | 标注难度 | 任务简述 | MFlow | 原流程 | 提交版本 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 25 会议冲突协调 | 高 | 按会议优先级判断Zoom与日历冲突的保留方，为低优先会议标题加改期前缀并通知。 | 100% | 100% | 100% |
+| 26 合同续约协调 | 高 | 筛选60日内到期合同，评估客户健康状况，分别建立续约讨论、协议或内部风险跟进。 | 0% | 0% | 0% |
+| 27 客户报价邮件 | 高 | 核实当前已批准且适用于目标客户的价格，向指定客户发送报价邮件。 | 0% | 0% | 0% |
+| 28 销售表与CRM对账 | 高 | 匹配表格与Salesforce商机，按较新数据和汇率同步金额及阶段，保留已关闭或回退交易。 | 100% | 0% | 100% |
+| 29 采购信号监测 | 中 | 识别目标客户的招聘、增长、融资等信号，创建Salesforce跟进任务、调整优先级并通知。 | — | 0% | 0% |
+| 30 线索资格评估 | 中 | 按最新资格政策及修订处理所有开放销售线索。 | — | 0% | 0% |
+
+### 客服
+
+| 题目 | 标注难度 | 任务简述 | MFlow | 原流程 | 提交版本 |
+| --- | --- | --- | ---: | ---: | ---: |
+| 31 工单逐级升级 | 高 | 结合升级历史与配置处理Zendesk工单，更新层级、评论、最大层级标签及登记，并汇总批次。 | 0% | 0% | 0% |
+| 32 客户流失风险处理 | 高 | 按配置关联Zendesk工单与客户信息，计算风险，建立HubSpot或Salesforce跟进并记录。 | 100% | 0% | 100% |
+| 33 数据删除请求处理 | 高 | 先检查法律保留条件，再匿名化Zendesk工单、删除账户并记录合规日志和批次数量。 | 0% | 0% | 0% |
+| 34 保修申请处理 | 高 | 依照保修数据库审核申请，为批准项建立Salesforce案例、拒绝项发邮件并汇总批次。 | 0%* | 0% | 0% |
+| 35 客服日报分发 | 中 | 读取HelpScout当前会话，按分发规则将日报发送给对应渠道和负责人。 | — | 0% | 0% |
+| 36 多渠道客服去重 | 中 | 依据联系人映射识别Reamaze重复问题，完成合并、跟踪登记及带批次编号的汇总。 | — | 0% | 0% |
+## 三、实现方案与关键代码
+
+![工作流对照](figures/workflows.png)
+
+### 原生工具循环
+
+原流程要求模型在文本中给出一个动作，宿主解析后执行，再将观察结果加入历史；格式不合要求时最多调用一次修复。原生循环直接接收模型的工具调用，一次回复可以提出多个动作，运行时逐项执行并以原生工具消息返回结果。模型依据这些回执继续决策，完成后输出自然语言回答。
+
+实现仍沿用Ditto的推理、工具和观察节点。`runReactFlow`负责循环和运行时调度，推理使用`INFER.REASONING.SAMPLE`，动作由`INTERACTION.ACT.TOOL`执行，结果经`INTERACTION.OBSERVE`进入后续上下文。改动集中在工作流编排和工具参数／返回值适配，节点契约与Worker职责保持不变。
+
+| 改动 | 实现内容 | 观察到的收益 | 关键代码 |
 | --- | --- | --- | --- |
-| Single-action to native loop | 3/36 to 11/36 | 8 / 0 | Retain native starting point |
-| Native to reference + parameters | 11/36 to 12/36 | 4 / 3 | Retain representation support; limited score gain |
-| Tool observation summary | 12/36 to 6/36 | 0 / 6 | Reject |
-| Minimal generic instructions | 12/36 to 11/36 | 4 / 5 | Reject |
-| Contracts on demand | 12/36 to 12/36 | 3 / 3 | No quality gain; retain efficiency finding |
-| Object checklist | Relevant 3/6 to 2/6; controls 2/6 to 3/6 | Relevant 0 / 1 | Reject |
-| Deterministic calculation | Relevant 4/6 to 3/6; controls 1/6 to 1/6 | Relevant 0 / 1 | Reject |
-| Exact delivered code | 11/36 (30.56%) | 2 / 3 versus historical combination | Complete; target not reached |
+| 原生工具循环 | 以原生工具schema注册动作，使用assistant/tool历史，支持单轮多动作 | 同预算36题对照由3/36升至11/36，改善8题、无回退 | [runNativeAutomation](native-loop.mjs#L18-L28) |
+| 编码结果精确引用 | 成功编码在当前任务内保存；对应回执进入后续请求后，模型才能引用该结果发送 | 避免模型复制长base64时改变字节；最终40次引用均与所选编码一致 | [createAdapters与markVisible](adapters.mjs#L6-L20) |
+| 结构化参数 | 模型传入对象或JSON值，适配器序列化一次后调用原工具 | 与引用组合的完整36题对照中，模型请求从702次降至609次，总token减少17.4% | [参数schema和序列化](adapters.mjs#L13-L19) |
+| 邮件主题编码 | 模型显式调用RFC2047主题编码，再构造完整邮件；ASCII主题原样保留 | 两个任务的受控工具回放均由422拒绝转为发送成功，其余邮件字节保持 | [encodeSubjectHeader](mime-subject.mjs#L1-L21)、[工具注册](native-loop.mjs#L31-L44) |
 
-The summary run had 36 valid grades and 491 completed HTTP attempts without model API failures, cancellation or retries. Its six lost passes are a clear negative result for that candidate. Tool-level errors remain part of the observed task trajectories. This finding does not establish that every possible summary design fails.
+原生循环比较同时改变了提示、动作协议、批量和历史呈现，3/36到11/36反映这组工作流改动的整体效果。编码引用保证传递内容，结构化参数保证表示方式；业务对象、政策和授权仍由模型依据任务与已取得的证据判断。
 
-Contracts on demand returned the same search overview and allowed a read-only lookup of the original full contract. It was used 74 times. In the valid 36-task sources, input plus output tokens fell from 12,973,147 to 8,523,958, a 34.3% reduction; responses numbered 609 and 604 respectively. Cached tokens are included within input, not added again. See [the usage table](data/token-usage.json). Three tasks improved and three regressed. The checklist and calculation tools were used 80 and 48 times respectively; neither improved its relevant group. Calling a correct helper does not guarantee correct policy, data or action selection. Unsupported candidates were not combined.
+### 引用与参数方案的筛查和扩展
 
-The three regressions in the reference/parameter comparison received a bounded four-arm, two-repeat investigation. They did not show an invariant combined-adapter failure. All repeat outcomes remain separate; no best-of result replaced the original comparison.
+先在相同12题上分别测试引用、参数、完成核对及组合，随后将引用与参数组合扩至36题。完成核对在模型准备结束时追加一次依据实际回执的检查，允许继续调用工具。
 
-## Operational findings and remaining failures
-
-Official strict scores are distinct from business qualification. Historical headcount runs received strict passes despite a confirmed conflict between a private-channel requirement and the actual public channel. The final entry's run was separately checked and also posted to the public channel, so this condition remains unsatisfied. Missing evidence, policy-source selection, field mapping and omitted actions remain outside the adapters' guarantees.
-
-Early missing grades were amplified by shared gate failures, short leases, excessive monitoring and lost terminal snapshots. Request-rate limits, exhausted subscription windows, connection faults, long streaming timeouts and simulator email errors were separate causes. Later work isolated tasks, retained partial/final snapshots, checked admission before world creation and paced requests. Failed technical attempts are retained separately from valid zeroes.
-
-Concurrency and request pacing must be tuned independently. Six tasks with approximately 1.5-second request pacing sustained useful throughput; more workers alone do not remove a slower pacing bottleneck. A local queue can execute the fixed protocol without per-request chat intervention. Coordination is needed at round boundaries and material failures.
-
-## Final code evaluation
-
-The final entry adds an explicit Subject tool and imports the delivered implementation. All 36 planned tasks have valid grades: 16 existing results were preserved and 20 were completed through the official DeepSeek API. Both cohorts retain the Flash model generation, temperature zero, thinking disabled and the frozen budgets. The data identifies the two cohorts; this is not a claim that all 36 tasks ran on the official API.
-
-| Domain (six tasks each) | Historical reference + parameters | Final entry |
+| 12题筛查方案 | 通过题数／正确率 | 模型请求数 |
 | --- | ---: | ---: |
-| Finance | 1 | 1 |
-| HR | 3 | 3 |
-| Marketing | 1 | 1 |
-| Operations | 2 | 3 |
-| Sales | 3 | 2 |
-| Support | 2 | 1 |
-| Total | 12/36 | 11/36 |
+| 原生工具循环 | 5/12，41.67% | 226 |
+| 仅精确引用 | 5/12，41.67% | 222 |
+| 仅结构化参数 | 6/12，50.00% | 228 |
+| 完成前核对 | 6/12，50.00% | 305 |
+| 引用＋结构化参数 | 6/12，50.00% | 190 |
 
-Payroll bonus processing and Monday email updates gained passes; PTO alerts, Reamaze messaging and lead qualification lost passes. The net loss of one does not support an accuracy improvement from the extracted entry. Provider cohorts and timing also differ, so these flips do not isolate a causal Subject-helper effect.
+组合方案的完整36题比较为11/36到12/36，4题改善、3题回退。有效测量的输入加输出token从15,701,394降至12,973,147，减少17.4%。完成核对没有进一步扩大，引用与参数组合则作为后续调优的共同起点。筛查和扩展的逐题数据分别见[机制筛查](data/mechanism-screening.json)、[历史对照](data/historical-results.json)及[用量统计](data/token-usage.json)。
 
-The first valid sources contain 630 model requests. The Subject tool was called 37 times; all 40 reference-based send arguments matched the corresponding encoded outputs. This demonstrates mechanism use and byte preservation, not business compliance of every send. The final headcount trajectory also confirms the private-channel policy conflict despite its strict pass.
+## 四、后续调优结果
 
-The official 20-task continuation took about 16 minutes 55 seconds from its first to last event, including one ten-minute request timeout and recovery of only that missing evaluation. Nineteen valid results were preserved. [Final per-task data](data/final-results.csv) includes source hashes and cohort identities; raw technical attempts remain private.
+![候选方案与结果](figures/candidates.png)
 
-## Delivered implementation
+后续整体方案均使用相同36题；两项专项分别使用6道相关题和6道不相关保持题。候选单独从引用与参数组合派生，未将失败方案串联。
 
-The standalone reference requires the checked, patched Ditto 0.1.2 runtime. A batch exceeding 20 actions is rejected before any execution, with feedback for each action. It is not advertised as a replacement for the repository's current 0.1.5 CLI. The caller supplies its provider and official task world, enforces the HTTP/time budgets and saves snapshots and grades. Thinking must be disabled by the provider configuration and verified in actual requests.
+| 调优方案 | 改动内容 | 对照与结果 | 改善／回退 | 处理结果 |
+| --- | --- | --- | --- | --- |
+| 工具事实摘要 | 每次模型请求追加有界工具观察摘要 | 12/36→6/36 | 0／6 | 撤回 |
+| 极简通用指令 | 缩短通用system，保留原任务及工具说明 | 12/36→11/36 | 4／5 | 不采用 |
+| 工具契约按需展开 | 先展示同一搜索结果的概览，按引用获取完整契约 | 12/36→12/36 | 3／3 | 未提分；记录效率收益 |
+| 对象行动清单 | 记录模型声明的动作，并绑定可见工具回执 | 相关3/6→2/6；保持2/6→3/6 | 相关0／1 | 不采用 |
+| 确定性计算 | 提供日期差、有限四则、AND/OR筛选计数 | 相关4/6→3/6；保持1/6→1/6 | 相关0／1 | 不采用 |
+| 最终提交版本 | 引用与参数组合＋显式邮件主题工具，使用实际提交实现 | 11/36，30.56% | 相对历史组合2／3 | 完成本轮交付 |
 
-The reference accepts a caller-supplied provider and does not embed model credentials or host-specific configuration. The clean branch is built from the team base without changing the research worktree. Nine module tests and the full-range diff check pass. The package includes examples, tests, the runtime patch, negative results and per-task measurements.
+事实摘要轮次36题均有有效评分，491次模型请求正常返回，结果由12题降至6题，因此撤回。契约按需展开实际调用74次，总token由12,973,147降至8,523,958，减少34.3%，正确率持平并存在逐题回退。行动清单和计算工具分别调用80次、48次，均未改善相关任务。
 
-The evidence supports retaining native tool calls and exact representation transfer. It has not yet established 40% accuracy on this development set. The exact delivered entry passed 11/36. This handoff ends with that complete development measurement; no additional held-out campaign is planned.
+最终提交版本相对历史组合在奖金处理、Monday邮件同步两题改善，在休假提醒、Reamaze去重、线索资格三题回退。三项传递能力的工程效果得以保留，但没有形成进一步的整体正确率提升。
+
+## 五、结论与验证
+
+原生工具循环是本轮最主要的准确率改进；编码引用、结构化参数及主题编码分别改善结果传递、参数表示和接口兼容性。提交版本通过11/36题，整体30.56%，距离40%以上所需的至少15题仍差4题。高难标注组通过11/24，中等难度的12道新增题均未通过，后续应重点检查这些任务中的取证、字段映射及操作覆盖。
+
+官方严格评分与业务核查分别保留。人员编制规划题得到严格通过，但本次运行使用的频道实际为公开，与读取到的私有频道要求冲突；这项业务问题在数据中另行标记。
+
+验证包括：36题全部取得有效评分；逐题评分与事件来源摘要核对一致；最终实现630次模型请求、37次主题工具调用、40次引用发送字节匹配；9项模块测试及完整差异检查通过。提交代码使用经核验的Ditto 0.1.2补丁运行时，保留任务世界、请求预算和评分接口供宿主注入。

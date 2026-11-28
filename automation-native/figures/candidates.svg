@@ -44,5 +44,5 @@
 <text x="1222" y="722" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">相对历史组合2改善／3回归</text>
 <text x="1222" y="770" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">保留实现；未达到40%目标</text>
 <text x="1222" y="817" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#5d718a">36/36有效；Subject 37次／引用40次</text>
-<text x="35" y="988" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">专项采用相关6题＋不相关6题，不能将不同题集的12题总率直接排名；父流程历史复用，正常失败不重跑择优。</text>
+<text x="35" y="988" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">整体方案使用同一36题；两项专项各含相关6题与保持6题，均从相同父流程单独比较。</text>
 </svg>

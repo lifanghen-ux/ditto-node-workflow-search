@@ -62,4 +62,4 @@ Windows 上应用补丁时使用 `git -c core.autocrlf=false apply`，以保持�
 
 参考入口传入 temperature 和 token 上限；宿主 provider 须显式关闭 thinking 并核对实际请求参数。仅在隔离的 0.1.2 包根目录应用补丁，例如 `git -c core.autocrlf=false -C /absolute/path/to/isolated/package apply /absolute/path/to/automation-native/react-0.1.2.patch`；不要修改正常使用的 0.1.5 安装。
 
-参见[工作流实验报告](REPORT.zh-CN.md)和[工作流图](figures/workflows.png)。
+参见[工作流实验报告](REPORT.md)、[逐题对照](data/method-comparison.csv)和[工作流图](figures/workflows.png)。

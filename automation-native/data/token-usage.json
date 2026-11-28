@@ -20,5 +20,26 @@
       "totalTokens": 8523958
     }
   ],
-  "totalTokenReduction": 0.3429537181687682
+  "totalTokenReduction": 0.3429537181687682,
+  "nativeAndAdapters": [
+    {
+      "workflow": "native_tool_loop",
+      "validTasks": 36,
+      "responsesWithUsage": 702,
+      "inputTokens": 15422965,
+      "outputTokens": 278429,
+      "cachedInputTokens": 14350336,
+      "totalTokens": 15701394
+    },
+    {
+      "workflow": "reference_and_parameters",
+      "validTasks": 36,
+      "responsesWithUsage": 609,
+      "inputTokens": 12805696,
+      "outputTokens": 167451,
+      "cachedInputTokens": 11738496,
+      "totalTokens": 12973147
+    }
+  ],
+  "nativeAndAdaptersTotalTokenReduction": 0.17375826630425295
 }

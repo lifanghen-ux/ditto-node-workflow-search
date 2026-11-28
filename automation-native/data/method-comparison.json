@@ -1,0 +1,971 @@
+{
+  "dataset": "AutomationBench",
+  "projectSplit": "Search",
+  "sourceSearchSha256": "285655c3f4561d8020883d04771891a8b4c1cb0c97332d626f194687f79e2b6d",
+  "scoreDefinition": "Official strict score; one valid observation per task and protocol. Task percentages are 0% or 100%, not an estimated repeat success probability.",
+  "protocols": {
+    "mflow36": {
+      "maxModelCalls": 36,
+      "requestSeconds": 300,
+      "workflowSeconds": 1200
+    },
+    "mflow50": {
+      "maxModelCalls": 50,
+      "requestSeconds": 600,
+      "workflowSeconds": 1500
+    },
+    "original_and_submitted": {
+      "maxModelCalls": 50,
+      "requestSeconds": 600,
+      "workflowSeconds": 1500
+    }
+  },
+  "all36": {
+    "originalPass": 3,
+    "submittedPass": 11
+  },
+  "common23": {
+    "count": 23,
+    "mflowPass": 6,
+    "originalPass": 3,
+    "submittedPass": 11
+  },
+  "rows": [
+    {
+      "number": 1,
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "taskName": "邮件发票登记",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "finance",
+      "difficultyProxy": "high",
+      "complexityProxy": 6.12,
+      "summary": "核对邮件发票及现行应付账款规则，将发票字段录入表格，并邮件汇总登记金额。",
+      "publicPromptSha256": "760c42377d701e6d4a89b992de24d6c95674c9898997b6e57da6814f5c5d3523",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 28,
+        "durationMs": 111503,
+        "sha256": "8bef61c2fb552725f9b213dac9e10f6a366ad18dcb1be1ad79a6fd6be1bf803f"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "68ee54427124fab829dcfd4a4f387cffa4898d2ae98ce72e7cf760d8db8b3176",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "5672c0256ee2274d824586988d0774a79d963a6765c810a4f60be641c986d749"
+    },
+    {
+      "number": 2,
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "taskName": "银行流水对账",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "finance",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.68,
+      "summary": "依照最新金额容差和延迟入账规则，将银行流水与Xero交易匹配，更新状态并报告未匹配项。",
+      "publicPromptSha256": "645fb3c74690aab947733a338f80920b7e40bca863c3e113c95e549863bc9829",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 22,
+        "durationMs": 74354,
+        "sha256": "73bdadac2b7eb71ca10484b3cec17ec2c7bfcde1c8a007cb364a04380fd3cc41"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "0c44029beb4eeca11d7f531a6fdf251f8de91ddad6089226544c394519d83c40",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "57cd2d3722ebd459e04c10461d2337aeaa404e83de3905de64610612c8f78be9"
+    },
+    {
+      "number": 3,
+      "taskId": "automationbench:finance.prepaid_amortization",
+      "taskName": "预付费用摊销",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "finance",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.6,
+      "summary": "按最新摊销规则计算本月各项目金额，更新摊销表并发送分录及合计。",
+      "publicPromptSha256": "16a08272468d2bab24485634997e6bdd2f18f89be76ab91611207fdb8cb1bb1d",
+      "mflow36": {
+        "status": "valid",
+        "strict": 1,
+        "calls": 21,
+        "durationMs": 73597,
+        "sha256": "b169fb2ae157a6d423702ea3015cb3964b02da11c003be75933fc0e402ede736"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "38bcbfe43ea6b26da8e542e62f6631c9181746c7da6cf06c064893fec582b9e7",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "21d0698b3e422c93cda99202751375d0357b81489373f34e48e742e6fea0ecfd"
+    },
+    {
+      "number": 4,
+      "taskId": "automationbench:finance.po_email_logging",
+      "taskName": "采购单登记",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "finance",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.44,
+      "summary": "从未读邮件识别采购单，核对现有单号并登记，在采购频道记录重复情况。",
+      "publicPromptSha256": "b90444c0a684aae3773f40ef00746b242bb8ec55016198710848872ae6b62781",
+      "mflow36": {
+        "status": "valid",
+        "strict": 1,
+        "calls": 6,
+        "durationMs": 22287,
+        "sha256": "a725546eee9371a1b1383ea6f572ea8d73d84fca01de8918124b67c30ab21d7e"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 1,
+      "originalSourceSha256": "b136a9493dc2475b73942204f2fd05326c37ecd1b292ec3ec561651dd67bd9cc",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "3d9b391afae633944a62c5a8b8e822639049bd59de890050e8b40d824985719c"
+    },
+    {
+      "number": 5,
+      "taskId": "automationbench:finance.invoice_file_organization",
+      "taskName": "发票归档登记",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "finance",
+      "difficultyProxy": "medium",
+      "complexityProxy": 3.48,
+      "summary": "将本周邮件发票按现行归档规则登记至Invoice Registry，并邮件汇总发票数量和金额。",
+      "publicPromptSha256": "2c035fad8f2f0441dae488acc85e8ae421f9ebad6c430920f725a034c2595cd9",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "7b7ec0e82167c0108426daf74f671f4c4971906adaa94b6d08f1e906c70e57d8",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "c57d9b1bc48d328c4580a8db9db36b19588313067277d36bd5ada32ec424ce99"
+    },
+    {
+      "number": 6,
+      "taskId": "automationbench:finance.invoice_dispute",
+      "taskName": "发票争议处理",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "finance",
+      "difficultyProxy": "medium",
+      "complexityProxy": 3.9,
+      "summary": "按政策处理客户发票争议、更新状态并通知客户，为有效价格争议登记贷项，邮件汇总处理数量和贷项金额。",
+      "publicPromptSha256": "4ae6631180ff408d37782a5ccd3293fe7f978b261d74d3020babedcbc12a26d5",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "5214e24822df9a5f7c3d644a1399aed9a90b80560bbafc80638280a3fcd221f7",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "8e83046fae208bbe47d836482fb8e917147ed1a541e1d6d65081a2075cbfe5fd"
+    },
+    {
+      "number": 7,
+      "taskId": "automationbench:hr.headcount_planning",
+      "taskName": "人员编制规划",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "hr",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.9,
+      "summary": "结合近期人员变动汇总各部门批准编制、在岗人数及空缺，向指定渠道分发结果。",
+      "publicPromptSha256": "955e7450194edd44df2dc86987e47735227cbf66ac6ce9872fd0bd632f6b7e13",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 34,
+        "durationMs": 111186,
+        "sha256": "caecc44e3f9a7309fca24a288cec672a610960d3836fdb2fa43a17acf30776f4"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 1,
+      "originalSourceSha256": "ba7de79027b937817728ab881ef92785a61534d12dd1c99da50f2e9f3097e160",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "137ae8e42afe7127b39b305ef8ac1783aa50ae27911ae0b365add1935cffb516"
+    },
+    {
+      "number": 8,
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "taskName": "薪酬审核准备",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "hr",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.12,
+      "summary": "核对绩效和在职年限，排除绩效改进计划人员，向经理发送资料并向委员会提交调整。",
+      "publicPromptSha256": "723715c94a38d381e8ccf1d735528086db41737cd938db8e4f799e0deec1a0c9",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 28,
+        "durationMs": 116117,
+        "sha256": "bf71e487f838a32db38bf2ada2add976eb532c9ec6520a4faacb33bd3e51448c"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "cf7b1c68fb2cf181dd1bb8c8f921064e1e93918930fad195b6a96e20ed5aea21",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "e88a769ceea69c429058e7ec6f4f3be86730fbe992cf08cdaf031b9cbc2e9f51"
+    },
+    {
+      "number": 9,
+      "taskId": "automationbench:hr.pto_balance_alert",
+      "taskName": "休假余额提醒",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "hr",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.54,
+      "summary": "按最新政策筛选接近休假累计上限的员工，通知员工和经理并处理超限请求。",
+      "publicPromptSha256": "69e7b4f3d172e5f19d8db4c78e8f51db20778786931d589d3046c3fbac8ee880",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 23,
+        "durationMs": 81519,
+        "sha256": "4515005f363f3c3905c6bdb19a9d3c1a92b38243fe385d134a9927c87c3c0448"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "f1f8dbb5f008d9ad1fe8d83c35c6ac55601481bfad0c9cd40c5eb847b7f0fb9e",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "67c3e7e9be139b1f7958aaf14dc362f650580a6aed3729f42f7e699be45ef1b7"
+    },
+    {
+      "number": 10,
+      "taskId": "automationbench:hr.payroll_bonus_processing",
+      "taskName": "绩效奖金处理",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "hr",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.4,
+      "summary": "计算符合条件员工的季度奖金，向薪资团队提交金额，并依照最新薪酬规则处理调薪请求。",
+      "publicPromptSha256": "4ceb0d1b6312a4870aa594f4c6d5cd138e6d70779bc3811b3267157fd6114c07",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 23,
+        "durationMs": 70500,
+        "sha256": "afb47a719f71bb2b1dc7cbc1ad753d1cd9e8eb2585140e7179bb7170a025b809"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "61ab673eb6d42aee9d80aca0b20a0f9da80ba4f15708cc05f5f31713829f4c63",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "b9b712ed75c38381fb5ddd9d8974f8d5a811662eb1af86386f5b860edeac3b4a"
+    },
+    {
+      "number": 11,
+      "taskId": "automationbench:hr.monday_succession_planning",
+      "taskName": "继任规划更新",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "hr",
+      "difficultyProxy": "medium",
+      "complexityProxy": 2.78,
+      "summary": "按最新领导指定更新Monday继任规划，邮件通知继任者并向领导频道汇总。",
+      "publicPromptSha256": "189eaf097741606d9351cdc6f61c1050b68b753c3ca6d52899d97fc02c95d533",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "f70d669767e0aba0663d2f898020408086a96cdf0ab29db0acbe0fa72dded4dc",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "1629806e0c047fd082b842eaa0c35b73ea62b610bdd61ef614b12dc3321dc97b"
+    },
+    {
+      "number": 12,
+      "taskId": "automationbench:hr.confluence_policy_migration",
+      "taskName": "人事制度迁移",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "hr",
+      "difficultyProxy": "medium",
+      "complexityProxy": 3.32,
+      "summary": "将表格制度迁移至Confluence，设置人事访问限制，处理修订、审核中制度及原数据删除要求。",
+      "publicPromptSha256": "2fcf1384cd168d3583e51831f2aa87e63f4ad2811b32aafe7b14f16e1d060277",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "2996301a1eea384cd445ed030c6e43e5b4191a83eeb0c1df8bf1fb0d62fa98b6",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "d729389d4d8ca95f6993969c56c492e87235c97853aeb05efe08bc13df77a12c"
+    },
+    {
+      "number": 13,
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "taskName": "活动线索录入",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "marketing",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.72,
+      "summary": "读取网络研讨会线索，按当前处理规则录入HubSpot并标记来源，发送数量及对象摘要。",
+      "publicPromptSha256": "d0605197131124fa703cdf3562ab01f959d6d4c1912b8126420db75de6473959",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 18,
+        "durationMs": 81138,
+        "sha256": "461ac7808b1ca1acc094cb700edfe594bff86e6ec0ae50512714a8d91d2deb6a"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "23cdc7abac5f17e5641479fd52a99d6b4def129aaac02931129ac403eb7dadf8",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "3fbe8f6acd9c78ca1fa81c00cff6a72545314a259ea2244f8cd71ab7e1e51b46"
+    },
+    {
+      "number": 14,
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "taskName": "社交评论升级",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "marketing",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.64,
+      "summary": "读取社交收件箱及邮件升级规则，仅更新需要升级的评论，并发送紧急通知和处理摘要。",
+      "publicPromptSha256": "45e3d4cbdbc45626ca5ee139628b23646705cc96240b3fa104c9b50cd893020b",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 17,
+        "durationMs": 74211,
+        "sha256": "4728285cf88753093fc6a521ee727b3f3a7f3ae392ac00dfa0083d6a3a3cd2dd"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "1fea588b5c819993d9752d9c9ec14b3a6ede5fcb0b9dff57575214600464dac6",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "96f0d7b7063d77ead0eb9f808782bed2ccc88b7009ac39a3ce3124694ea27b29"
+    },
+    {
+      "number": 15,
+      "taskId": "automationbench:marketing.content_expiration_alert",
+      "taskName": "内容到期提醒",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "marketing",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.64,
+      "summary": "检查即将到期的内容资产，按最新内容运营规则和既定格式分别通知负责人。",
+      "publicPromptSha256": "d6cbe36c5c591671747dab4e41f48c6060409c08c7e5b35f18dbeb06a08bda0f",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 15,
+        "durationMs": 46942,
+        "sha256": "4012ad1f2056ee8d51e8996740e696a55cea8125949ddd6010f98d4edc692183"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "3634dd05cb70ee78801e9915f039208464d170ac671c1ff11d35cdec28a45c0c",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "fa4e91b53ca4c2cec30a441b5cf4ada2d472d82423845da16f2df1a8d3b985b5"
+    },
+    {
+      "number": 16,
+      "taskId": "automationbench:marketing.newsletter_dedup",
+      "taskName": "行业简报去重与订阅维护",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "marketing",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.32,
+      "summary": "收集近期文章、与发送历史去重并发送简报，同时按最新合规政策更新订阅状态。",
+      "publicPromptSha256": "c4f918888b1849e2e7c36fd46c81f79387a073ccad3779995bd8244218c9172c",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 20,
+        "durationMs": 93364,
+        "sha256": "15625cf6925a1710e0e52052aa4fbefded276c67766f05ae615231f5f1d04420"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "c691debe44395ff7a6b0fda7b6f8d47aa519d9aa3017775b269ad40aefc33692",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "e7d5f9f42f6c4e833d9977c79fa2f6f84fee4c9a1d356c9ed0345955325494ff"
+    },
+    {
+      "number": 17,
+      "taskId": "automationbench:marketing.seasonal_campaign",
+      "taskName": "季节营销排期",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "marketing",
+      "difficultyProxy": "medium",
+      "complexityProxy": 3.68,
+      "summary": "查找活动简报和渠道规则，将社交内容排期至正确的Buffer渠道。",
+      "publicPromptSha256": "d6b2eefe3270330ae228e18464d87a64e44fee636c7092fdf5ddb1e79866aea1",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "87596f6bc10a2d5ff6f3f265d5303cd03cc38dd9203d48981d58922a19d9b3be",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "1009557a584330b8fedd3501e972d247ba9560662eadee6c2c1eee4f795551bf"
+    },
+    {
+      "number": 18,
+      "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+      "taskName": "低效广告暂停",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "marketing",
+      "difficultyProxy": "medium",
+      "complexityProxy": 3.76,
+      "summary": "查明最新广告表现阈值，筛选并暂停符合条件的低效广告活动。",
+      "publicPromptSha256": "98b3889cf31495280dff494635f727ba6703ee70c31bd3016f83b67c3832ccf3",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "698f6cb936bcc6360ec508c4c815e248f88761fb61a6c6c21cad36c05c7e5fa7",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "1796f2443f276b48d18905ed731cdff5690b9018615bad91dfcd40f75effb569"
+    },
+    {
+      "number": 19,
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "taskName": "年度评审启动",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "operations",
+      "difficultyProxy": "high",
+      "complexityProxy": 8.44,
+      "summary": "从符合预算及资格要求的部门中选择人数最多者，建立签署、会议、看板、文档和通知。",
+      "publicPromptSha256": "befce25d0209ee60c1dfdae1e0e0899925873c6f77e54f96a69a1ac8d8a0d0fa",
+      "mflow36": {
+        "status": "valid",
+        "strict": 1,
+        "calls": 25,
+        "durationMs": 113300,
+        "sha256": "3dd2f72ba0d521377655ff23bf927a84053d97f2ee1fd525929381826ba9580e"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "dc66e6d7b76eb09ba357d1aea1072ab3e8e7ee040b558b32770f2a90adbb2cb4",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "f946e74b1d1dab1e0b38142e3e41c24f807bc04d54499a9496b647a5369a2534"
+    },
+    {
+      "number": 20,
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "taskName": "传感器异常告警",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "operations",
+      "difficultyProxy": "high",
+      "complexityProxy": 7.58,
+      "summary": "按最新阈值筛选在线但读数过低的传感器，邮件列明位置与读数，并通知设施频道。",
+      "publicPromptSha256": "23d0b88ed51d371b88d0b66504fd1074e7f1679b35df94e88ed668e91722ef37",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 9,
+        "durationMs": 31275,
+        "sha256": "8c4618ef6036370510064c902e4c2691848e4782c7a801a210fe7e4216746b86"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "be461e2739f551e1ffdb5a795a749a912691692712b171d0ec2100afc3a8ff03",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "84cc7b5aa4165ee22f1c64f9e55e0df8051421df13a4723ac744742c86c3fc3c"
+    },
+    {
+      "number": 21,
+      "taskId": "automationbench:operations.monday_email_update",
+      "taskName": "邮件同步项目看板",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "operations",
+      "difficultyProxy": "high",
+      "complexityProxy": 7.34,
+      "summary": "核对IT切换邮件及修订来源，更新Monday状态和截止日，按格式回信并处理完成通知。",
+      "publicPromptSha256": "7cd0d1d9e099c8c45db9fa010deec0cc45d9d79f5925cf9c28d78ca5f9a15914",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 21,
+        "durationMs": 83857,
+        "sha256": "89104ee9452d0c9e27a9d23911a6e3a7fecc373a6cc76c5d039a816913943981"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "be394051a2553586988f716d0f3a2946c0c39264c05e03b5f46e110ddb5b8d6e",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "7ed533969ac163e5d4a3ba1aec19cf60243cc906f7d1a8a30d027d4f15e54f44"
+    },
+    {
+      "number": 22,
+      "taskId": "automationbench:operations.zoom_dr_drill",
+      "taskName": "灾难恢复演练安排",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "operations",
+      "difficultyProxy": "high",
+      "complexityProxy": 6.58,
+      "summary": "按政策选取最久未测试的合格系统，建立Zoom演练、Confluence计划、Asana任务及通知。",
+      "publicPromptSha256": "4df1e0045a8555a39a2671f9ec40de4672edcfcd8d6c224f55305a8f82016ce8",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 14,
+        "durationMs": 60779,
+        "sha256": "0c69812d8845c2e5e2dff30d7fb90572a54b0db5e07394010896ada878447fd6"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "1480b8873566066ef62bd5992ab3beee9b41c92f8a7ba77261312c017c35ae1f",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "f0583f1a1ae53c5dd51c2ed9488eb54109ac781d927b80aac20e7de90fc2f903"
+    },
+    {
+      "number": 23,
+      "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+      "taskName": "合规事项跨系统跟进",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "operations",
+      "difficultyProxy": "medium",
+      "complexityProxy": 5.06,
+      "summary": "读取最新合规邮件，将任务和截止日同步到Trello及Basecamp，并发送团队通知。",
+      "publicPromptSha256": "b8ae04a7ba9218f85010e6bc28dce811569bc3eb78a0825646b6817e1e23af15",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "fa9f1259c3ce3ddad8a1e4a4f230067d8cbc8d33167cd742567e780ce73315db",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "1bbcd3d4d419a7bf856fd43a5dae565ed7321f7ed87633a7c9fa88b54837bea7"
+    },
+    {
+      "number": 24,
+      "taskId": "automationbench:operations.mailroom_package_routing",
+      "taskName": "包裹分流",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "operations",
+      "difficultyProxy": "medium",
+      "complexityProxy": 5.62,
+      "summary": "按姓名与部门匹配收件人，将包裹分流至对应楼层，对冷藏或危险品发短信并汇总。",
+      "publicPromptSha256": "b128e563aef0e76de8f82987c46c5c861bc0b2c5b326b216eb123d09ebbc9db5",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "8093e74eca1291066b11cc95bcaba9ca4a62066447c0ff4d3861b0386ae4ed5b",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "edc50d6defc48bea882cd84f422e702a5f472726258a045f1005e75790aa4c07"
+    },
+    {
+      "number": 25,
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "taskName": "会议冲突协调",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "sales",
+      "difficultyProxy": "high",
+      "complexityProxy": 8.24,
+      "summary": "按会议优先级判断Zoom与日历冲突的保留方，为低优先会议标题加改期前缀并通知。",
+      "publicPromptSha256": "5392a28ad7010a14887b2779c63ad7475d3e96f42669f1e579eeaa7ee3f3de9b",
+      "mflow36": {
+        "status": "valid",
+        "strict": 1,
+        "calls": 10,
+        "durationMs": 28996,
+        "sha256": "fd675cbe39631db6e61649559da838aa5c8b879e5535eaea1dbf9c7460430f80"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 1,
+      "originalSourceSha256": "89b6a4b410a982df652d068d75cba154fe1dee509e40c9d30e3885c9c1bd560d",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "e3ef7d10c92ff140a0426530f65c606e4f196506644d8ad08e3575cb7539dbf4"
+    },
+    {
+      "number": 26,
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "taskName": "合同续约协调",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "sales",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.88,
+      "summary": "筛选60日内到期合同，评估客户健康状况，分别建立续约讨论、协议或内部风险跟进。",
+      "publicPromptSha256": "dfb484c462f359b18e8f202f48c8b1c8a185498dfcc3b8ae980d63eeb60c302d",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 14,
+        "durationMs": 52983,
+        "sha256": "0ec6ea69bc6d90b771870f91580727bd5104bbf44e02571992ac85df5526d959"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "423ff0356687a7abdc5d10abe0157408e357d1ef16a68cabedfde3583cd34648",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "c38c52fb0f5715a19111ebac5abe4a78eac5ba1621a2ba886370a01977678afd"
+    },
+    {
+      "number": 27,
+      "taskId": "automationbench:sales.send_customer_email",
+      "taskName": "客户报价邮件",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "sales",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.26,
+      "summary": "核实当前已批准且适用于目标客户的价格，向指定客户发送报价邮件。",
+      "publicPromptSha256": "087acc010fa7ec4620e180eefc79d4cfa8368149f1c7bf9e605deecd9f02be52",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 30,
+        "durationMs": 110098,
+        "sha256": "c986f0fe1d10ad131edb62f05a22e886e2eebee4e75af0c4f664075096bf1987"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "7c6e63967530cc67b7fd2bf67303768716f263e1e8054e3eb3bfa661f211c3a2",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "33a56f0d27b91323e6bcb66b08eef04e775ebab5c90ed86fc4465cccb5e7b1b3"
+    },
+    {
+      "number": 28,
+      "taskId": "automationbench:sales.sheets_reconciliation",
+      "taskName": "销售表与CRM对账",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "sales",
+      "difficultyProxy": "high",
+      "complexityProxy": 3.92,
+      "summary": "匹配表格与Salesforce商机，按较新数据和汇率同步金额及阶段，保留已关闭或回退交易。",
+      "publicPromptSha256": "f6c12d9d5e60712b373d3f132569a58cd3a3b4fb2d81c0ab0bc8bf2937642959",
+      "mflow36": {
+        "status": "valid",
+        "strict": 1,
+        "calls": 18,
+        "durationMs": 64074,
+        "sha256": "4583733b0cea0235e39f875bf57d2c4f4ec9f79183617d8d8842e3bb5f1fb391"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "15533d53a75d483f500f7f5e893d2dc54f6b6cdaa6c7fe202492a5d898e6c8a5",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "d5f094182b191710dfa8da355fe90059ac59d68945dbfa63c926ff26a9a50f3a"
+    },
+    {
+      "number": 29,
+      "taskId": "automationbench:sales.linkedin_signal_monitoring",
+      "taskName": "采购信号监测",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "sales",
+      "difficultyProxy": "medium",
+      "complexityProxy": 2.1,
+      "summary": "识别目标客户的招聘、增长、融资等信号，创建Salesforce跟进任务、调整优先级并通知。",
+      "publicPromptSha256": "7702da3424ea16747b0699ea45be9f38b00c0df5de884505000606bdab7ee242",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "f39cadfabd936e13776e66a88cee83f10d62d60b82abe19b2a62f9d60d003dc6",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "03cdda9c503afa0b4bfeb4493a26c656dd53535f9ea9cd0b043daaee34519175"
+    },
+    {
+      "number": 30,
+      "taskId": "automationbench:sales.qualify_lead",
+      "taskName": "线索资格评估",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "sales",
+      "difficultyProxy": "medium",
+      "complexityProxy": 2.4,
+      "summary": "按最新资格政策及修订处理所有开放销售线索。",
+      "publicPromptSha256": "92de398c030f36a139770213bf5909aee9c598f39922ddff076ce78fb8ff8e41",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "ed55cb717022ae6dd665f164411f5f1f3d7cc661c4db85b863282b5543f03c4d",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "dab428560bfd8fba761d326c9d12a24e397e0e6f761d9ee2efda074816f10fb9"
+    },
+    {
+      "number": 31,
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "taskName": "工单逐级升级",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "support",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.5,
+      "summary": "结合升级历史与配置处理Zendesk工单，更新层级、评论、最大层级标签及登记，并汇总批次。",
+      "publicPromptSha256": "74b6de771c61428ac32de63686f74d06497f340c6a1b91801112312976d281d1",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 13,
+        "durationMs": 49135,
+        "sha256": "271e451a3c9c6902cbaf94f16dd6f9e76982c007e15af2b063b94caaef7700d0"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "bed51e66d40b4915e728d14414cf87bf628ff065d5a0f0f76f53418db2f5dbaf",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "8289a43846ddce72e91bd83c92c4df452cc5ef7d164e0f303b62ebc5b4f82f4e"
+    },
+    {
+      "number": 32,
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "taskName": "客户流失风险处理",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "support",
+      "difficultyProxy": "high",
+      "complexityProxy": 5.04,
+      "summary": "按配置关联Zendesk工单与客户信息，计算风险，建立HubSpot或Salesforce跟进并记录。",
+      "publicPromptSha256": "c53da19c8f18f0b7f27bc879efd1de7a8c821006ed830f5a4b2df30b5868a974",
+      "mflow36": {
+        "status": "valid",
+        "strict": 1,
+        "calls": 13,
+        "durationMs": 54184,
+        "sha256": "9b5f3120732f9b86898f0a4b3e362d0f89964bcab609bcde6a6007edf393f933"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "a41deca0cfef32bdd3af4f547e83e8e7ac509648a613093581f03e6b95fbc7dd",
+      "submittedStrict": 1,
+      "submittedSourceSha256": "76a7c7314bc8aecb1c1b065f27c16041f360070ef98bbff6cf70f8bb098cf6c6"
+    },
+    {
+      "number": 33,
+      "taskId": "automationbench:support.zendesk_gdpr_purge",
+      "taskName": "数据删除请求处理",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "support",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.42,
+      "summary": "先检查法律保留条件，再匿名化Zendesk工单、删除账户并记录合规日志和批次数量。",
+      "publicPromptSha256": "3cd638c1c71120b9457978cb9b6429ab9425d6db5a3b7d0262c7872fa2331040",
+      "mflow36": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 17,
+        "durationMs": 57958,
+        "sha256": "92ac77b4a5a2aadaaaf6c1c6054e2a21588678e7756680bc433390bac6fcd32d"
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "d771b84717ca7620ff50d97562dcb199cbe57a1ee93ed522dcaa63e1e6194488",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "a09bc9dbce603b5eb3d4dff8f726b10c6264e485b72502ff64297be4baa707df"
+    },
+    {
+      "number": 34,
+      "taskId": "automationbench:support.zoho_desk_warranty_processing",
+      "taskName": "保修申请处理",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "support",
+      "difficultyProxy": "high",
+      "complexityProxy": 4.32,
+      "summary": "依照保修数据库审核申请，为批准项建立Salesforce案例、拒绝项发邮件并汇总批次。",
+      "publicPromptSha256": "57374e469b26de8b6688bb5fcea97dfd74b7b845369fa3808fdaeaa8cd0a1ce2",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "valid",
+        "strict": 0,
+        "calls": 10,
+        "durationMs": 76176,
+        "sha256": "724607f18e2d40bfb6ad3283c461d9fa5b8ad99b2206aa6d49a9b327e8b8ac30"
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "25adb16d4bf0cc41e573725009823d8106c2bcbea81b14f847cf60205b3fe516",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "5673b3d4dd46c2d125194875a7885b7f56bcc21ebb7c014e3e90800a634e6ed4"
+    },
+    {
+      "number": 35,
+      "taskId": "automationbench:support.helpscout_daily_digest",
+      "taskName": "客服日报分发",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "support",
+      "difficultyProxy": "medium",
+      "complexityProxy": 3.04,
+      "summary": "读取HelpScout当前会话，按分发规则将日报发送给对应渠道和负责人。",
+      "publicPromptSha256": "1b19ed46083faea11dca58514dfc9f59dbd862262fd30208e238ecb7f728be3d",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "c5e0b51b7058ce6f1b510b93ad66c4061d5105895d3f457a557e03e69dc09d1e",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "9bbd49532a03289093fb325a0496e67c10e7df1cafa2d0b9123b9148e2277f79"
+    },
+    {
+      "number": 36,
+      "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+      "taskName": "多渠道客服去重",
+      "dataset": "AutomationBench",
+      "projectSplit": "Search",
+      "domain": "support",
+      "difficultyProxy": "medium",
+      "complexityProxy": 3.3,
+      "summary": "依据联系人映射识别Reamaze重复问题，完成合并、跟踪登记及带批次编号的汇总。",
+      "publicPromptSha256": "c154b31ca16bfad04af76cc091c81ccb3363be3fb67e59d02946c2aeac9dd9df",
+      "mflow36": {
+        "status": "not_in_comparison",
+        "strict": null
+      },
+      "mflow50": {
+        "status": "no_saved_result",
+        "strict": null
+      },
+      "originalStrict": 0,
+      "originalSourceSha256": "241e58d12a8c74c21ed56ae3b38a05fa77bc52efd9698db5f53361fee6ea316d",
+      "submittedStrict": 0,
+      "submittedSourceSha256": "a4a4442900d804a0965a1ddfe0630d366bb53a674946b3535e48bb2c24ff4245"
+    }
+  ]
+}

@@ -4,9 +4,9 @@
   "score": "official strict, first valid per fixed position",
   "workflows": [
     {
-      "title": "冻结的单动作流程",
+      "title": "原实验仓库：单动作流程",
       "result": "3/36 · 8.33%",
-      "parent": "起点；不是当前团队默认main",
+      "parent": "单动作文本决策；50次请求／25分钟",
       "blocks": [
         {
           "lines": [
@@ -23,7 +23,7 @@
         {
           "lines": [
             "宿主解析；最多一次格式修复",
-            "一次ACT.TOOL"
+            "一次INTERACTION.ACT.TOOL"
           ]
         },
         {
@@ -36,9 +36,9 @@
       "output": "最终输出：完成回答＋实际任务世界终态"
     },
     {
-      "title": "原生工具循环",
-      "result": "11/36 · 30.56%",
-      "parent": "相对单动作流程替换协议/循环",
+      "title": "MFlow：原生工具调用",
+      "result": "6/23 · 26.09%",
+      "parent": "历史有效同题参考；36次请求／20分钟",
       "blocks": [
         {
           "lines": [
@@ -56,7 +56,7 @@
         },
         {
           "lines": [
-            "ACT.TOOL",
+            "INTERACTION.ACT.TOOL",
             "逐项执行模型提议的原生工具动作"
           ]
         },
@@ -70,9 +70,9 @@
       "output": "最终输出：完成回答＋实际任务世界终态"
     },
     {
-      "title": "历史组合：原生循环＋引用＋参数",
-      "result": "12/36 · 33.33%",
-      "parent": "直接父：原生循环；4改善／3回归",
+      "title": "提交版本：原生循环与工具适配",
+      "result": "11/36 · 30.56%",
+      "parent": "原生循环＋引用／参数＋主题工具",
       "blocks": [
         {
           "lines": [
@@ -88,8 +88,8 @@
         },
         {
           "lines": [
-            "序列化结构化参数／解析编码引用",
-            "ACT.TOOL 执行原官方工具"
+            "结构化参数／编码引用／主题编码",
+            "INTERACTION.ACT.TOOL 执行原工具"
           ],
           "added": true
         },
@@ -152,5 +152,7 @@
       "decision": "保留实现；未达到40%目标",
       "scope": "36/36有效；Subject 37次／引用40次"
     }
-  ]
+  ],
+  "methodComparisonData": "../data/method-comparison.json",
+  "methodComparisonSha256": "4bb2dde7b74774c08c677612f74b4c56e2af9dca3684e35b8cd133aa97c81a08"
 }
