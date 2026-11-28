@@ -61,3 +61,5 @@ The RP reference requires `createAutomationTools(tools)` before creating the run
 On Windows, apply the patch with `git -c core.autocrlf=false apply` to preserve the verified LF runtime bytes.
 
 The reference passes temperature and token limit; the host provider must explicitly disable thinking and verify the actual request parameters. Apply the patch only to an isolated 0.1.2 package root, for example `git -c core.autocrlf=false -C /absolute/path/to/isolated/package apply /absolute/path/to/automation-native/react-0.1.2.patch`. Do not patch the normal 0.1.5 installation.
+
+See the [workflow experiment report](REPORT.md) and [workflow figure](figures/workflows.png).

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040">
+<rect width="1800" height="1040" fill="#f3f6fb"/>
+<text x="35" y="58" font-family="Microsoft YaHei, sans-serif" font-size="34" fill="#20334d">Automation · 候选方案与实测结果</text>
+<text x="35" y="102" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#5d718a">保留原生循环、编码引用与结构化参数；各候选单独比较，不把失败方案组合。</text>
+<rect x="35" y="155" width="555" height="330" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="52" y="188" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">事实摘要 · 整体候选</text>
+<text x="52" y="238" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">每次请求追加有界工具事实摘要</text>
+<text x="52" y="287" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#087f83">12/36 → 6/36</text>
+<text x="52" y="332" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">0改善／6回归</text>
+<text x="52" y="380" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">撤回，不进入最终代码</text>
+<text x="52" y="427" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#5d718a">36个不同任务；无模型API故障</text>
+<rect x="620" y="155" width="555" height="330" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="637" y="188" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">极简通用指令 · 整体候选</text>
+<text x="637" y="238" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">只缩短通用system，保留工具约定</text>
+<text x="637" y="287" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#087f83">12/36 → 11/36</text>
+<text x="637" y="332" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">4改善／5回归</text>
+<text x="637" y="380" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">未达到保留门槛</text>
+<text x="637" y="427" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#5d718a">同一36题；失败技术尝试已补齐</text>
+<rect x="1205" y="155" width="555" height="330" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="1222" y="188" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">契约按需展开 · 整体候选</text>
+<text x="1222" y="238" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">先给概览，按引用取原完整契约</text>
+<text x="1222" y="287" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#087f83">12/36 → 12/36</text>
+<text x="1222" y="332" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">3改善／3回归</text>
+<text x="1222" y="380" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">不作提分默认；保留效率线索</text>
+<text x="1222" y="427" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#5d718a">同一36题；74次实际展开</text>
+<rect x="35" y="545" width="555" height="330" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="52" y="578" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">对象行动清单 · 专项候选</text>
+<text x="52" y="628" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">模型声明清单并引用可见工具回执</text>
+<text x="52" y="677" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#087f83">相关3/6 → 2/6</text>
+<text x="52" y="722" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">相关0改善／1回归；保持2→3</text>
+<text x="52" y="770" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">未获得相关情境收益，不采用</text>
+<text x="52" y="817" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#5d718a">相关6＋保持6；80次清单调用</text>
+<rect x="620" y="545" width="555" height="330" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="637" y="578" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">确定性计算 · 专项候选</text>
+<text x="637" y="628" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">UTC日差／有限四则／条件筛选计数</text>
+<text x="637" y="677" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#087f83">相关4/6 → 3/6</text>
+<text x="637" y="722" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">相关0改善／1回归；保持1→1</text>
+<text x="637" y="770" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">未获得相关情境收益，不采用</text>
+<text x="637" y="817" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#5d718a">相关6＋保持6；48次计算调用</text>
+<rect x="1205" y="545" width="555" height="330" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="1222" y="578" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">最终准确交付入口</text>
+<text x="1222" y="628" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">原生循环＋引用＋参数＋Subject工具</text>
+<text x="1222" y="677" font-family="Microsoft YaHei, sans-serif" font-size="25" fill="#087f83">11/36 · 30.56%</text>
+<text x="1222" y="722" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">相对历史组合2改善／3回归</text>
+<text x="1222" y="770" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">保留实现；未达到40%目标</text>
+<text x="1222" y="817" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#5d718a">36/36有效；Subject 37次／引用40次</text>
+<text x="35" y="988" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">专项采用相关6题＋不相关6题，不能将不同题集的12题总率直接排名；父流程历史复用，正常失败不重跑择优。</text>
+</svg>

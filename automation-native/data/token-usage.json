@@ -1,0 +1,24 @@
+{
+  "scope": "First valid 36-task sources only; excludes failed technical attempts. Cached tokens are included within input tokens, not added again.",
+  "measurements": [
+    {
+      "workflow": "parent_reference_and_parameters",
+      "validTasks": 36,
+      "responsesWithUsage": 609,
+      "inputTokens": 12805696,
+      "outputTokens": 167451,
+      "cachedInputTokens": 11738496,
+      "totalTokens": 12973147
+    },
+    {
+      "workflow": "contracts_on_demand",
+      "validTasks": 36,
+      "responsesWithUsage": 604,
+      "inputTokens": 8347818,
+      "outputTokens": 176140,
+      "cachedInputTokens": 7643520,
+      "totalTokens": 8523958
+    }
+  ],
+  "totalTokenReduction": 0.3429537181687682
+}
