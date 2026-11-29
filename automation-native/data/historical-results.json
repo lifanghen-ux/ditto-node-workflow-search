@@ -1,0 +1,1481 @@
+{
+  "scope": "Separate development phases on overlapping tasks, not independent new samples.",
+  "records": [
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "68ee54427124fab829dcfd4a4f387cffa4898d2ae98ce72e7cf760d8db8b3176",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "0ccfd8dc10dfb79732a51f71d46d9db8fa46e4513f1bc98463cc0b41e7e58fad"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "1ded5224c919b2a309de2ba7c78510908fd05f531daa33301d83f989ad2e6f85",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "bbe5460cc628859c2827b616e8782f605d6f269dcf9acd511c11ea188338079d"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "5b84fc3f0791dd212203e117c841bf03004ce787d1cb4df10e497592aff41839",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "e84cba1ea11179937e2bf76268c992033efbcb6ba6473959fbf399c0a3230128"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "A",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "ba7de79027b937817728ab881ef92785a61534d12dd1c99da50f2e9f3097e160",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "13d563a3d8d98630f89fcc7dce0d2e911bb3210627abf799a994c5c97cf45f95"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "23cdc7abac5f17e5641479fd52a99d6b4def129aaac02931129ac403eb7dadf8",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "d2f6b93f7cc4f30eb94a0f41716b470d5ee48a4a400124133708ee6fab2a3d72"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "01ae345f30dcd62d6adfc35fadf0fe511e9a71ca8f083e61031725114d5238d8",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "ce2f01755c2d851322288ba12876224d75e2099d0fe4d8da46ec5fd4d5e6674a"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "4f5bd2ca747b344842966a6b86edee742f4320c2fdb949fe2556745959d4f147",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "4bf259aaca734de432f65dcbc0242306018ee15aa755330d2bd9bbe261cfd397"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "dc66e6d7b76eb09ba357d1aea1072ab3e8e7ee040b558b32770f2a90adbb2cb4",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "f91504ff572fedc7f2c88f6bb7005099e6404059aecdd821e2f5ebc5f62da7a0"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "A",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "89b6a4b410a982df652d068d75cba154fe1dee509e40c9d30e3885c9c1bd560d",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "73d4163c682cfb4f93c74ff6a01cb5b32ec887516c5482ba16d7904ecfc5dbbf"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "f328dbe5ce59dfd1cca1e53e5048659c03c02e7b8f6b5a836fe3efa792221f83",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "51be5c6f0d733267bc7432bde37d8bbe4cbe425243320a1563d8c0fc1d2a5d12"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "a5929c480ff6f480517287c7d32a2b44b65313d0db58128e1d03f89736da485c",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "9f17403b66fa182f84c6062b9a985b2438f85fad60ae01fc1b2d096af348f5aa"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "bed51e66d40b4915e728d14414cf87bf628ff065d5a0f0f76f53418db2f5dbaf",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "b638e2f129b33899a95a3767a6d5c06b0e7698877b09d2afce38bfa3ae10f6f7"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.invoice_dispute",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "derived-readonly-official-grade",
+      "sourceSha256": "5214e24822df9a5f7c3d644a1399aed9a90b80560bbafc80638280a3fcd221f7",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.invoice_dispute",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "bf54ec088fcd52699098c581f49e58e747ab0c5d35fe79f735bcefa070b43b04",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "53dc10f64a0f5e5d4df0aed45658394f05d7739cb4789bcc84ec814214dcb203",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "5945425db906ec1e444b89617a7da858e358a352ba8b2dff2f3b90604a9c834e"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "cf7b1c68fb2cf181dd1bb8c8f921064e1e93918930fad195b6a96e20ed5aea21",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "f2a0aded6b37d711e9edd600628dfc49b0bf36c51f5e7c9381e256586992112e"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.content_expiration_alert",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "3634dd05cb70ee78801e9915f039208464d170ac671c1ff11d35cdec28a45c0c",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.content_expiration_alert",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "f1743e4ee1713ad02812eeef9bc5f6489f364735012192cbfec4175e6c9a195e",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.mailroom_package_routing",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "798c9b94478cfb7c4d2b71bdc0dfafaae3957e51f6c8eae154a984a5047fbb34",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.mailroom_package_routing",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "8093e74eca1291066b11cc95bcaba9ca4a62066447c0ff4d3861b0386ae4ed5b",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "423ff0356687a7abdc5d10abe0157408e357d1ef16a68cabedfde3583cd34648",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "41cc355ad3a72d9b82c1da1e103e1fcd4791a78289f565e47c18bde04fe255cf"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "707484b1186da3cd1c4ac4c696b0894b04da355dd9b2c194ee47bb2d358a4034",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "3bfdf7b13a377d4758c40b83429692b102e1fb11cea9116b691bf8d300e9c178"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.helpscout_daily_digest",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "21a5b19eb09c266f1768b4c694c64556c266dc9dcbfdfbae478c14f8b03d5cda",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.helpscout_daily_digest",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "c5e0b51b7058ce6f1b510b93ad66c4061d5105895d3f457a557e03e69dc09d1e",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.invoice_file_organization",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "97511044ae72d65eb5d87cca3d00a16c65f6e79db69e0ab043dd5c5f66ddc054",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.invoice_file_organization",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "7b7ec0e82167c0108426daf74f671f4c4971906adaa94b6d08f1e906c70e57d8",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.confluence_policy_migration",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "2996301a1eea384cd445ed030c6e43e5b4191a83eeb0c1df8bf1fb0d62fa98b6",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.confluence_policy_migration",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "71611d594c3b6c8993c1f905be4d7668f64bbd4e694ed2fe35e3e3f8170a2a69",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "92ff4fa8f51c30c7394f96ca382cd7576adf2b743cfa0d8b1ea8248abac13afa",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "698f6cb936bcc6360ec508c4c815e248f88761fb61a6c6c21cad36c05c7e5fa7",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.monday_email_update",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "be394051a2553586988f716d0f3a2946c0c39264c05e03b5f46e110ddb5b8d6e",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.monday_email_update",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "c9af868cef0b4f94fa2f5a72eb577b270b8727fdcaab76e8689f43c2ca84777d",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.linkedin_signal_monitoring",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "31d7283747685500a1371ba7f92e6ed8536246071b05e580ab3eb2d4bbe9e6b1",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.linkedin_signal_monitoring",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "f39cadfabd936e13776e66a88cee83f10d62d60b82abe19b2a62f9d60d003dc6",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "241e58d12a8c74c21ed56ae3b38a05fa77bc52efd9698db5f53361fee6ea316d",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "5394f33971d027227180d6e092fe0e5f681bfef52cfba04f2236feef48a4a2a4",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.po_email_logging",
+      "workflow": "A",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "b136a9493dc2475b73942204f2fd05326c37ecd1b292ec3ec561651dd67bd9cc",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.po_email_logging",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "10c6336d40f358817e8951b40852e2176e568c750953168d5c0c079b60bb6c81",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.monday_succession_planning",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "79d6d58f744b20820f7d7d67f294a340bebdf9c8e7cdd3084b9d396f3873ba1f",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.monday_succession_planning",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "f70d669767e0aba0663d2f898020408086a96cdf0ab29db0acbe0fa72dded4dc",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.newsletter_dedup",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "c691debe44395ff7a6b0fda7b6f8d47aa519d9aa3017775b269ad40aefc33692",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.newsletter_dedup",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "0550fbe83ffc21563bc799374fe64560440309a090da4319b47cb42c17360261",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "6ffe599aba5f2441e04afb41e368287479ced5cd5cecc7d228db4bd32a4142e4",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "cc323496ac7820af2cb1f15dbbf2d99376c97823251641e4e3424a961495b271"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "be461e2739f551e1ffdb5a795a749a912691692712b171d0ec2100afc3a8ff03",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "4165fd38f8b7e2486fa31fc7dd33664139d02fb9f2920970f9c6a1292501fd21"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.qualify_lead",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "ed55cb717022ae6dd665f164411f5f1f3d7cc661c4db85b863282b5543f03c4d",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.qualify_lead",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "708dc540adaa542bfa24869457bcac8bbf832ad4ee20b2198c0ed917da9e7500",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zendesk_gdpr_purge",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "1ae75f6b7a032968e2a42e77beab0bc4a12fccff12dc073e4662303a19fa5ebb",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zendesk_gdpr_purge",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "d771b84717ca7620ff50d97562dcb199cbe57a1ee93ed522dcaa63e1e6194488",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.prepaid_amortization",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "bf6979ecbb9ac7050c17fad16df8a5453a5cd7f0452b8c37ae2371da537f665d",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.prepaid_amortization",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "38bcbfe43ea6b26da8e542e62f6631c9181746c7da6cf06c064893fec582b9e7",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.payroll_bonus_processing",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "61ab673eb6d42aee9d80aca0b20a0f9da80ba4f15708cc05f5f31713829f4c63",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.payroll_bonus_processing",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "2d7dc5d800d73956e21cb47e0791fc18b1b7eb1ca7b4bc088effd179b6c2c811",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.seasonal_campaign",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "f506df74577112a2ada163ceec1d9a93bdfc9936da3427ca3e692d685c2b5859",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.seasonal_campaign",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "87596f6bc10a2d5ff6f3f265d5303cd03cc38dd9203d48981d58922a19d9b3be",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "fa9f1259c3ce3ddad8a1e4a4f230067d8cbc8d33167cd742567e780ce73315db",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "4d551ddb5df0d5c06041fd907b77b1762203f87d3d43fd2ba70a62893c2e96c7",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.send_customer_email",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "7ac4bc90ccdabea65741a78d02131cd0e2b83ab2da20937bb1d4b75eab92cb9f",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.send_customer_email",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "7c6e63967530cc67b7fd2bf67303768716f263e1e8054e3eb3bfa661f211c3a2",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "a41deca0cfef32bdd3af4f547e83e8e7ac509648a613093581f03e6b95fbc7dd",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "044b1aaa9efc89f63da4c1615d6e191087bf129bc2c6ec9b7c87bf18d43aa6dc"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "39a1a980ec476b9432649728af27ca0146ee82395a5f0cd162187a86cbccf65c",
+      "repeatStrict": 1,
+      "repeatSourceSha256": "6f93d013e774caed7c59d6cff79c6ac66080c7a5ca5ae46be075291016de6618"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "0c44029beb4eeca11d7f531a6fdf251f8de91ddad6089226544c394519d83c40",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "6f78da457c8b9ea489c78016a15c6817655924332de55f8618389bfcff329477"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "536c552e631e2cc6aa76fb8a739bbc529d3d596ee34ec5aa7218ecac7497a6e9",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "489a147661cbc672914b6b8c9101ae1e7ace9906e816a6ca058d9e0fce5391ab"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.pto_balance_alert",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "b718aa714c7988a65cccf64bee814397d4e15afcbb23fe7959cb31247e03beaf",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:hr.pto_balance_alert",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "f1f8dbb5f008d9ad1fe8d83c35c6ac55601481bfad0c9cd40c5eb847b7f0fb9e",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "1fea588b5c819993d9752d9c9ec14b3a6ede5fcb0b9dff57575214600464dac6",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "190a9fab85fd693f89077c2e6a04ad236860df101b802fa910ed5cfb7e5d790e"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "90bd0616a071ffbe5a62b95c3417f22c0ecccdb0c6826a0c64d8969b8e5b4876",
+      "repeatStrict": 0,
+      "repeatSourceSha256": "a0170e4220af7b8666cbe158b5a5115cdb4900588663b207065fd8d1ee852668"
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.zoom_dr_drill",
+      "workflow": "N",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "2d69818a5e78ef7e6b4496818b73df91aae5f9ccbddbeccc961c378a08775a9b",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:operations.zoom_dr_drill",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "1480b8873566066ef62bd5992ab3beee9b41c92f8a7ba77261312c017c35ae1f",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.sheets_reconciliation",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "15533d53a75d483f500f7f5e893d2dc54f6b6cdaa6c7fe202492a5d898e6c8a5",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:sales.sheets_reconciliation",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "081bc33ba1362408261e5844f3cb31ca931800334db2721bd3c136093377bf47",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zoho_desk_warranty_processing",
+      "workflow": "N",
+      "strict": 1,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "50a427ac6238d4fa3d3e19094e25a61e008922bed8d8c0c9eb30080f61b02401",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "initial_comparison",
+      "taskId": "automationbench:support.zoho_desk_warranty_processing",
+      "workflow": "A",
+      "strict": 0,
+      "gradeKind": "official-world-evaluation",
+      "sourceSha256": "25adb16d4bf0cc41e573725009823d8106c2bcbea81b14f847cf60205b3fe516",
+      "repeatStrict": null,
+      "repeatSourceSha256": null
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "05758f35f261c70875ed996591d09d9cd0160cf13853129c02566a7a25977cc5"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "b59a15f0d68ad652c3b7c9b9f1e71031fdb0fac497635a36c83a1c4d9900aace"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "ca31d36d361b1170662c279e453bf0a1a7c7c9574e4e21e0efc1d9250181f825"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "30bb084c79d86ef043ef3477dc4054a82af24d267411f5b29ca58bc54c111050"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "91a2e055fa42e52db0220ee1f6f4364a1b89927bb36982cb4b81b6582a0871aa"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "cf6c91c287b1d8c9acda9b396bfffa99dceabfa7f6278f10f9e57c19809c617a"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "5f33e11bbed5315e8519e6b2835fc5e4afb532f2842b967b7dd54e0b3b91df30"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "3b294fe6d7aa2d382d5f4beea339a67bc4d2b333eeaad6fd7f96542d3bfb5416"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "3903095469416d78833405d212390abfbc1f6e3af20368ba1f4b622fefd2d94e"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "7a5311a99d3e7bd79be1e45e563cf24149d0a01bfae90d44d035a6403292071a"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "892a75f06fe6c2604f557c3578890f35e384dc261674b979ee55d7c3b39091c1"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "65c320894b48fb6384a1004ee68b79920644c77e50e40841b7d5e6e6d39cd11c"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "d9609831abbc7a7275f4890b84b9ccb029eaace92b06df84fa67be0355f88b7a"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "b11cec1a7ec6166a829dcbef302835af45c2c97108113ad57e489143f5ebe526"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "21dd9c342c3fbb2b1bebfee2e5fc4bb8f2a3a8521905695858b9a45a70e1f22c"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "6fc707ace36af5c41ab683067d08d49ce65b7a22e6f213931f43a84dc007aadf"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "de0e3ecee048bb21cebfa4cc601226e8c651fa6d0024573e34c3f2d306f58f77"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "27d21c24cc2f5d63eab929b9d042a7c07991eb2deb63b432358edce9d6c3dc54"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "90d5a4042a4bdec3299d4ab05c10ca8f9298da7e8a025ef86fa81258d0278388"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "4d6d723d742dd8d5f6b84a1176858bdea07e64f97f6529a68de565521edd0e09"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "e7dc78d6749d7474fe316e321820d0071f0eea35820e7a4b6c90c5ddacc86a20"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "12e2b7b738788839d47b857c06963a9ac180f829305b814403570068223e0110"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "25d30458a9f5033ecb7ebacb5954bd417d93172e6cbff84ea1b5c2dca2e0ef90"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "e8a1c967c13c61ea668089f7ff252072eb012ee519463348a577119a63195236"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.prepaid_amortization",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "9b3dd661fe333903a4ccb39377a4fb3f15d7d27ebaa890131f5f900dacec92d7"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.prepaid_amortization",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "29950c7b1d61ff717a6a9c7e409ae08f17ce127b021c8e1349003a528ad7277b"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.po_email_logging",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "28f841b1d38ce28b3c0e47ff65e37f90941ed548e8529f83d3a1b9f90cc462cc"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.po_email_logging",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "fcf5646caa7971092fe33f20f5c1880211244ac19907184be001efd4f7d6d01f"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.invoice_file_organization",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "0a0a4fa50bd4f26dc7e89f335af49c9f392a970fee66a3fbf910d18e18bbe8ee"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.invoice_file_organization",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "b7b6c4d08e394e6d04a9cb76e8d27f69d3165b388853ebfc35fa780126b1963f"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.invoice_dispute",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "8014fd1a92a3ba61272d26d3c06926d374090073153b04a9181626529851cd62"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:finance.invoice_dispute",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "628d078554a1f122c58b1a5570593394c2a3580e704ab63f988e0b195e7f8b45"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.pto_balance_alert",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "af39fadcf7e9097c2a129ab31dd191a803770dbf58b498b0eaf838a50a060259"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.pto_balance_alert",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "98b11ef658e8253d62fd13cb6c4ace17bf6887a1b8515e98bf7121a568c3a69d"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.payroll_bonus_processing",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "1093f2e5127c8daef8190d9a3ba37cdec67eef64500eb075dd07c0d58b8e4c3c"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.payroll_bonus_processing",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "882761c7504c5e7a8606bc9635bb8b34196dbff1f1848d01ed4915b1cee28786"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.monday_succession_planning",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "b0bd3f2471c11d2872e7b60af73ff649f91f00db859d1e583f9b9f8920fde471"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.monday_succession_planning",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "49103ef8e143076477e44879bfab1f293c6489b1443ab9ca19e1861522437385"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.confluence_policy_migration",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "d5dd148e3e2e450069409960d4cd17a3c39eb29f92bd424442f878178b90f28b"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:hr.confluence_policy_migration",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "0c0c22923947359f8367b7fed697a8827513c2217c7d3c21fb520a4b9c1a13da"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.content_expiration_alert",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "3bdcef68402f4bcc229346334fc5c1739a147969b5fb6b982b476b5e790f9ae2"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.content_expiration_alert",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "faf3777cd75c2e5c7d98ab9b58510d80907ec9a75f279b8d354c78c8cda80a8d"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.newsletter_dedup",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "52ba72dde5b829425992c6681761f9851415540a333d3446cecb31bc37a67aba"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.newsletter_dedup",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "4119f4cff318453735bded75ff8bffedc7658b6d038207812287d3040ca417dc"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.seasonal_campaign",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "d2ded8378cfa7db97c31d93fea0dd33f1b13bfa76cb74d530d04fc83737c3804"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.seasonal_campaign",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "2830092d459e59a54067ce6128122b6c26acf45b82c1c2f1537025265bdad941"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "6aeb0b3deb53b332e1e46a9d5c6dde57fdd656399e9f61ba2fc53237edd78338"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "0aca211c64baef9ebcf784d637506b56b75f2057f3d6c8b64a88c549fa2f3f32"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.monday_email_update",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "d27f0fd028305eeed8782e17f8c175637775a80e350d5a5f09556e967e327c12"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.monday_email_update",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "9274a847e39f6b295973d00d63dcb638553e94f4cbb8728b3b2ea78b5c30e8ff"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.zoom_dr_drill",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "ae971e58feb0d5a9d721fb78fa41c84dc98d0fe21c336e7837253adcead85ff1"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.zoom_dr_drill",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "fc5914a5314f6eff5eca4cbdc32e164193e0ac69fef991925fdd2e202dc0b898"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "404ee2b655a49c2233ca597c283fd30ab11ca062876f148e552d4379b5adf194"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "a1b97156dabaa5b3249c520f2ab31932e033176ab9671bc71cdf57df90512c4c"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.mailroom_package_routing",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "53122d07f9654b62dd78355e50470615d0be4d6a6b64001d7a7afeba4f8eab6c"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:operations.mailroom_package_routing",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "06885d564c0f728b55035d064748f9d204fc790111dfb4b0b689bf2d36bbed6c"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.send_customer_email",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "308d8d9e135379e6e4cc3cdb3670a82f44fa63e949879da4f2dddc7785676f92"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.sheets_reconciliation",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "11738d9b11b91ffb2c2edf71ad1188cb2155527fc009485ac5fc33f79649bbfc"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.sheets_reconciliation",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "410db0292c763feaa28c0efa3e970e97b0a1019b75cf5d4915b78b4bac6e3c91"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.linkedin_signal_monitoring",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "60a77100ba78ad6b44c7bf825e860be54ba00f882b59dcb31f64d2f546df0e22"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.linkedin_signal_monitoring",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "c48305a9f9f661b4b465887a9d7c17fabd5c1900e921cab9bdc7ba7d084aaf4e"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.qualify_lead",
+      "workflow": "N",
+      "strict": 1,
+      "sourceSha256": "8d4a349d99611df46c718408fdc5f8ec401eaf2bbd1100bce0efabe023313835"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zendesk_gdpr_purge",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "83ad95fc2332626390085cba7f51190e4d59225005e1b8edcee9b8fd365a5efd"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zendesk_gdpr_purge",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "281dc87858336994017c36a8c819e3f17482c7af81a3df44f9372e43ff488cd0"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zoho_desk_warranty_processing",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "9dd8e869bfe660855e7628f8917d68f8faa0e75b4c3897d2e6e5d4764d0400e9"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.zoho_desk_warranty_processing",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "14fd75b0aab2ed7178a99a9b89a218397f90304befbfc4e50f4b22bc16c3da51"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.helpscout_daily_digest",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "623880ee8e4b2ac9ae6005f303e5e71610c3af775d6b07293293b0d090901623"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.helpscout_daily_digest",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "454915c5c30ce82194d2428d3192dbc5ace2d4e25311de3b89b96e996886854a"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "35fb7f971f5b98af3427297740cbb69ffcf46e2deaf5002d04771dad9866bc06"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+      "workflow": "N",
+      "strict": 0,
+      "sourceSha256": "f9bc56380853821bea3d44416ddebd324f908c603cdcd06589a3884317abc7d7"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.send_customer_email",
+      "workflow": "RP",
+      "strict": 0,
+      "sourceSha256": "1e180a6f222f73931f2a4117b5c2913d9cf89f304efda369d07c6239e9e3bad1"
+    },
+    {
+      "phase": "reference_and_parameters",
+      "taskId": "automationbench:sales.qualify_lead",
+      "workflow": "RP",
+      "strict": 1,
+      "sourceSha256": "71c0a6b1b1b0069c2a860f0dc452d82ac603ec2ba8d327877d53258996dc4258"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "92a716b8785c0bccc3d5a645bf520468298fc9dc87302f1e340305d82b74c175"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "observation_summary",
+      "strict": 1,
+      "sourceSha256": "5996074498456ecaed1f5c9f443554e4f8cd0e096bb7b34cae0c771ea07bdc97"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "59ab9cb46bfa85ed5e0701284bc38767e5bc08725bdf5ff17ef13c1bedb52a00"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "observation_summary",
+      "strict": 1,
+      "sourceSha256": "8a89dd23f3bbcdddbbccd5ad5a572280c66d37598d3e15688c8de44fb4602631"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "observation_summary",
+      "strict": 1,
+      "sourceSha256": "7d7c03167cf28c46628af877b2b12848b296d2de7ca87977a36d4a8590171aad"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "0225884028f7f76ecf8713888ecadd0581c9b757cfa4c2ab42d22ed2cc79e037"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "ea55959d1e333c0954acf27ce221725709f8692f02e315edb7e02c05ab6f1fbe"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "f0158ac30c786ff19a8d0a727d879a6a4d847b5b16d7bce2093cd89e00366db0"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "37bff1f435835df91f0fe4a56112d1f4ef8bf4b9dde21d7f4ae8b627647b5581"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "observation_summary",
+      "strict": 1,
+      "sourceSha256": "db748349b52b01e2a264a9740c3ebbdaadf8eb817ac72a4919ff0b11b293a51b"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "343ae6a719ad22a581f67e9e1ca0e6c08e4825086e65d6ae304b75c35f970485"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "observation_summary",
+      "strict": 1,
+      "sourceSha256": "5e05afab1f0071c0459055117b62941a9b26e7e530b4ee8704df6cbb4009f8f0"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:finance.prepaid_amortization",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "050d1f651fe2080f37bdc36aff31c106c39ca66ed4c340e62928f8771469ec4d"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:finance.po_email_logging",
+      "workflow": "observation_summary",
+      "strict": 1,
+      "sourceSha256": "2a149acc1cc01615b280d8ba8d55520ad77675027d47bb06918b57cd22181324"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:finance.invoice_file_organization",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "b9fc799d0d58a47d5bccd2d5cd9bcd7625107279e43648053fcbfef46b133720"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:finance.invoice_dispute",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "1163d1011b79aba8b9ff6e148b0c8519016231a115a677afd57e4693d0bdd182"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:hr.pto_balance_alert",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "4a0153c4a193b05bdd6a44b4263595be6640a3e65ba274f4a234eb7725f36937"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:hr.payroll_bonus_processing",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "8bf22609aff6effea81e13971b8142f9e1b39b414597efa8b1685eb3932166ee"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:hr.monday_succession_planning",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "dbcc67c551984d2d98dece54e2929ef2e51f3372c290f1b70048965b81a0df49"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:hr.confluence_policy_migration",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "64485034321001cb403e731ae5e4ea89701e3561c4647e2888718d4d858d788f"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:marketing.content_expiration_alert",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "aa75fb847c73edd1ad88372704e14d98a50647f411b177ac7570c29649b689fa"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:marketing.newsletter_dedup",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "c9578fa050005d7241375cd9dca95e5d6976b1f6304d5d14eb4a642947a1a54b"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:marketing.seasonal_campaign",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "fa8e6565c1937f4c7c8e7ef425a37652e82545f185e9f87c5f2ad0808d5586a9"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:marketing.google_ads_pause_low_ctr",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "e7c6e632c74bfd5fccd171d6fdd55a0144be3bffcce3e50128b6b4ebeb59dd8e"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:operations.monday_email_update",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "2fe03bce987b2f0c385baee05cf8e6b6f9cf3d97a2f28e4fd4b37b8d8534c93d"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:operations.zoom_dr_drill",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "97927c98a6d5418190bfe950cc2ac3ea822b6af74c20659cf0893ee4811f9bee"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:operations.trello_basecamp_slack_compliance_followup",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "b33ec38b9bd48f2bd59fe00010c59581f4e285144b248d78e53a7cdf716cf62f"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:operations.mailroom_package_routing",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "12cb53fc1b97a137caea0e4fb3988eb320c4c602e21e53fc28675c970a72defb"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:sales.sheets_reconciliation",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "c807cbc3f975dc6378048746d5553d490605dbcca393c1efdde0384e93f5f6a7"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:sales.linkedin_signal_monitoring",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "6fdf4604d75aa25fb89a44d8f517a905024720bd16cc30f1e4c257499c8c8aa2"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:support.zendesk_gdpr_purge",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "1c32b65233c2b691024c1dac4895b512b4913385952eebbebe33a90007254a2b"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:support.zoho_desk_warranty_processing",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "298620beb1c56efb672488ba26719b6373393b4fac486e4bce8fa5c58fd2febf"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:support.helpscout_daily_digest",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "fbe78f91e2c7b1008d2e6bc4e42fcc49fdce60daf74a8bd04a3e90bd1f7b169b"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:support.reamaze_multi_channel_dedup",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "9cc3703e2b137c3bd1fd4d8e8b82c11a75da8b415764ece31f78f1cfb9e0d925"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:sales.send_customer_email",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "0bfef36d8cbb37c2e48eb9842ffe54bd19ac4b2a256a82b7c22299f5ad70b9c3"
+    },
+    {
+      "phase": "observation_summary",
+      "taskId": "automationbench:sales.qualify_lead",
+      "workflow": "observation_summary",
+      "strict": 0,
+      "sourceSha256": "8b2220a504776e480cf44d4c8297f28b8acbecab61f747a4a21bfd52eb29fd24"
+    }
+  ]
+}

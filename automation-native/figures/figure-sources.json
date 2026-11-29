@@ -1,0 +1,159 @@
+{
+  "measurementData": "../development-results.json",
+  "measurementSha256": "4f7c97cb913d30b5e24189d23671b9fa5855813bdb34ecea7662b29c30caf0de",
+  "score": "official strict, first valid per fixed position",
+  "workflows": [
+    {
+      "title": "原实验仓库：单动作流程",
+      "result": "3/36 · 8.33%",
+      "parent": "单动作文本决策；50次请求／25分钟",
+      "blocks": [
+        {
+          "lines": [
+            "固定宿主system＋原任务",
+            "工具目录＋自定义历史"
+          ]
+        },
+        {
+          "lines": [
+            "INFER.REASONING.SAMPLE",
+            "输出单动作文本决策"
+          ]
+        },
+        {
+          "lines": [
+            "宿主解析；最多一次格式修复",
+            "一次INTERACTION.ACT.TOOL"
+          ]
+        },
+        {
+          "lines": [
+            "INTERACTION.OBSERVE",
+            "渲染回执并回到SAMPLE"
+          ]
+        }
+      ],
+      "output": "最终输出：完成回答＋实际任务世界终态"
+    },
+    {
+      "title": "MFlow：原生工具调用",
+      "result": "6/23 · 26.09%",
+      "parent": "历史有效同题参考；36次请求／20分钟",
+      "blocks": [
+        {
+          "lines": [
+            "原任务＋原生工具schema",
+            "assistant/tool消息历史"
+          ],
+          "added": true
+        },
+        {
+          "lines": [
+            "INFER.REASONING.SAMPLE",
+            "返回一项或多项tool calls"
+          ],
+          "added": true
+        },
+        {
+          "lines": [
+            "INTERACTION.ACT.TOOL",
+            "逐项执行模型提议的原生工具动作"
+          ]
+        },
+        {
+          "lines": [
+            "INTERACTION.OBSERVE",
+            "真实tool回执，回到SAMPLE"
+          ]
+        }
+      ],
+      "output": "最终输出：完成回答＋实际任务世界终态"
+    },
+    {
+      "title": "提交版本：原生循环与工具适配",
+      "result": "11/36 · 30.56%",
+      "parent": "原生循环＋引用／参数＋主题工具",
+      "blocks": [
+        {
+          "lines": [
+            "原任务＋同一原生工具schema/历史",
+            "50请求／25分钟／单请求10分钟"
+          ]
+        },
+        {
+          "lines": [
+            "INFER.REASONING.SAMPLE",
+            "模型选择操作、业务字段与引用"
+          ]
+        },
+        {
+          "lines": [
+            "结构化参数／编码引用／主题编码",
+            "INTERACTION.ACT.TOOL 执行原工具"
+          ],
+          "added": true
+        },
+        {
+          "lines": [
+            "INTERACTION.OBSERVE",
+            "真实tool回执，回到SAMPLE"
+          ]
+        }
+      ],
+      "output": "最终输出：完成回答＋实际任务世界终态"
+    }
+  ],
+  "candidates": [
+    {
+      "title": "事实摘要 · 整体候选",
+      "mechanism": "每次请求追加有界工具事实摘要",
+      "result": "12/36 → 6/36",
+      "gainLoss": "0改善／6回归",
+      "decision": "撤回，不进入最终代码",
+      "scope": "36个不同任务；无模型API故障"
+    },
+    {
+      "title": "极简通用指令 · 整体候选",
+      "mechanism": "只缩短通用system，保留工具约定",
+      "result": "12/36 → 11/36",
+      "gainLoss": "4改善／5回归",
+      "decision": "未达到保留门槛",
+      "scope": "同一36题；失败技术尝试已补齐"
+    },
+    {
+      "title": "契约按需展开 · 整体候选",
+      "mechanism": "先给概览，按引用取原完整契约",
+      "result": "12/36 → 12/36",
+      "gainLoss": "3改善／3回归",
+      "decision": "不作提分默认；保留效率线索",
+      "scope": "同一36题；74次实际展开"
+    },
+    {
+      "title": "对象行动清单 · 专项候选",
+      "mechanism": "模型声明清单并引用可见工具回执",
+      "result": "相关3/6 → 2/6",
+      "gainLoss": "相关0改善／1回归；保持2→3",
+      "decision": "未获得相关情境收益，不采用",
+      "scope": "相关6＋保持6；80次清单调用"
+    },
+    {
+      "title": "确定性计算 · 专项候选",
+      "mechanism": "UTC日差／有限四则／条件筛选计数",
+      "result": "相关4/6 → 3/6",
+      "gainLoss": "相关0改善／1回归；保持1→1",
+      "decision": "未获得相关情境收益，不采用",
+      "scope": "相关6＋保持6；48次计算调用"
+    },
+    {
+      "title": "最终准确交付入口",
+      "mechanism": "原生循环＋引用＋参数＋Subject工具",
+      "result": "11/36 · 30.56%",
+      "gainLoss": "相对历史组合2改善／3回归",
+      "decision": "保留实现；未达到40%目标",
+      "scope": "36/36有效；Subject 37次／引用40次"
+    }
+  ],
+  "finalSourceSha256": "9cefddbe44034aa91972d104df7347e75053eefc68196d520f801649e3caa1a3",
+  "methodComparisonData": "../data/method-comparison.json",
+  "methodComparisonSha256": "53a56e0a0cf1e915897431c298174ecee6870394a1b239e211d23fee005be916"
+}

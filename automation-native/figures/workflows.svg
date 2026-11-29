@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040">
+<rect width="1800" height="1040" fill="#f3f6fb"/>
+<text x="35" y="58" font-family="Microsoft YaHei, sans-serif" font-size="34" fill="#20334d">Automation · 三种执行流程对照</text>
+<text x="35" y="102" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#5d718a">Search共36题，六域各6题；MFlow列为23题历史有效参考，其余两列为完整36题。</text>
+<text x="35" y="163" font-family="Microsoft YaHei, sans-serif" font-size="27" fill="#20334d">原实验仓库：单动作流程</text>
+<text x="35" y="204" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#087f83">3/36 · 8.33%</text>
+<text x="35" y="240" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">单动作文本决策；50次请求／25分钟</text>
+<rect x="55" y="280" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="72" y="313" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">固定宿主system＋原任务</text>
+<text x="72" y="342" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">工具目录＋自定义历史</text>
+<rect x="55" y="408" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="72" y="441" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INFER.REASONING.SAMPLE</text>
+<text x="72" y="470" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">输出单动作文本决策</text>
+<polyline points="310,371 310,402" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="310,402 305,393 315,393" fill="#5d718a"/>
+<rect x="55" y="536" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="72" y="569" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">宿主解析；最多一次格式修复</text>
+<text x="72" y="598" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">一次INTERACTION.ACT.TOOL</text>
+<polyline points="310,499 310,530" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="310,530 305,521 315,521" fill="#5d718a"/>
+<rect x="55" y="664" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="72" y="697" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INTERACTION.OBSERVE</text>
+<text x="72" y="726" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">渲染回执并回到SAMPLE</text>
+<polyline points="310,627 310,658" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="310,658 305,649 315,649" fill="#5d718a"/>
+<polyline points="565,711 587,711 587,453 565,453" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="565,453 574,448 574,458" fill="#5d718a"/>
+<text x="60" y="813" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">解析done后结束</text>
+<rect x="55" y="845" width="510" height="65" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="72" y="878" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">最终回答；由评测宿主保存世界并评分</text>
+<polyline points="55,581 42,581 42,876 55,876" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="55,876 46,871 46,881" fill="#5d718a"/>
+<text x="620" y="163" font-family="Microsoft YaHei, sans-serif" font-size="27" fill="#20334d">MFlow：原生工具调用</text>
+<text x="620" y="204" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#087f83">6/23 · 26.09%</text>
+<text x="620" y="240" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">历史有效同题参考；36次请求／20分钟</text>
+<rect x="640" y="280" width="510" height="91" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="657" y="313" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">原任务＋原生工具schema</text>
+<text x="657" y="342" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">assistant/tool消息历史</text>
+<rect x="640" y="408" width="510" height="91" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="657" y="441" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INFER.REASONING.SAMPLE</text>
+<text x="657" y="470" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">返回一项或多项tool calls</text>
+<polyline points="895,371 895,402" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="895,402 890,393 900,393" fill="#5d718a"/>
+<rect x="640" y="536" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="657" y="569" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INTERACTION.ACT.TOOL</text>
+<text x="657" y="598" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">逐项执行模型提议的原生工具动作</text>
+<polyline points="895,499 895,530" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="895,530 890,521 900,521" fill="#5d718a"/>
+<rect x="640" y="664" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="657" y="697" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INTERACTION.OBSERVE</text>
+<text x="657" y="726" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">真实tool回执，回到SAMPLE</text>
+<polyline points="895,627 895,658" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="895,658 890,649 900,649" fill="#5d718a"/>
+<polyline points="1150,711 1172,711 1172,453 1150,453" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="1150,453 1159,448 1159,458" fill="#5d718a"/>
+<text x="645" y="813" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">无工具调用时直接结束，不经工具</text>
+<rect x="640" y="845" width="510" height="65" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="657" y="878" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">最终回答；由评测宿主保存世界并评分</text>
+<polyline points="640,453 627,453 627,876 640,876" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="640,876 631,871 631,881" fill="#5d718a"/>
+<text x="1205" y="163" font-family="Microsoft YaHei, sans-serif" font-size="27" fill="#20334d">提交版本：原生循环与工具适配</text>
+<text x="1205" y="204" font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#087f83">11/36 · 30.56%</text>
+<text x="1205" y="240" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">原生循环＋引用／参数＋主题工具</text>
+<rect x="1225" y="280" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="1242" y="313" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">原任务＋同一原生工具schema/历史</text>
+<text x="1242" y="342" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">50请求／25分钟／单请求10分钟</text>
+<rect x="1225" y="408" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="1242" y="441" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INFER.REASONING.SAMPLE</text>
+<text x="1242" y="470" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">模型选择操作、业务字段与引用</text>
+<polyline points="1480,371 1480,402" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="1480,402 1475,393 1485,393" fill="#5d718a"/>
+<rect x="1225" y="536" width="510" height="91" rx="9" fill="white" stroke="#087f83" stroke-width="3"/>
+<text x="1242" y="569" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">结构化参数／编码引用／主题编码</text>
+<text x="1242" y="598" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INTERACTION.ACT.TOOL 执行原工具</text>
+<polyline points="1480,499 1480,530" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="1480,530 1475,521 1485,521" fill="#5d718a"/>
+<rect x="1225" y="664" width="510" height="91" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="1242" y="697" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">INTERACTION.OBSERVE</text>
+<text x="1242" y="726" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">真实tool回执，回到SAMPLE</text>
+<polyline points="1480,627 1480,658" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="1480,658 1475,649 1485,649" fill="#5d718a"/>
+<polyline points="1735,711 1757,711 1757,453 1735,453" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="1735,453 1744,448 1744,458" fill="#5d718a"/>
+<text x="1230" y="813" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">无工具调用时直接结束，不经工具</text>
+<rect x="1225" y="845" width="510" height="65" rx="9" fill="white" stroke="#cbd9e8" stroke-width="1"/>
+<text x="1242" y="878" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#20334d">最终回答；由评测宿主保存世界并评分</text>
+<polyline points="1225,453 1212,453 1212,876 1225,876" fill="none" stroke="#5d718a" stroke-width="2"/><polygon points="1225,876 1216,871 1216,881" fill="#5d718a"/>
+<text x="35" y="964" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">实线：执行与回执回路；青框：相对原流程的工作流或工具边界改动。</text>
+<text x="35" y="1003" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#5d718a">推理、工具与观察沿用Ditto节点；图中成绩为官方严格评分，预算与来源见报告。</text>
+</svg>

@@ -1,0 +1,31 @@
+diff --git a/dist/runtime/react.js b/dist/runtime/react.js
+index 61aad5a..48bce6e 100644
+--- a/dist/runtime/react.js
++++ b/dist/runtime/react.js
+@@ -52,6 +52,19 @@ export async function runReactFlow(runtime, input, options = {}) {
+             output.samples.push(response);
+             output.result = response.message;
+             addUsage(output.usage, response.usage);
++            // P1 native candidate: reject an oversized batch as a whole before any action.
++            if ((response.actionRequests?.length ?? 0) > 20) {
++                if (turn + 1 >= maxSteps)
++                    throw new Stop("max_steps");
++                messages.push({ ...response.message, metadata: { ...response.message.metadata, actionRequests: response.actionRequests } });
++                for (const rejected of response.actionRequests) {
++                    if (seen.has(rejected.id))
++                        throw new InferError("INVALID_MODEL_OUTPUT", "Action IDs must be unique throughout ReAct");
++                    seen.add(rejected.id);
++                    messages.push({ role: "tool", content: JSON.stringify({ error: "Batch rejected: more than 20 tool actions; no actions were executed." }), metadata: { actionRequestId: rejected.id, name: rejected.name } });
++                }
++                continue;
++            }
+             for (const request of response.actionRequests ?? []) {
+                 const descriptor = input.actions?.find(a => a.name === request.name);
+                 if (!descriptor)
+@@ -142,4 +155,4 @@ export async function runReactFlow(runtime, input, options = {}) {
+         clearTimeout(timer);
+     }
+ }
+-//# sourceMappingURL=react.js.map
+\ No newline at end of file
++//# sourceMappingURL=react.js.map

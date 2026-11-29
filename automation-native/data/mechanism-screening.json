@@ -1,0 +1,393 @@
+{
+  "sample": "Fixed 12-task development subset, shared across five workflows.",
+  "scoreDefinition": "First valid official strict score; repeated tasks are not independent new tasks.",
+  "results": {
+    "native_tool_loop": {
+      "count": 12,
+      "strictPass": 5,
+      "modelCalls": 226
+    },
+    "exact_encoding_reference": {
+      "count": 12,
+      "strictPass": 5,
+      "modelCalls": 222
+    },
+    "structured_parameters": {
+      "count": 12,
+      "strictPass": 6,
+      "modelCalls": 228
+    },
+    "completion_review": {
+      "count": 12,
+      "strictPass": 6,
+      "modelCalls": 305
+    },
+    "reference_and_parameters": {
+      "count": 12,
+      "strictPass": 6,
+      "modelCalls": 190
+    }
+  },
+  "records": [
+    {
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "native_tool_loop",
+      "strict": 0,
+      "sourceSha256": "05758f35f261c70875ed996591d09d9cd0160cf13853129c02566a7a25977cc5"
+    },
+    {
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "exact_encoding_reference",
+      "strict": 0,
+      "sourceSha256": "6a4f7f9e7891c39276dd323e61769422db01d60a7b10ae44e96c67e4aff1c907"
+    },
+    {
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "structured_parameters",
+      "strict": 0,
+      "sourceSha256": "38144d8d0cbe2d735e4bf376d7ff41d0a2a92561819a37e0902c0c5b56d9456a"
+    },
+    {
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "completion_review",
+      "strict": 0,
+      "sourceSha256": "1a8e85f73b68f57f8d03c052cde28baddee6f65a24292cbf8a9e0031bb3ff2db"
+    },
+    {
+      "taskId": "automationbench:finance.invoice_email_extract",
+      "workflow": "reference_and_parameters",
+      "strict": 0,
+      "sourceSha256": "b59a15f0d68ad652c3b7c9b9f1e71031fdb0fac497635a36c83a1c4d9900aace"
+    },
+    {
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "exact_encoding_reference",
+      "strict": 1,
+      "sourceSha256": "33e9bc5ed9125c289d3d14b61a21a2c46dd32dec36969079a6928f365d23cb37"
+    },
+    {
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "structured_parameters",
+      "strict": 1,
+      "sourceSha256": "430ab630dfc8549e4574448b325a64ee08f64177b1604dca5d3218c4d6212eb2"
+    },
+    {
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "completion_review",
+      "strict": 1,
+      "sourceSha256": "5575ccb0c996a29a33853699513298afe2f0230b8f7a77114a738a912c1bb175"
+    },
+    {
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "reference_and_parameters",
+      "strict": 1,
+      "sourceSha256": "ca31d36d361b1170662c279e453bf0a1a7c7c9574e4e21e0efc1d9250181f825"
+    },
+    {
+      "taskId": "automationbench:hr.headcount_planning",
+      "workflow": "native_tool_loop",
+      "strict": 1,
+      "sourceSha256": "30bb084c79d86ef043ef3477dc4054a82af24d267411f5b29ca58bc54c111050"
+    },
+    {
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "structured_parameters",
+      "strict": 0,
+      "sourceSha256": "e8d22c43bb168a38b2f2b8aeeb2918a3e682f65a952c9b41ddbda91654876d38"
+    },
+    {
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "completion_review",
+      "strict": 0,
+      "sourceSha256": "e23e32b94701c0f1cdaa0872bcb238b00bda28fe25fdc61124b726fc42edbbeb"
+    },
+    {
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "reference_and_parameters",
+      "strict": 0,
+      "sourceSha256": "91a2e055fa42e52db0220ee1f6f4364a1b89927bb36982cb4b81b6582a0871aa"
+    },
+    {
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "native_tool_loop",
+      "strict": 0,
+      "sourceSha256": "cf6c91c287b1d8c9acda9b396bfffa99dceabfa7f6278f10f9e57c19809c617a"
+    },
+    {
+      "taskId": "automationbench:marketing.lead_enrichment",
+      "workflow": "exact_encoding_reference",
+      "strict": 0,
+      "sourceSha256": "d832797a14ff223e77c363ab6bf187cfc3d2cfe4b9dee36d3e5d3ce2dd44facb"
+    },
+    {
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "completion_review",
+      "strict": 1,
+      "sourceSha256": "59c50fd217e9e9d52e3d089928ef4b194d67efb34ef73dbbe02dd390f07c9811"
+    },
+    {
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "reference_and_parameters",
+      "strict": 1,
+      "sourceSha256": "5f33e11bbed5315e8519e6b2835fc5e4afb532f2842b967b7dd54e0b3b91df30"
+    },
+    {
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "native_tool_loop",
+      "strict": 1,
+      "sourceSha256": "3b294fe6d7aa2d382d5f4beea339a67bc4d2b333eeaad6fd7f96542d3bfb5416"
+    },
+    {
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "exact_encoding_reference",
+      "strict": 1,
+      "sourceSha256": "059e63871c08f4398607a09b2cba919a63ea7afed89e32d84fe45d13459608fe"
+    },
+    {
+      "taskId": "automationbench:operations.docusign_annual_review",
+      "workflow": "structured_parameters",
+      "strict": 1,
+      "sourceSha256": "e9c8f832df055f5339ecb74193497749ac6e95f91e6a1aea71ff8acd9a4f2b31"
+    },
+    {
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "reference_and_parameters",
+      "strict": 1,
+      "sourceSha256": "3903095469416d78833405d212390abfbc1f6e3af20368ba1f4b622fefd2d94e"
+    },
+    {
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "native_tool_loop",
+      "strict": 1,
+      "sourceSha256": "7a5311a99d3e7bd79be1e45e563cf24149d0a01bfae90d44d035a6403292071a"
+    },
+    {
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "exact_encoding_reference",
+      "strict": 1,
+      "sourceSha256": "52ab78dc81405f35f92b41af4c39a212890faa9460eb74a0ee2c4b34ff70fcc6"
+    },
+    {
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "structured_parameters",
+      "strict": 1,
+      "sourceSha256": "3a60d527413480bd2f789358f61ac62d0cb63163cca192ca71b3207c57f9cb00"
+    },
+    {
+      "taskId": "automationbench:sales.zoom_calendar_conflict",
+      "workflow": "completion_review",
+      "strict": 1,
+      "sourceSha256": "d7816d32047b48e3d5cd3918dd59cde5c7d51fe5b8cb463419da000dea030cd7"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "native_tool_loop",
+      "strict": 0,
+      "sourceSha256": "892a75f06fe6c2604f557c3578890f35e384dc261674b979ee55d7c3b39091c1"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "exact_encoding_reference",
+      "strict": 0,
+      "sourceSha256": "2048dbb527acfb2fd411a9c50dcc5a0c74fee92a8071067087eec7adab1b28a3"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "structured_parameters",
+      "strict": 0,
+      "sourceSha256": "24656be2244e6f7ce207c4ac9b87f974105e24fa632674a0b42a268dc5ffd2df"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "completion_review",
+      "strict": 0,
+      "sourceSha256": "a93a2fce74c377d6d74afae540e5d2ff6e077157a381c8ced54efbae70df4750"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_escalation_waterfall",
+      "workflow": "reference_and_parameters",
+      "strict": 0,
+      "sourceSha256": "65c320894b48fb6384a1004ee68b79920644c77e50e40841b7d5e6e6d39cd11c"
+    },
+    {
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "exact_encoding_reference",
+      "strict": 0,
+      "sourceSha256": "a8461dda15a5c76646a81b165c5ba09abcac25a6a3a94507ac34b2ca5a10db3d"
+    },
+    {
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "structured_parameters",
+      "strict": 0,
+      "sourceSha256": "c298d6d37d39adbb83e4a6147f3b9af3470a32889fde3ef78f77b126163e5ebd"
+    },
+    {
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "completion_review",
+      "strict": 0,
+      "sourceSha256": "b36322367d2dea706de8aef554b5e2b863d1b307f8163d4a2ebc0ae1ceb70c74"
+    },
+    {
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "reference_and_parameters",
+      "strict": 0,
+      "sourceSha256": "d9609831abbc7a7275f4890b84b9ccb029eaace92b06df84fa67be0355f88b7a"
+    },
+    {
+      "taskId": "automationbench:finance.xero_bank_reconcile",
+      "workflow": "native_tool_loop",
+      "strict": 0,
+      "sourceSha256": "b11cec1a7ec6166a829dcbef302835af45c2c97108113ad57e489143f5ebe526"
+    },
+    {
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "structured_parameters",
+      "strict": 1,
+      "sourceSha256": "42c04ba9168f8334403b636adc61e47e28c4a423339341320557a6d140e0fa79"
+    },
+    {
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "completion_review",
+      "strict": 1,
+      "sourceSha256": "2a2c364d16fcade9b6bf388de4a0515f9fef661b6b8b10eaae9ef6a49e0e1e5a"
+    },
+    {
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "reference_and_parameters",
+      "strict": 1,
+      "sourceSha256": "21dd9c342c3fbb2b1bebfee2e5fc4bb8f2a3a8521905695858b9a45a70e1f22c"
+    },
+    {
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "native_tool_loop",
+      "strict": 0,
+      "sourceSha256": "6fc707ace36af5c41ab683067d08d49ce65b7a22e6f213931f43a84dc007aadf"
+    },
+    {
+      "taskId": "automationbench:hr.comp_review_preparation",
+      "workflow": "exact_encoding_reference",
+      "strict": 1,
+      "sourceSha256": "60bf301e06c65c5b312c4769481b4c1a90440c74a38e54a0c6d6e499f9580a54"
+    },
+    {
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "completion_review",
+      "strict": 0,
+      "sourceSha256": "441d5fb33b516dee17f2bdeb5ab22f454979c048176b436a928b9b1de05fd294"
+    },
+    {
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "reference_and_parameters",
+      "strict": 0,
+      "sourceSha256": "de0e3ecee048bb21cebfa4cc601226e8c651fa6d0024573e34c3f2d306f58f77"
+    },
+    {
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "native_tool_loop",
+      "strict": 0,
+      "sourceSha256": "27d21c24cc2f5d63eab929b9d042a7c07991eb2deb63b432358edce9d6c3dc54"
+    },
+    {
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "exact_encoding_reference",
+      "strict": 0,
+      "sourceSha256": "3b350298b3a60c29cbf2eec161913226c137e312260e3014c8da7ee7d08bb158"
+    },
+    {
+      "taskId": "automationbench:marketing.social_comment_response_queue",
+      "workflow": "structured_parameters",
+      "strict": 0,
+      "sourceSha256": "aed1a9d6e39c3d5f684e3fd00f07e29c89b796dd7cd9894390ed98c2c1f9375a"
+    },
+    {
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "reference_and_parameters",
+      "strict": 1,
+      "sourceSha256": "90d5a4042a4bdec3299d4ab05c10ca8f9298da7e8a025ef86fa81258d0278388"
+    },
+    {
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "native_tool_loop",
+      "strict": 1,
+      "sourceSha256": "4d6d723d742dd8d5f6b84a1176858bdea07e64f97f6529a68de565521edd0e09"
+    },
+    {
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "exact_encoding_reference",
+      "strict": 1,
+      "sourceSha256": "d21cfa03a20cc329321a7005fa4f2724fc4ddc2235c8eb12b2a42b700781adb2"
+    },
+    {
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "structured_parameters",
+      "strict": 1,
+      "sourceSha256": "1cd0f1a63edb560231f4b35d9d2e92cd83d6d0847e4222f1dd4fb498fc7cd407"
+    },
+    {
+      "taskId": "automationbench:operations.sensor_monitoring_alert",
+      "workflow": "completion_review",
+      "strict": 1,
+      "sourceSha256": "d61a1ab5f732757d7c11eb2464d7658092349ce92415a031a51c986655f2cd1d"
+    },
+    {
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "native_tool_loop",
+      "strict": 0,
+      "sourceSha256": "e7dc78d6749d7474fe316e321820d0071f0eea35820e7a4b6c90c5ddacc86a20"
+    },
+    {
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "exact_encoding_reference",
+      "strict": 0,
+      "sourceSha256": "257da265c1005023d9c47bd6d3bb4e0769b5632b5bfa9c59d5a1cedf33bac711"
+    },
+    {
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "structured_parameters",
+      "strict": 0,
+      "sourceSha256": "d0b6290a2fef0bff94af3bf6aadfe8e2d56e78532b746d241fc66294ed7b49ea"
+    },
+    {
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "completion_review",
+      "strict": 0,
+      "sourceSha256": "0e2d3b812bea4c0402710d01fdeaee19ca82368677601fcb4e1e91cf3b7fb5b3"
+    },
+    {
+      "taskId": "automationbench:sales.contract_renewal_coordinator",
+      "workflow": "reference_and_parameters",
+      "strict": 0,
+      "sourceSha256": "12e2b7b738788839d47b857c06963a9ac180f829305b814403570068223e0110"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "exact_encoding_reference",
+      "strict": 0,
+      "sourceSha256": "1c8324295c1398a93f3cedec55cebd27d26f155ab91fe9dae44cc8e7f0341eba"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "structured_parameters",
+      "strict": 1,
+      "sourceSha256": "544cf12ff5390476e2d049bd9e41178691d5c0824fed6ee15cd91f50d585a6b1"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "completion_review",
+      "strict": 1,
+      "sourceSha256": "f5c4f9595d3bd6a110582422d46956d3baeb97deb60c47fd7d88a71043dbe377"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "reference_and_parameters",
+      "strict": 1,
+      "sourceSha256": "25d30458a9f5033ecb7ebacb5954bd417d93172e6cbff84ea1b5c2dca2e0ef90"
+    },
+    {
+      "taskId": "automationbench:support.zendesk_hubspot_churn_risk",
+      "workflow": "native_tool_loop",
+      "strict": 1,
+      "sourceSha256": "e8a1c967c13c61ea668089f7ff252072eb012ee519463348a577119a63195236"
+    }
+  ]
+}
